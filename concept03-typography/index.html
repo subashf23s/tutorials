@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>03 · Typography — UI/UX in code</title>
+    <link rel="stylesheet" href="../dist/tailwind.css" />
+  </head>
+
+  <body class="min-h-dvh bg-neutral-100 text-neutral-900 antialiased">
+    <header
+      class="sticky top-0 z-40 border-b border-neutral-200 bg-white/85 backdrop-blur"
+    >
+      <div
+        class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3"
+      >
+        <a
+          href="../index.html"
+          class="text-sm text-neutral-500 transition-colors hover:text-neutral-900"
+          >← Course map</a
+        >
+        <span class="hidden text-neutral-300 sm:inline">/</span>
+        <span class="font-mono text-xs text-neutral-400">03</span>
+        <h1 class="text-sm font-semibold">Typography</h1>
+
+        <div class="ml-auto flex items-center gap-2">
+          <div
+            class="flex rounded-lg bg-neutral-100 p-0.5"
+            role="group"
+            aria-label="Switch between the naive and refined version"
+          >
+            <button
+              type="button"
+              data-variant="naive"
+              aria-pressed="true"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Naive
+            </button>
+            <button
+              type="button"
+              data-variant="refined"
+              aria-pressed="false"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Refined
+            </button>
+          </div>
+          <a
+            href="README.md"
+            class="hidden rounded-md border border-neutral-200 px-2.5 py-1.5 text-xs text-neutral-500 transition-colors hover:border-neutral-300 hover:text-neutral-900 sm:inline-block"
+            >Notes</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-4 py-8">
+      <p class="max-w-2xl text-sm leading-relaxed text-neutral-500">
+        Same article, same words. The naive version runs ~120 characters per line
+        at 1.25 leading in light gray. The refined version measures ~65ch at 1.75
+        leading. Resize the window and watch the line length change.
+      </p>
+
+      <div
+        class="mt-4 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm"
+      >
+        <!-- ================= NAIVE ================= -->
+        <section data-panel="naive" aria-label="Naive version" class="p-3">
+          <p class="text-center text-xs uppercase">Freelance Finance</p>
+
+          <h2 class="mt-1 text-center text-lg font-bold">
+            How to price work you've never done before
+          </h2>
+
+          <p class="mt-1 text-center text-xs text-gray-400">
+            By Subash · 8 min read
+          </p>
+
+          <p class="mt-2 text-justify text-sm leading-tight text-gray-400">
+            Quoting a project you have never done is one of the most common
+            sources of anxiety for freelancers. You know roughly what the work
+            involves, but you do not know how long it will take, what will go
+            wrong, or how many revisions the client will ask for. So you guess,
+            and the guess is usually wrong in one direction or the other.
+          </p>
+
+          <h3 class="mt-1 text-base font-bold">Start with the outcome</h3>
+
+          <p class="mt-1 text-justify text-sm leading-tight text-gray-400">
+            The first mistake is pricing the hours instead of the result. Clients
+            do not buy hours. They buy a website that converts, a report that
+            answers a question, or a system that stops a team from losing track of
+            invoices. When you anchor on the outcome, the conversation changes
+            from what does this cost to what is this worth.
+          </p>
+
+          <p class="mt-1 text-justify font-serif text-sm italic leading-tight text-gray-400">
+            A price is a hypothesis. You are allowed to be wrong, as long as you
+            find out quickly and write down what happened.
+          </p>
+
+          <h3 class="mt-1 text-base font-bold">Break the unknown into ranges</h3>
+
+          <p class="mt-1 text-justify text-sm leading-tight text-gray-400">
+            Instead of one number, produce three. A low number assumes the work is
+            familiar, the client is decisive, and nothing breaks. A high number
+            assumes two rounds of scope creep, a slow approver, and one integration
+            that turns out to be undocumented. The middle number is your quote,
+            and the range is your risk model.
+          </p>
+
+          <p class="mt-1 text-justify text-sm leading-tight text-gray-400">
+            Write the assumptions down and put them in the proposal. This is not
+            defensive paperwork. It is the clearest signal you can send that you
+            have done this before, and it makes the inevitable scope conversation
+            about the assumptions rather than about your competence.
+          </p>
+        </section>
+
+        <!-- ================= REFINED ================= -->
+        <section data-panel="refined" aria-label="Refined version" hidden>
+          <article class="mx-auto max-w-prose px-6 py-16 sm:py-20">
+            <p
+              class="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-600"
+            >
+              Freelance finance
+            </p>
+
+            <h2
+              class="mt-3 text-balance text-4xl font-semibold tracking-tight text-neutral-900 sm:text-5xl"
+            >
+              How to price work you've never done before
+            </h2>
+
+            <p class="mt-5 text-xl leading-relaxed text-neutral-600">
+              A repeatable method for quoting projects when the scope is unclear.
+            </p>
+
+            <p class="mt-6 text-sm text-neutral-500">
+              By Subash · 8 min read
+            </p>
+
+            <div class="mt-8 border-t border-neutral-200 pt-8">
+              <p class="text-[1.0625rem] leading-[1.75] text-neutral-700">
+                Quoting a project you have never done is one of the most common
+                sources of anxiety for freelancers. You know roughly what the
+                work involves, but you do not know how long it will take, what
+                will go wrong, or how many revisions the client will ask for. So
+                you guess — and the guess is usually wrong in one direction or
+                the other.
+              </p>
+
+              <h3
+                class="mt-12 text-2xl font-semibold tracking-tight text-neutral-900"
+              >
+                Start with the outcome
+              </h3>
+
+              <p class="mt-4 text-[1.0625rem] leading-[1.75] text-neutral-700">
+                The first mistake is pricing the hours instead of the result.
+                Clients do not buy hours. They buy a website that converts, a
+                report that answers a question, or a system that stops a team
+                from losing track of invoices. When you anchor on the outcome,
+                the conversation changes from
+                <em class="font-medium not-italic text-neutral-900"
+                  >what does this cost</em
+                >
+                to
+                <em class="font-medium not-italic text-neutral-900"
+                  >what is this worth</em
+                >.
+              </p>
+
+              <blockquote
+                class="mt-10 border-l-2 border-indigo-600 pl-6 text-xl leading-relaxed text-neutral-800"
+              >
+                A price is a hypothesis. You are allowed to be wrong, as long as
+                you find out quickly and write down what happened.
+              </blockquote>
+
+              <h3
+                class="mt-12 text-2xl font-semibold tracking-tight text-neutral-900"
+              >
+                Break the unknown into ranges
+              </h3>
+
+              <p class="mt-4 text-[1.0625rem] leading-[1.75] text-neutral-700">
+                Instead of one number, produce three. A low number assumes the
+                work is familiar, the client is decisive, and nothing breaks. A
+                high number assumes two rounds of scope creep, a slow approver,
+                and one integration that turns out to be undocumented. The
+                middle number is your quote, and the range is your risk model.
+              </p>
+
+              <ul
+                class="mt-6 list-disc space-y-2 pl-5 text-[1.0625rem] leading-[1.75] text-neutral-700"
+              >
+                <li>Low: familiar work, fast feedback, no surprises.</li>
+                <li>Middle: your actual quote.</li>
+                <li>High: everything that could reasonably go wrong.</li>
+              </ul>
+
+              <p class="mt-6 text-[1.0625rem] leading-[1.75] text-neutral-700">
+                Write the assumptions down and put them in the proposal. This is
+                not defensive paperwork. It is the clearest signal you can send
+                that you have done this before, and it makes the inevitable scope
+                conversation about the assumptions rather than about your
+                competence.
+              </p>
+
+              <p class="mt-8 text-sm text-neutral-500">
+                Subash writes about independent software work and the systems
+                behind it.
+              </p>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <!-- ================= ANNOTATIONS ================= -->
+      <div class="mt-8 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <h2 class="text-sm font-semibold text-neutral-900">
+            Naive: what breaks
+          </h2>
+          <ul class="mt-3 space-y-2 text-sm leading-relaxed text-neutral-600">
+            <li><span class="font-medium text-neutral-900">Measure</span> is the full panel width, ~110–120ch.</li>
+            <li><span class="font-medium text-neutral-900">Leading</span> is 1.25 — lines nearly touch.</li>
+            <li><span class="font-medium text-neutral-900">Color</span> is gray-400 on white (~2.9:1).</li>
+            <li><span class="font-medium text-neutral-900">Alignment</span> is justified, producing rivers.</li>
+            <li><span class="font-medium text-neutral-900">Hierarchy</span> is flat: title only one step above body.</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <h2 class="text-sm font-semibold text-neutral-900">
+            Refined: the four levers
+          </h2>
+          <ul class="mt-3 space-y-2 text-sm leading-relaxed text-neutral-600">
+            <li><span class="font-medium text-neutral-900">Measure</span> is capped at <code class="rounded bg-neutral-100 px-1 font-mono text-xs">max-w-prose</code> (65ch).</li>
+            <li><span class="font-medium text-neutral-900">Leading</span> is 1.75 on body, 1.1–1.25 on headings.</li>
+            <li><span class="font-medium text-neutral-900">Scale</span> is four sizes: sm, base+, 2xl, 4xl/5xl.</li>
+            <li><span class="font-medium text-neutral-900">Tracking</span> is tight on the title, wide on the eyebrow.</li>
+            <li><span class="font-medium text-neutral-900">Detail</span> <code class="rounded bg-neutral-100 px-1 font-mono text-xs">text-balance</code> prevents an orphan in the title.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p
+        class="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900"
+      >
+        <span class="font-semibold">Exercise:</span> count the characters on one
+        line of the refined body at 1440px, then at 768px. Then fix the naive
+        article using only four sizes and one body color.
+      </p>
+    </main>
+
+    <div
+      class="fixed bottom-3 right-3 rounded-full border border-neutral-200 bg-white/90 px-2.5 py-1 font-mono text-[10px] text-neutral-500 shadow-sm backdrop-blur"
+      aria-hidden="true"
+    >
+      <span id="viewport-width">0</span>px
+    </div>
+
+    <script>
+      (function () {
+        const KEY = "uiux-variant-03";
+        const buttons = document.querySelectorAll("[data-variant]");
+        const panels = document.querySelectorAll("[data-panel]");
+
+        function setVariant(variant) {
+          panels.forEach((panel) => {
+            panel.hidden = panel.dataset.panel !== variant;
+          });
+
+          buttons.forEach((button) => {
+            const active = button.dataset.variant === variant;
+            button.setAttribute("aria-pressed", String(active));
+            button.classList.toggle("bg-white", active);
+            button.classList.toggle("text-neutral-900", active);
+            button.classList.toggle("shadow-sm", active);
+            button.classList.toggle("text-neutral-500", !active);
+          });
+
+          localStorage.setItem(KEY, variant);
+        }
+
+        buttons.forEach((button) => {
+          button.addEventListener("click", () =>
+            setVariant(button.dataset.variant),
+          );
+        });
+
+        setVariant(localStorage.getItem(KEY) || "naive");
+
+        const chip = document.getElementById("viewport-width");
+        function updateWidth() {
+          chip.textContent = window.innerWidth;
+        }
+        updateWidth();
+        window.addEventListener("resize", updateWidth);
+      })();
+    </script>
+  </body>
+</html>

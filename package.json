@@ -1,0 +1,16 @@
+{
+  "name": "ui-ux-design",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A code-first UI/UX curriculum built with Tailwind CSS v4",
+  "scripts": {
+    "build": "tailwindcss -i ./src/input.css -o ./dist/tailwind.css --minify",
+    "watch": "tailwindcss -i ./src/input.css -o ./dist/tailwind.css --watch",
+    "dev": "npm run watch",
+    "serve": "python3 -m http.server 3000"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>04 · Color — UI/UX in code</title>
+    <link rel="stylesheet" href="../dist/tailwind.css" />
+  </head>
+
+  <body class="min-h-dvh bg-neutral-100 text-neutral-900 antialiased">
+    <header
+      class="sticky top-0 z-40 border-b border-neutral-200 bg-white/85 backdrop-blur"
+    >
+      <div
+        class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3"
+      >
+        <a
+          href="../index.html"
+          class="text-sm text-neutral-500 transition-colors hover:text-neutral-900"
+          >← Course map</a
+        >
+        <span class="hidden text-neutral-300 sm:inline">/</span>
+        <span class="font-mono text-xs text-neutral-400">04</span>
+        <h1 class="text-sm font-semibold">Color</h1>
+
+        <div class="ml-auto flex items-center gap-2">
+          <div
+            class="flex rounded-lg bg-neutral-100 p-0.5"
+            role="group"
+            aria-label="Switch between the naive and refined version"
+          >
+            <button
+              type="button"
+              data-variant="naive"
+              aria-pressed="true"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Naive
+            </button>
+            <button
+              type="button"
+              data-variant="refined"
+              aria-pressed="false"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Refined
+            </button>
+          </div>
+          <a
+            href="README.md"
+            class="hidden rounded-md border border-neutral-200 px-2.5 py-1.5 text-xs text-neutral-500 transition-colors hover:border-neutral-300 hover:text-neutral-900 sm:inline-block"
+            >Notes</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-4 py-8">
+      <p class="max-w-2xl text-sm leading-relaxed text-neutral-500">
+        Same section, same words. The naive version uses six hues, gradient text,
+        and two low-contrast CTAs. The refined version uses one brand ramp plus
+        neutrals and semantics. The table below measures both, live.
+      </p>
+
+      <div
+        class="mt-4 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm"
+      >
+        <!-- ================= NAIVE ================= -->
+        <section data-panel="naive" aria-label="Naive version" class="bg-white px-6 py-14">
+          <div class="mx-auto max-w-4xl">
+            <p
+              class="text-xs font-semibold uppercase tracking-widest text-purple-500"
+            >
+              Ledgerly
+            </p>
+
+            <h2
+              class="mt-3 bg-gradient-to-r from-purple-500 via-pink-500 to-orange-400 bg-clip-text text-4xl font-bold text-transparent sm:text-5xl"
+            >
+              Money, finally in color.
+            </h2>
+
+            <p class="mt-4 text-base text-gray-400">
+              The all-in-one finance app for freelancers who want to spend less
+              time on spreadsheets and more time doing the work they love.
+            </p>
+
+            <div class="mt-6 flex flex-wrap gap-3">
+              <button
+                type="button"
+                class="rounded bg-yellow-300 px-5 py-2 text-sm font-bold text-white"
+              >
+                Start free
+              </button>
+              <button
+                type="button"
+                class="rounded bg-purple-500 px-5 py-2 text-sm font-bold text-white"
+              >
+                See features
+              </button>
+            </div>
+
+            <p class="mt-3 text-xs font-semibold text-red-500">
+              Save 20% this month
+            </p>
+
+            <div class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <div class="rounded-lg bg-red-500 p-4 text-white">
+                <p class="text-sm font-semibold">Invoices</p>
+                <p class="mt-1 text-xs">Send and track</p>
+              </div>
+              <div class="rounded-lg bg-green-500 p-4 text-white">
+                <p class="text-sm font-semibold">Reports</p>
+                <p class="mt-1 text-xs">Quarterly view</p>
+              </div>
+              <div class="rounded-lg bg-blue-500 p-4 text-white">
+                <p class="text-sm font-semibold">Clients</p>
+                <p class="mt-1 text-xs">One address book</p>
+              </div>
+              <div class="rounded-lg bg-purple-500 p-4 text-white">
+                <p class="text-sm font-semibold">Taxes</p>
+                <p class="mt-1 text-xs">Estimates</p>
+              </div>
+              <div class="rounded-lg bg-orange-500 p-4 text-white">
+                <p class="text-sm font-semibold">Receipts</p>
+                <p class="mt-1 text-xs">Scan and file</p>
+              </div>
+              <div class="rounded-lg bg-pink-500 p-4 text-white">
+                <p class="text-sm font-semibold">Expenses</p>
+                <p class="mt-1 text-xs">Categorised</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= REFINED ================= -->
+        <section data-panel="refined" aria-label="Refined version" hidden>
+          <div class="bg-neutral-50 px-6 py-14 sm:py-20">
+            <div class="mx-auto max-w-4xl">
+              <p
+                class="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-600"
+              >
+                Ledgerly
+              </p>
+
+              <h2
+                class="mt-3 text-4xl font-semibold tracking-tight text-neutral-900 sm:text-5xl"
+              >
+                Money, finally in focus.
+              </h2>
+
+              <p class="mt-4 max-w-xl text-lg leading-relaxed text-neutral-600">
+                The all-in-one finance app for freelancers who want to spend less
+                time on spreadsheets and more time doing the work they love.
+              </p>
+
+              <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+                <a
+                  href="#"
+                  class="rounded-lg bg-indigo-600 px-5 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                >
+                  Start free
+                </a>
+                <a
+                  href="#"
+                  class="rounded-lg border border-neutral-300 bg-white px-5 py-2.5 text-center text-sm font-semibold text-neutral-800 transition-colors hover:bg-neutral-100"
+                >
+                  See features
+                </a>
+              </div>
+
+              <p class="mt-4">
+                <span
+                  class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700"
+                >
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    class="size-3.5"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M16.7 5.3a1 1 0 0 1 0 1.4l-7.5 7.5a1 1 0 0 1-1.4 0L3.3 10.7a1 1 0 1 1 1.4-1.4l3.8 3.8 6.8-6.8a1 1 0 0 1 1.4 0Z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                  Save 20% this month
+                </span>
+              </p>
+
+              <div class="mt-10 grid gap-4 sm:grid-cols-3">
+                <div class="rounded-xl border border-neutral-200 bg-white p-5">
+                  <div
+                    class="flex size-9 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      class="size-5"
+                    >
+                      <path
+                        d="M7 3h7l4 4v14H7z"
+                        stroke-linejoin="round"
+                      />
+                      <path d="M14 3v4h4M10 12h5M10 16h5" stroke-linecap="round" />
+                    </svg>
+                  </div>
+                  <h3 class="mt-4 text-sm font-semibold text-neutral-900">
+                    Invoices
+                  </h3>
+                  <p class="mt-1 text-sm leading-relaxed text-neutral-600">
+                    Send, track, and chase payment without leaving the app.
+                  </p>
+                </div>
+
+                <div class="rounded-xl border border-neutral-200 bg-white p-5">
+                  <div
+                    class="flex size-9 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      class="size-5"
+                    >
+                      <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke-linecap="round" />
+                    </svg>
+                  </div>
+                  <h3 class="mt-4 text-sm font-semibold text-neutral-900">
+                    Reports
+                  </h3>
+                  <p class="mt-1 text-sm leading-relaxed text-neutral-600">
+                    A quarterly view you can actually read.
+                  </p>
+                </div>
+
+                <div class="rounded-xl border border-neutral-200 bg-white p-5">
+                  <div
+                    class="flex size-9 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      class="size-5"
+                    >
+                      <path
+                        d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"
+                        stroke-linejoin="round"
+                      />
+                      <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                  <h3 class="mt-4 text-sm font-semibold text-neutral-900">
+                    Taxes
+                  </h3>
+                  <p class="mt-1 text-sm leading-relaxed text-neutral-600">
+                    Set-aside estimates that update as you invoice.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= LIVE CONTRAST TABLE ================= -->
+      <div class="mt-8 rounded-xl border border-neutral-200 bg-white p-5">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="text-sm font-semibold text-neutral-900">
+            Contrast, measured
+          </h2>
+          <p class="text-xs text-neutral-500">
+            Computed live from the hex values · AA needs 4.5:1 for body text
+          </p>
+        </div>
+
+        <div class="mt-4 overflow-x-auto">
+          <table class="w-full min-w-[34rem] text-left text-sm">
+            <thead>
+              <tr class="border-b border-neutral-200 text-xs uppercase tracking-wider text-neutral-400">
+                <th class="pb-2 font-medium">Pair</th>
+                <th class="pb-2 font-medium">Ratio</th>
+                <th class="pb-2 font-medium">Verdict</th>
+              </tr>
+            </thead>
+            <tbody id="contrast-rows" class="divide-y divide-neutral-100"></tbody>
+          </table>
+        </div>
+
+        <p class="mt-4 text-sm leading-relaxed text-neutral-600">
+          Notice that the fix is always a <em>value</em> change, never a new hue.
+          Also notice that "looks fine to me" is not a measurement — the
+          yellow-on-white CTA looks cheerful and fails badly.
+        </p>
+      </div>
+
+      <div class="mt-6 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <h2 class="text-sm font-semibold text-neutral-900">
+            Naive: what breaks
+          </h2>
+          <ul class="mt-3 space-y-2 text-sm leading-relaxed text-neutral-600">
+            <li>Six unrelated hues, so nothing reads as "the brand."</li>
+            <li>Gradient headline is unreadable at small sizes and unthemeable.</li>
+            <li>White on yellow: ~1.6:1. White on red text: ~3.9:1.</li>
+            <li>Red used for a <em>positive</em> message ("save 20%").</li>
+            <li>Status conveyed by color alone.</li>
+          </ul>
+        </div>
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <h2 class="text-sm font-semibold text-neutral-900">
+            Refined: the roles
+          </h2>
+          <ul class="mt-3 space-y-2 text-sm leading-relaxed text-neutral-600">
+            <li><span class="font-medium text-neutral-900">Neutral</span> → page, surface, border, body, heading.</li>
+            <li><span class="font-medium text-neutral-900">Indigo</span> → identity, action, focus ring, icon tint.</li>
+            <li><span class="font-medium text-neutral-900">Emerald</span> → success only, with an icon.</li>
+            <li>Body text moved to neutral-600: <span class="tabular-nums">7.0:1</span> on white.</li>
+            <li>One accent means the CTA is unmistakable.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p
+        class="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900"
+      >
+        <span class="font-semibold">Exercise:</span> build a nine-step ramp for one
+        hue in <code class="font-mono text-xs">oklch()</code>, assign roles, and
+        verify four pairs in the table above. If a pair fails, change the
+        lightness — not the hue.
+      </p>
+    </main>
+
+    <div
+      class="fixed bottom-3 right-3 rounded-full border border-neutral-200 bg-white/90 px-2.5 py-1 font-mono text-[10px] text-neutral-500 shadow-sm backdrop-blur"
+      aria-hidden="true"
+    >
+      <span id="viewport-width">0</span>px
+    </div>
+
+    <script>
+      /* ---------- variant toggle ---------- */
+      (function () {
+        const KEY = "uiux-variant-04";
+        const buttons = document.querySelectorAll("[data-variant]");
+        const panels = document.querySelectorAll("[data-panel]");
+
+        function setVariant(variant) {
+          panels.forEach((panel) => {
+            panel.hidden = panel.dataset.panel !== variant;
+          });
+          buttons.forEach((button) => {
+            const active = button.dataset.variant === variant;
+            button.setAttribute("aria-pressed", String(active));
+            button.classList.toggle("bg-white", active);
+            button.classList.toggle("text-neutral-900", active);
+            button.classList.toggle("shadow-sm", active);
+            button.classList.toggle("text-neutral-500", !active);
+          });
+          localStorage.setItem(KEY, variant);
+        }
+
+        buttons.forEach((button) => {
+          button.addEventListener("click", () =>
+            setVariant(button.dataset.variant),
+          );
+        });
+        setVariant(localStorage.getItem(KEY) || "naive");
+
+        const chip = document.getElementById("viewport-width");
+        function updateWidth() {
+          chip.textContent = window.innerWidth;
+        }
+        updateWidth();
+        window.addEventListener("resize", updateWidth);
+      })();
+
+      /* ---------- WCAG contrast ---------- */
+      (function () {
+        function channel(value) {
+          const c = value / 255;
+          return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+        }
+
+        function luminance(hex) {
+          const n = parseInt(hex.replace("#", ""), 16);
+          const r = channel((n >> 16) & 255);
+          const g = channel((n >> 8) & 255);
+          const b = channel(n & 255);
+          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        }
+
+        function ratio(a, b) {
+          const la = luminance(a);
+          const lb = luminance(b);
+          const [hi, lo] = la > lb ? [la, lb] : [lb, la];
+          return (hi + 0.05) / (lo + 0.05);
+        }
+
+        const pairs = [
+          {
+            label: "Naive body · gray-400 on white",
+            fg: "#9ca3af",
+            bg: "#ffffff",
+            size: "body",
+          },
+          {
+            label: "Refined body · neutral-600 on white",
+            fg: "#525252",
+            bg: "#ffffff",
+            size: "body",
+          },
+          {
+            label: "Naive CTA · white on yellow-300",
+            fg: "#ffffff",
+            bg: "#fde047",
+            size: "body",
+          },
+          {
+            label: "Refined CTA · white on indigo-600",
+            fg: "#ffffff",
+            bg: "#4f46e5",
+            size: "body",
+          },
+          {
+            label: "Naive notice · red-500 on white",
+            fg: "#ef4444",
+            bg: "#ffffff",
+            size: "body",
+          },
+          {
+            label: "Refined tint · indigo-700 on indigo-50",
+            fg: "#4338ca",
+            bg: "#eef2ff",
+            size: "body",
+          },
+          {
+            label: "Refined badge · emerald-700 on emerald-50",
+            fg: "#047857",
+            bg: "#ecfdf5",
+            size: "body",
+          },
+        ];
+
+        const tbody = document.getElementById("contrast-rows");
+        tbody.innerHTML = pairs
+          .map((pair) => {
+            const value = ratio(pair.fg, pair.bg);
+            const pass = value >= 4.5;
+            return `
+              <tr>
+                <td class="py-3 pr-4">
+                  <div class="flex items-center gap-3">
+                    <span
+                      class="grid size-9 shrink-0 place-items-center rounded-md border border-black/5 text-sm font-semibold"
+                      style="background:${pair.bg};color:${pair.fg}"
+                      aria-hidden="true"
+                    >Aa</span>
+                    <span class="text-neutral-700">${pair.label}</span>
+                  </div>
+                </td>
+                <td class="py-3 pr-4 font-mono text-xs tabular-nums text-neutral-700">
+                  ${value.toFixed(2)}:1
+                </td>
+                <td class="py-3">
+                  <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${
+                    pass
+                      ? "bg-emerald-50 text-emerald-700"
+                      : "bg-red-50 text-red-700"
+                  }">
+                    ${pass ? "Pass" : "Fail"}
+                  </span>
+                </td>
+              </tr>
+            `;
+          })
+          .join("");
+      })();
+    </script>
+  </body>
+</html>

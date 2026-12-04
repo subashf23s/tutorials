@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>02 · Spacing — UI/UX in code</title>
+    <link rel="stylesheet" href="../dist/tailwind.css" />
+  </head>
+
+  <body class="min-h-dvh bg-neutral-100 text-neutral-900 antialiased">
+    <header
+      class="sticky top-0 z-40 border-b border-neutral-200 bg-white/85 backdrop-blur"
+    >
+      <div
+        class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3"
+      >
+        <a
+          href="../index.html"
+          class="text-sm text-neutral-500 transition-colors hover:text-neutral-900"
+          >← Course map</a
+        >
+        <span class="hidden text-neutral-300 sm:inline">/</span>
+        <span class="font-mono text-xs text-neutral-400">02</span>
+        <h1 class="text-sm font-semibold">Spacing</h1>
+
+        <div class="ml-auto flex items-center gap-2">
+          <div
+            class="flex rounded-lg bg-neutral-100 p-0.5"
+            role="group"
+            aria-label="Switch between the naive and refined version"
+          >
+            <button
+              type="button"
+              data-variant="naive"
+              aria-pressed="true"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Naive
+            </button>
+            <button
+              type="button"
+              data-variant="refined"
+              aria-pressed="false"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Refined
+            </button>
+          </div>
+          <a
+            href="README.md"
+            class="hidden rounded-md border border-neutral-200 px-2.5 py-1.5 text-xs text-neutral-500 transition-colors hover:border-neutral-300 hover:text-neutral-900 sm:inline-block"
+            >Notes</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-4 py-8">
+      <p class="max-w-2xl text-sm leading-relaxed text-neutral-500">
+        Same three plans, same copy. The naive grid uses nine spacing values; the
+        refined one uses six and lets whitespace do the grouping.
+      </p>
+
+      <div
+        class="mt-4 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm"
+      >
+        <!-- ================= NAIVE ================= -->
+        <section data-panel="naive" aria-label="Naive version" class="bg-gray-100 p-2">
+          <p class="text-xs">PRICING</p>
+          <h2 class="mt-1 text-lg">Plans for everyone</h2>
+          <p class="mt-1 text-xs">Pick a plan below it is easy</p>
+
+          <div class="mt-2 grid gap-1 md:grid-cols-3">
+            <div class="border-2 border-gray-400 bg-white p-2">
+              <h3 class="text-sm font-bold">Starter</h3>
+              <p class="mt-1 text-lg">$0</p>
+              <p class="mt-3 text-xs">For people trying things out.</p>
+              <ul class="mt-1 text-xs">
+                <li>3 invoices</li>
+                <li>1 client</li>
+              </ul>
+              <button
+                type="button"
+                class="mt-5 w-full bg-blue-600 px-2 py-0.5 text-xs text-white"
+              >
+                Choose Starter
+              </button>
+            </div>
+
+            <div class="border-2 border-red-500 bg-yellow-50 p-2">
+              <h3 class="text-sm font-bold">Studio</h3>
+              <p class="mt-2 text-lg">$19</p>
+              <p class="mt-1 text-xs">For solo freelancers.</p>
+              <ul class="mt-1 text-xs">
+                <li>Unlimited invoices</li>
+                <li>Tax estimates</li>
+                <li>Client portal</li>
+              </ul>
+              <button
+                type="button"
+                class="mt-2 w-full bg-blue-600 px-2 py-0.5 text-xs text-white"
+              >
+                Choose Studio
+              </button>
+            </div>
+
+            <div class="border-2 border-gray-400 bg-white p-2">
+              <h3 class="text-sm font-bold">Agency</h3>
+              <p class="mt-1 text-lg">$49</p>
+              <p class="mt-2 text-xs">For small teams.</p>
+              <ul class="mt-1 text-xs">
+                <li>Everything in Studio</li>
+                <li>5 seats</li>
+                <li>Priority support</li>
+              </ul>
+              <button
+                type="button"
+                class="mt-4 w-full bg-blue-600 px-2 py-0.5 text-xs text-white"
+              >
+                Choose Agency
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= REFINED ================= -->
+        <section data-panel="refined" aria-label="Refined version" hidden>
+          <div class="px-6 py-16 sm:py-24">
+            <div class="mx-auto max-w-2xl text-center">
+              <p
+                class="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-600"
+              >
+                Pricing
+              </p>
+              <h2
+                class="mt-3 text-3xl font-semibold tracking-tight text-neutral-900 sm:text-4xl"
+              >
+                One price. No surprises.
+              </h2>
+              <p class="mt-4 text-lg text-neutral-600">
+                Every plan includes invoices, receipts, and tax estimates.
+              </p>
+            </div>
+
+            <div class="mx-auto mt-12 grid max-w-4xl items-stretch gap-6 md:grid-cols-3">
+              <!-- Starter -->
+              <article
+                class="flex flex-col rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8"
+              >
+                <h3 class="text-sm font-semibold text-neutral-900">Starter</h3>
+                <p class="mt-2 text-4xl font-semibold tracking-tight text-neutral-900">
+                  $0<span class="text-base font-normal text-neutral-500">/mo</span>
+                </p>
+                <p class="mt-2 text-sm text-neutral-600">
+                  For people trying things out.
+                </p>
+
+                <ul class="mt-8 space-y-3 text-sm text-neutral-600">
+                  <li>3 invoices</li>
+                  <li>1 client</li>
+                </ul>
+
+                <button
+                  type="button"
+                  class="mt-auto w-full rounded-lg border border-neutral-300 px-4 py-2.5 text-sm font-semibold text-neutral-800 transition-colors hover:bg-neutral-50"
+                >
+                  Choose Starter
+                </button>
+              </article>
+
+              <!-- Studio, highlighted -->
+              <article
+                class="relative flex flex-col rounded-2xl border border-neutral-900 bg-white p-6 shadow-sm sm:p-8"
+              >
+                <span
+                  class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-neutral-900 px-3 py-1 text-[11px] font-medium text-white"
+                >
+                  Most popular
+                </span>
+
+                <h3 class="text-sm font-semibold text-neutral-900">Studio</h3>
+                <p class="mt-2 text-4xl font-semibold tracking-tight text-neutral-900">
+                  $19<span class="text-base font-normal text-neutral-500">/mo</span>
+                </p>
+                <p class="mt-2 text-sm text-neutral-600">
+                  For solo freelancers.
+                </p>
+
+                <ul class="mt-8 space-y-3 text-sm text-neutral-600">
+                  <li>Unlimited invoices</li>
+                  <li>Tax estimates</li>
+                  <li>Client portal</li>
+                </ul>
+
+                <button
+                  type="button"
+                  class="mt-auto w-full rounded-lg bg-neutral-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-neutral-700"
+                >
+                  Choose Studio
+                </button>
+              </article>
+
+              <!-- Agency -->
+              <article
+                class="flex flex-col rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8"
+              >
+                <h3 class="text-sm font-semibold text-neutral-900">Agency</h3>
+                <p class="mt-2 text-4xl font-semibold tracking-tight text-neutral-900">
+                  $49<span class="text-base font-normal text-neutral-500">/mo</span>
+                </p>
+                <p class="mt-2 text-sm text-neutral-600">
+                  For small teams.
+                </p>
+
+                <ul class="mt-8 space-y-3 text-sm text-neutral-600">
+                  <li>Everything in Studio</li>
+                  <li>5 seats</li>
+                  <li>Priority support</li>
+                </ul>
+
+                <button
+                  type="button"
+                  class="mt-auto w-full rounded-lg border border-neutral-300 px-4 py-2.5 text-sm font-semibold text-neutral-800 transition-colors hover:bg-neutral-50"
+                >
+                  Choose Agency
+                </button>
+              </article>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= SCALE AUDIT ================= -->
+      <div class="mt-8 rounded-xl border border-neutral-200 bg-white p-5">
+        <h2 class="text-sm font-semibold text-neutral-900">
+          The six values refined actually uses
+        </h2>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span
+            class="rounded-md bg-neutral-100 px-2.5 py-1 font-mono text-xs text-neutral-700"
+            >2 · 8px <span class="text-neutral-400">gap-2, mt-2</span></span
+          >
+          <span
+            class="rounded-md bg-neutral-100 px-2.5 py-1 font-mono text-xs text-neutral-700"
+            >3 · 12px <span class="text-neutral-400">mt-3, space-y-3</span></span
+          >
+          <span
+            class="rounded-md bg-neutral-100 px-2.5 py-1 font-mono text-xs text-neutral-700"
+            >4 · 16px <span class="text-neutral-400">mt-4</span></span
+          >
+          <span
+            class="rounded-md bg-neutral-100 px-2.5 py-1 font-mono text-xs text-neutral-700"
+            >6 · 24px <span class="text-neutral-400">gap-6, p-6</span></span
+          >
+          <span
+            class="rounded-md bg-neutral-100 px-2.5 py-1 font-mono text-xs text-neutral-700"
+            >8 · 32px <span class="text-neutral-400">mt-8, p-8</span></span
+          >
+          <span
+            class="rounded-md bg-neutral-100 px-2.5 py-1 font-mono text-xs text-neutral-700"
+            >16/24 · 64/96px <span class="text-neutral-400">py-16, sm:py-24</span></span
+          >
+        </div>
+        <p class="mt-4 text-sm leading-relaxed text-neutral-600">
+          Containers are spaced more generously than their contents
+          (<code class="rounded bg-neutral-100 px-1 font-mono text-xs">gap-6</code>
+          between cards, but
+          <code class="rounded bg-neutral-100 px-1 font-mono text-xs">py-16</code>
+          around the section), so the grid never bleeds into the page.
+        </p>
+      </div>
+
+      <p
+        class="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900"
+      >
+        <span class="font-semibold">Exercise:</span> list every spacing utility in
+        the naive panel, then rebuild it with at most six values. Put the final
+        list at the top of the file as a comment.
+      </p>
+    </main>
+
+    <div
+      class="fixed bottom-3 right-3 rounded-full border border-neutral-200 bg-white/90 px-2.5 py-1 font-mono text-[10px] text-neutral-500 shadow-sm backdrop-blur"
+      aria-hidden="true"
+    >
+      <span id="viewport-width">0</span>px
+    </div>
+
+    <script>
+      (function () {
+        const KEY = "uiux-variant-02";
+        const buttons = document.querySelectorAll("[data-variant]");
+        const panels = document.querySelectorAll("[data-panel]");
+
+        function setVariant(variant) {
+          panels.forEach((panel) => {
+            panel.hidden = panel.dataset.panel !== variant;
+          });
+
+          buttons.forEach((button) => {
+            const active = button.dataset.variant === variant;
+            button.setAttribute("aria-pressed", String(active));
+            button.classList.toggle("bg-white", active);
+            button.classList.toggle("text-neutral-900", active);
+            button.classList.toggle("shadow-sm", active);
+            button.classList.toggle("text-neutral-500", !active);
+          });
+
+          localStorage.setItem(KEY, variant);
+        }
+
+        buttons.forEach((button) => {
+          button.addEventListener("click", () =>
+            setVariant(button.dataset.variant),
+          );
+        });
+
+        setVariant(localStorage.getItem(KEY) || "naive");
+
+        const chip = document.getElementById("viewport-width");
+        function updateWidth() {
+          chip.textContent = window.innerWidth;
+        }
+        updateWidth();
+        window.addEventListener("resize", updateWidth);
+      })();
+    </script>
+  </body>
+</html>

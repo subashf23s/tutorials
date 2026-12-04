@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UI/UX, in code — Course map</title>
+    <link rel="stylesheet" href="./dist/tailwind.css" />
+  </head>
+
+  <body class="bg-neutral-50 text-neutral-900 antialiased">
+    <div class="mx-auto max-w-4xl px-5 py-16 sm:py-24">
+      <header>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400">
+          Course map
+        </p>
+        <h1 class="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
+          UI/UX, in code.
+        </h1>
+        <p class="mt-4 max-w-2xl text-lg leading-relaxed text-neutral-600">
+          24 concepts, each one a runnable page. Read the lesson, toggle
+          <span class="font-medium text-neutral-900">Naive → Refined</span>,
+          then do the exercise. Name the principle before you name the fix.
+        </p>
+
+        <div class="mt-10 flex items-center gap-4">
+          <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-neutral-200">
+            <div
+              id="progress-bar"
+              class="h-full w-0 rounded-full bg-neutral-900 transition-[width] duration-300"
+            ></div>
+          </div>
+          <span
+            id="progress-label"
+            class="shrink-0 text-sm tabular-nums text-neutral-500"
+            >0 / 24</span
+          >
+        </div>
+      </header>
+
+      <!-- Part 1 -->
+      <section class="mt-16">
+        <div
+          class="flex flex-wrap items-baseline justify-between gap-2 border-b border-neutral-200 pb-3"
+        >
+          <h2 class="text-lg font-semibold">Part 1 · Seeing</h2>
+          <span class="text-xs uppercase tracking-wider text-neutral-400"
+            >Visual fundamentals</span
+          >
+        </div>
+
+        <ul class="mt-4 space-y-2">
+          <li
+            class="flex items-start gap-4 rounded-xl border border-neutral-200 bg-white p-4 transition-colors hover:border-neutral-300"
+          >
+            <input
+              type="checkbox"
+              id="ch01"
+              data-chapter="01"
+              class="mt-1 size-4 shrink-0 rounded border-neutral-300 accent-neutral-900"
+            />
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span class="font-mono text-xs text-neutral-400">01</span>
+                <a
+                  href="./concept01-vocabulary/index.html"
+                  class="text-base font-medium hover:underline"
+                  >Vocabulary</a
+                >
+                <span class="text-xs text-neutral-400">hero</span>
+              </div>
+              <p class="mt-1 text-sm text-neutral-600">
+                Name what's wrong before you fix it.
+              </p>
+            </div>
+            <a
+              href="./concept01-vocabulary/README.md"
+              class="mt-0.5 shrink-0 rounded-md border border-neutral-200 px-2 py-1 text-xs text-neutral-500 hover:border-neutral-300 hover:text-neutral-900"
+              >notes</a
+            >
+          </li>
+
+          <li
+            class="flex items-start gap-4 rounded-xl border border-neutral-200 bg-white p-4 transition-colors hover:border-neutral-300"
+          >
+            <input
+              type="checkbox"
+              id="ch02"
+              data-chapter="02"
+              class="mt-1 size-4 shrink-0 rounded border-neutral-300 accent-neutral-900"
+            />
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span class="font-mono text-xs text-neutral-400">02</span>
+                <a
+                  href="./concept02-spacing/index.html"
+                  class="text-base font-medium hover:underline"
+                  >Spacing</a
+                >
+                <span class="text-xs text-neutral-400">pricing cards</span>
+              </div>
+              <p class="mt-1 text-sm text-neutral-600">
+                Rhythm, grouping, and the 4/8pt scale.
+              </p>
+            </div>
+            <a
+              href="./concept02-spacing/README.md"
+              class="mt-0.5 shrink-0 rounded-md border border-neutral-200 px-2 py-1 text-xs text-neutral-500 hover:border-neutral-300 hover:text-neutral-900"
+              >notes</a
+            >
+          </li>
+
+          <li
+            class="flex items-start gap-4 rounded-xl border border-neutral-200 bg-white p-4 transition-colors hover:border-neutral-300"
+          >
+            <input
+              type="checkbox"
+              id="ch03"
+              data-chapter="03"
+              class="mt-1 size-4 shrink-0 rounded border-neutral-300 accent-neutral-900"
+            />
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span class="font-mono text-xs text-neutral-400">03</span>
+                <a
+                  href="./concept03-typography/index.html"
+                  class="text-base font-medium hover:underline"
+                  >Typography</a
+                >
+                <span class="text-xs text-neutral-400">article</span>
+              </div>
+              <p class="mt-1 text-sm text-neutral-600">
+                Scale, measure, and leading that reads.
+              </p>
+            </div>
+            <a
+              href="./concept03-typography/README.md"
+              class="mt-0.5 shrink-0 rounded-md border border-neutral-200 px-2 py-1 text-xs text-neutral-500 hover:border-neutral-300 hover:text-neutral-900"
+              >notes</a
+            >
+          </li>
+
+          <li
+            class="flex items-start gap-4 rounded-xl border border-neutral-200 bg-white p-4 transition-colors hover:border-neutral-300"
+          >
+            <input
+              type="checkbox"
+              id="ch04"
+              data-chapter="04"
+              class="mt-1 size-4 shrink-0 rounded border-neutral-300 accent-neutral-900"
+            />
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span class="font-mono text-xs text-neutral-400">04</span>
+                <a
+                  href="./concept04-color/index.html"
+                  class="text-base font-medium hover:underline"
+                  >Color</a
+                >
+                <span class="text-xs text-neutral-400">palette + contrast</span>
+              </div>
+              <p class="mt-1 text-sm text-neutral-600">
+                Ramps, contrast, and meaning.
+              </p>
+            </div>
+            <a
+              href="./concept04-color/README.md"
+              class="mt-0.5 shrink-0 rounded-md border border-neutral-200 px-2 py-1 text-xs text-neutral-500 hover:border-neutral-300 hover:text-neutral-900"
+              >notes</a
+            >
+          </li>
+        </ul>
+      </section>
+
+      <!-- Part 2 -->
+      <section class="mt-14">
+        <div
+          class="flex flex-wrap items-baseline justify-between gap-2 border-b border-neutral-200 pb-3"
+        >
+          <h2 class="text-lg font-semibold">Part 2 · Structure</h2>
+          <span class="text-xs uppercase tracking-wider text-neutral-400"
+            >Layout systems</span
+          >
+        </div>
+        <ul class="mt-4 space-y-2">
+          <li
+            class="flex items-start gap-4 rounded-xl border border-dashed border-neutral-200 p-4"
+          >
+            <span
+              class="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded border border-neutral-200 text-[10px] text-neutral-300"
+              >·</span
+            >
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span class="font-mono text-xs text-neutral-400">05</span>
+                <span class="text-base font-medium text-neutral-400">Layout</span>
+                <span class="text-xs text-neutral-400">docs page</span>
+              </div>
+              <p class="mt-1 text-sm text-neutral-500">
+                Containment, reading width, and order.
+              </p>
+            </div>
+            <span class="mt-0.5 shrink-0 text-xs text-neutral-400">soon</span>
+          </li>
+          <li
+            class="flex items-start gap-4 rounded-xl border border-dashed border-neutral-200 p-4"
+          >
+            <span
+              class="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded border border-neutral-200 text-[10px] text-neutral-300"
+              >·</span
+            >
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span class="font-mono text-xs text-neutral-400">06</span>
+                <span class="text-base font-medium text-neutral-400">Flexbox</span>
+                <span class="text-xs text-neutral-400">app top bar</span>
+              </div>
+              <p class="mt-1 text-sm text-neutral-500">
+                Rows that survive 320px.
+              </p>
+            </div>
+            <span class="mt-0.5 shrink-0 text-xs text-neutral-400">soon</span>
+          </li>
+          <li
+            class="flex items-start gap-4 rounded-xl border border-dashed border-neutral-200 p-4"
+          >
+            <span
+              class="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded border border-neutral-200 text-[10px] text-neutral-300"
+              >·</span
+            >
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span class="font-mono text-xs text-neutral-400">07</span>
+                <span class="text-base font-medium text-neutral-400">Grid</span>
+                <span class="text-xs text-neutral-400">dashboard shell</span>
+              </div>
+              <p class="mt-1 text-sm text-neutral-500">
+                Composition and container queries.
+              </p>
+            </div>
+            <span class="mt-0.5 shrink-0 text-xs text-neutral-400">soon</span>
+          </li>
+          <li
+            class="flex items-start gap-4 rounded-xl border border-dashed border-neutral-200 p-4"
+          >
+            <span
+              class="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded border border-neutral-200 text-[10px] text-neutral-300"
+              >·</span
+            >
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span class="font-mono text-xs text-neutral-400">08</span>
+                <span class="text-base font-medium text-neutral-400"
+                  >Responsive</span
+                >
+                <span class="text-xs text-neutral-400">hybrid page</span>
+              </div>
+              <p class="mt-1 text-sm text-neutral-500">
+                Decide breakpoints; don't inherit them.
+              </p>
+            </div>
+            <span class="mt-0.5 shrink-0 text-xs text-neutral-400">soon</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Part 3 -->
+      <section class="mt-14">
+        <div
+          class="flex flex-wrap items-baseline justify-between gap-2 border-b border-neutral-200 pb-3"
+        >
+          <h2 class="text-lg font-semibold">Part 3 · Components</h2>
+          <span class="text-xs uppercase tracking-wider text-neutral-400"
+            >Interface anatomy</span
+          >
+        </div>
+        <ul class="mt-4 space-y-2">
+          <li
+            class="flex items-start gap-4 rounded-xl border border-dashed border-neutral-200 p-4"
+          >
+            <span
+              class="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded border border-neutral-200 text-[10px] text-neutral-300"
+              >·</span
+            >
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span class="font-mono text-xs text-neutral-400">09</span>
+                <span class="text-base font-medium text-neutral-400">Buttons</span>
+                <span class="text-xs text-neutral-400">form footer</span>
+              </div>
+              <p class="mt-1 text-sm text-neutral-500">
+                Rank actions; design five states.
+              </p>
+            </div>
+            <span class="mt-0.5 shrink-0 text-xs text-neutral-400">soon</span>
+          </li>
+          <li
+            class="flex items-start gap-4 rounded-xl border border-dashed border-neutral-200 p-4"
+          >
+            <span
+              class="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded border border-neutral-200 text-[10px] text-neutral-300"
+              >·</span
+            >
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span class="font-mono text-xs text-neutral-400">10</span>
+                <span class="text-base font-medium text-neutral-400">Forms</span>
+                <span class="text-xs text-neutral-400">signup</span>
+              </div>
+              <p class="mt-1 text-sm text-neutral-500">
+                Fewer fields, better errors.
+              </p>
+            </div>
+            <span class="mt-0.5 shrink-0 text-xs text-neutral-400">soon</span>
+          </li>
+          <li
+            class="flex items-start gap-4 rounded-xl border border-dashed border-neutral-200 p-4"
+          >
+            <span
+              class="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded border border-neutral-200 text-[10px] text-neutral-300"
+              >·</span
+            >
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span class="font-mono text-xs text-neutral-400">11</span>
+                <span class="text-base font-medium text-neutral-400"
+                  >Navigation</span
+                >
+                <span class="text-xs text-neutral-400">SaaS app</span>
+              </div>
+              <p class="mt-1 text-sm text-neutral-500">
+                Structure nine items into a hierarchy.
+              </p>
+            </div>
+            <span class="mt-0.5 shrink-0 text-xs text-neutral-400">soon</span>
+          </li>
+          <li
+            class="flex items-start gap-4 rounded-xl border border-dashed border-neutral-200 p-4"
+          >
+            <span
+              class="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded border border-neutral-200 text-[10px] text-neutral-300"
+              >·</span
+            >
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span class="font-mono text-xs text-neutral-400">12</span>
+                <span class="text-base font-medium text-neutral-400"
+                  >Cards &amp; lists</span
+                >
+                <span class="text-xs text-neutral-400">admin table</span>
+              </div>
+              <p class="mt-1 text-sm text-neutral-500">
+                Density and the right container.
+              </p>
+            </div>
+            <span class="mt-0.5 shrink-0 text-xs text-neutral-400">soon</span>
+          </li>
+          <li
+            class="flex items-start gap-4 rounded-xl border border-dashed border-neutral-200 p-4"
+          >
+            <span
+              class="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded border border-neutral-200 text-[10px] text-neutral-300"
+              >·</span
+            >
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span class="font-mono text-xs text-neutral-400">13</span>
+                <span class="text-base font-medium text-neutral-400"
+                  >Overlays</span
+                >
+                <span class="text-xs text-neutral-400">interactions</span>
+              </div>
+              <p class="mt-1 text-sm text-neutral-500">
+                Modals, popovers, focus, dismissal.
+              </p>
+            </div>
+            <span class="mt-0.5 shrink-0 text-xs text-neutral-400">soon</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Part 4 -->
+      <section class="mt-14">
+        <div
+          class="flex flex-wrap items-baseline justify-between gap-2 border-b border-neutral-200 pb-3"
+        >
+          <h2 class="text-lg font-semibold">Part 4 · Systems</h2>
+          <span class="text-xs uppercase tracking-wider text-neutral-400"
+            >Scale &amp; consistency</span
+          >
+        </div>
+        <ul class="mt-4 space-y-2">
+          <li
+            class="flex items-start gap-4 rounded-xl border border-dashed border-neutral-200 p-4"
+          >
+            <span
+              class="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded border border-neutral-200 text-[10px] text-neutral-300"
+              >·</span
+            >
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span class="font-mono text-xs text-neutral-400">14</span>
+                <span class="text-base font-medium text-neutral-400">Tokens</span>
+                <span class="text-xs text-neutral-400">whole repo</span>
+              </div>
+              <p class="mt-1 text-sm text-neutral-500">
+                Primitive → semantic → component.
+              </p>
+            </div>
+            <span class="mt-0.5 shrink-0 text-xs text-neutral-400">soon</span>
+          </li>
+          <li
+            class="flex items-start gap-4 rounded-xl border border-dashed border-neutral-200 p-4"
+          >
+            <span
+              class="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded border border-neutral-200 text-[10px] text-neutral-300"
+              >·</span
+            >
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span class="font-mono text-xs text-neutral-400">15</span>
+                <span class="text-base font-medium text-neutral-400"
+                  >Variants</span
+                >
+                <span class="text-xs text-neutral-400">component set</span>
+              </div>
+              <p class="mt-1 text-sm text-neutral-500">
+                Composable primitives, not props soup.
+              </p>
+            </div>
+            <span class="mt-0.5 shrink-0 text-xs text-neutral-400">soon</span>
+          </li>
+          <li
+            class="flex items-start gap-4 rounded-xl border border-dashed border-neutral-200 p-4"
+          >
+            <span
+              class="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded border border-neutral-200 text-[10px] text-neutral-300"
+              >·</span
+            >
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span class="font-mono text-xs text-neutral-400">16</span>
+                <span class="text-base font-medium text-neutral-400"
+                  >Theming</span
+                >
+                <span class="text-xs text-neutral-400">settings</span>
+              </div>
+              <p class="mt-1 text-sm text-neutral-500">
+                Dark mode as a system.
+              </p>
+            </div>
+            <span class="mt-0.5 shrink-0 text-xs text-neutral-400">soon</span>
+          </li>
+          <li
+            class="flex items-start gap-4 rounded-xl border border-dashed border-neutral-200 p-4"
+          >
+            <span
+              class="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded border border-neutral-200 text-[10px] text-neutral-300"
+              >·</span
+            >
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span class="font-mono text-xs text-neutral-400">17</span>
+                <span class="text-base font-medium text-neutral-400">Motion</span>
+                <span class="text-xs text-neutral-400">mobile app</span>
+              </div>
+              <p class="mt-1 text-sm text-neutral-500">
+                Feedback, not decoration.
+              </p>
+            </div>
+            <span class="mt-0.5 shrink-0 text-xs text-neutral-400">soon</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Part 5 -->
+      <section class="mt-14">
+        <div
+          class="flex flex-wrap items-baseline justify-between gap-2 border-b border-neutral-200 pb-3"
+        >
+          <h2 class="text-lg font-semibold">Part 5 · UX</h2>
+          <span class="text-xs uppercase tracking-wider text-neutral-400"
+            >Thinking in flows</span
+          >
+        </div>
+        <ul class="mt-4 space-y-2">
+          <li
+            class="flex items-start gap-4 rounded-xl border border-dashed border-neutral-200 p-4"
+          >
+            <span
+              class="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded border border-neutral-200 text-[10px] text-neutral-300"
+              >·</span
+            >
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span class="font-mono text-xs text-neutral-400">18</span>
+                <span class="text-base font-medium text-neutral-400"
+                  >Heuristics</span
+                >
+                <span class="text-xs text-neutral-400">checkout</span>
+              </div>
+              <p class="mt-1 text-sm text-neutral-500">
+                Mental models and cognitive load.
+              </p>
+            </div>
+            <span class="mt-0.5 shrink-0 text-xs text-neutral-400">soon</span>
+          </li>
+          <li
+            class="flex items-start gap-4 rounded-xl border border-dashed border-neutral-200 p-4"
+          >
+            <span
+              class="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded border border-neutral-200 text-[10px] text-neutral-300"
+              >·</span
+            >
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span class="font-mono text-xs text-neutral-400">19</span>
+                <span class="text-base font-medium text-neutral-400">Flows</span>
+                <span class="text-xs text-neutral-400">onboarding</span>
+              </div>
+              <p class="mt-1 text-sm text-neutral-500">
+                Jobs, tasks, and the happy path.
+              </p>
+            </div>
+            <span class="mt-0.5 shrink-0 text-xs text-neutral-400">soon</span>
+          </li>
+          <li
+            class="flex items-start gap-4 rounded-xl border border-dashed border-neutral-200 p-4"
+          >
+            <span
+              class="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded border border-neutral-200 text-[10px] text-neutral-300"
+              >·</span
+            >
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span class="font-mono text-xs text-neutral-400">20</span>
+                <span class="text-base font-medium text-neutral-400">States</span>
+                <span class="text-xs text-neutral-400">dashboard</span>
+              </div>
+              <p class="mt-1 text-sm text-neutral-500">
+                Empty, loading, error, success.
+              </p>
+            </div>
+            <span class="mt-0.5 shrink-0 text-xs text-neutral-400">soon</span>
+          </li>
+          <li
+            class="flex items-start gap-4 rounded-xl border border-dashed border-neutral-200 p-4"
+          >
+            <span
+              class="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded border border-neutral-200 text-[10px] text-neutral-300"
+              >·</span
+            >
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span class="font-mono text-xs text-neutral-400">21</span>
+                <span class="text-base font-medium text-neutral-400"
+                  >Accessibility</span
+                >
+                <span class="text-xs text-neutral-400">audit</span>
+              </div>
+              <p class="mt-1 text-sm text-neutral-500">
+                Keyboard, focus, semantics, WCAG AA.
+              </p>
+            </div>
+            <span class="mt-0.5 shrink-0 text-xs text-neutral-400">soon</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Part 6 -->
+      <section class="mt-14">
+        <div
+          class="flex flex-wrap items-baseline justify-between gap-2 border-b border-neutral-200 pb-3"
+        >
+          <h2 class="text-lg font-semibold">Part 6 · Craft</h2>
+          <span class="text-xs uppercase tracking-wider text-neutral-400"
+            >Real work</span
+          >
+        </div>
+        <ul class="mt-4 space-y-2">
+          <li
+            class="flex items-start gap-4 rounded-xl border border-dashed border-neutral-200 p-4"
+          >
+            <span
+              class="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded border border-neutral-200 text-[10px] text-neutral-300"
+              >·</span
+            >
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span class="font-mono text-xs text-neutral-400">22</span>
+                <span class="text-base font-medium text-neutral-400"
+                  >Data display</span
+                >
+                <span class="text-xs text-neutral-400">dashboard</span>
+              </div>
+              <p class="mt-1 text-sm text-neutral-500">
+                Charts that don't lie.
+              </p>
+            </div>
+            <span class="mt-0.5 shrink-0 text-xs text-neutral-400">soon</span>
+          </li>
+          <li
+            class="flex items-start gap-4 rounded-xl border border-dashed border-neutral-200 p-4"
+          >
+            <span
+              class="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded border border-neutral-200 text-[10px] text-neutral-300"
+              >·</span
+            >
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span class="font-mono text-xs text-neutral-400">23</span>
+                <span class="text-base font-medium text-neutral-400"
+                  >Critique</span
+                >
+                <span class="text-xs text-neutral-400">your work</span>
+              </div>
+              <p class="mt-1 text-sm text-neutral-500">
+                Audit, rank, and justify the fix list.
+              </p>
+            </div>
+            <span class="mt-0.5 shrink-0 text-xs text-neutral-400">soon</span>
+          </li>
+          <li
+            class="flex items-start gap-4 rounded-xl border border-dashed border-neutral-200 p-4"
+          >
+            <span
+              class="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded border border-neutral-200 text-[10px] text-neutral-300"
+              >·</span
+            >
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span class="font-mono text-xs text-neutral-400">24</span>
+                <span class="text-base font-medium text-neutral-400"
+                  >Case study</span
+                >
+                <span class="text-xs text-neutral-400">your choice</span>
+              </div>
+              <p class="mt-1 text-sm text-neutral-500">
+                Ship one thing and document the decisions.
+              </p>
+            </div>
+            <span class="mt-0.5 shrink-0 text-xs text-neutral-400">soon</span>
+          </li>
+        </ul>
+      </section>
+
+      <footer
+        class="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-neutral-200 pt-6 text-sm text-neutral-500"
+      >
+        <p>
+          Built to be read, broken, and rebuilt.
+          <a href="./plan.md" class="underline hover:text-neutral-900">plan.md</a>
+        </p>
+        <button
+          id="reset-progress"
+          class="text-xs text-neutral-400 underline-offset-2 hover:text-neutral-900 hover:underline"
+        >
+          reset progress
+        </button>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        const KEY = "uiux-progress";
+        const TOTAL = 24;
+        const boxes = Array.from(document.querySelectorAll("input[data-chapter]"));
+        const bar = document.getElementById("progress-bar");
+        const label = document.getElementById("progress-label");
+
+        function read() {
+          try {
+            return new Set(JSON.parse(localStorage.getItem(KEY) || "[]"));
+          } catch {
+            return new Set();
+          }
+        }
+
+        function write(done) {
+          localStorage.setItem(KEY, JSON.stringify([...done]));
+        }
+
+        function render(done) {
+          boxes.forEach((box) => {
+            box.checked = done.has(box.dataset.chapter);
+          });
+          const n = done.size;
+          label.textContent = n + " / " + TOTAL;
+          bar.style.width = (n / TOTAL) * 100 + "%";
+        }
+
+        const done = read();
+        render(done);
+
+        boxes.forEach((box) => {
+          box.addEventListener("change", () => {
+            if (box.checked) done.add(box.dataset.chapter);
+            else done.delete(box.dataset.chapter);
+            write(done);
+            render(done);
+          });
+        });
+
+        document.getElementById("reset-progress").addEventListener("click", () => {
+          done.clear();
+          write(done);
+          render(done);
+        });
+      })();
+    </script>
+  </body>
+</html>
