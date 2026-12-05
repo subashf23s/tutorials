@@ -1,0 +1,16 @@
+{
+  "name": "animations",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CSS animation lab: hero, hover, scroll, transitions, text/SVG, performance",
+  "scripts": {
+    "build": "tailwindcss -i ./src/input.css -o ./dist/tailwind.css --minify",
+    "watch": "tailwindcss -i ./src/input.css -o ./dist/tailwind.css --watch",
+    "dev": "npm run watch",
+    "serve": "python3 -m http.server 3001"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

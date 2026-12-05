@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>04 · Page &amp; view transitions — Motion Lab</title>
+    <link rel="stylesheet" href="../dist/tailwind.css" />
+    <style>
+      /* ---------- 02 theme swap ---------- */
+      .theme-card {
+        --t-bg: #fffdf8;
+        --t-ink: #14130f;
+        --t-muted: #6b665c;
+        --t-line: #ddd7ca;
+        --t-accent: #5b3df5;
+        background-color: var(--t-bg);
+        color: var(--t-ink);
+        transition:
+          background-color 0.45s ease,
+          color 0.45s ease,
+          border-color 0.45s ease;
+      }
+      .theme-card:has(#mode-night:checked) {
+        --t-bg: #14130f;
+        --t-ink: #f5f3ee;
+        --t-muted: #a9a396;
+        --t-line: #3a3831;
+        --t-accent: #d9f56d;
+      }
+      .theme-card .t-surface {
+        background-color: color-mix(in oklab, var(--t-bg), var(--t-ink) 6%);
+        border-color: var(--t-line);
+        transition:
+          background-color 0.45s ease,
+          border-color 0.45s ease;
+      }
+      .theme-card .t-accent {
+        color: var(--t-accent);
+        transition: color 0.45s ease;
+      }
+      .theme-card .mode-label {
+        cursor: pointer;
+        border-radius: 9999px;
+        padding: 0.25rem 0.75rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--t-muted);
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease;
+      }
+      .theme-card:has(#mode-day:checked) label[for="mode-day"],
+      .theme-card:has(#mode-night:checked) label[for="mode-night"] {
+        background-color: var(--t-ink);
+        color: var(--t-bg);
+      }
+      .theme-card:has(#mode-day:focus-visible) label[for="mode-day"],
+      .theme-card:has(#mode-night:focus-visible) label[for="mode-night"] {
+        outline: 2px solid var(--t-accent);
+        outline-offset: 2px;
+      }
+
+      /* ---------- 03 modal ---------- */
+      .modal {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        display: grid;
+        place-items: center;
+        padding: 1rem;
+        visibility: hidden;
+        opacity: 0;
+        transition:
+          opacity 0.25s ease,
+          visibility 0s linear 0.25s;
+      }
+      .modal:target {
+        visibility: visible;
+        opacity: 1;
+        transition:
+          opacity 0.25s ease,
+          visibility 0s linear 0s;
+      }
+      .modal-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgb(20 19 15 / 0.5);
+        backdrop-filter: blur(3px);
+      }
+      .modal-card {
+        position: relative;
+        width: min(26rem, 100%);
+        transform: translateY(1rem) scale(0.96);
+        transition: transform 0.4s var(--ease-out-back);
+      }
+      .modal:target .modal-card {
+        transform: translateY(0) scale(1);
+      }
+
+      /* ---------- 04 popover ---------- */
+      .menu-pop {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        width: min(24rem, calc(100vw - 2rem));
+        height: fit-content;
+        padding: 0.5rem;
+        border: 1px solid #ddd7ca;
+        border-radius: 1rem;
+        background: #fffdf8;
+        color: #14130f;
+        box-shadow: 0 30px 60px -30px rgb(20 19 15 / 0.5);
+        opacity: 0;
+        transform: translateY(-10px) scale(0.97);
+        transition:
+          opacity 0.2s ease,
+          transform 0.3s var(--ease-out-back),
+          display 0.3s allow-discrete,
+          overlay 0.3s allow-discrete;
+      }
+      .menu-pop:popover-open {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      @starting-style {
+        .menu-pop:popover-open {
+          opacity: 0;
+          transform: translateY(-10px) scale(0.97);
+        }
+      }
+      .menu-pop::backdrop {
+        background: rgb(20 19 15 / 0.3);
+        backdrop-filter: blur(2px);
+      }
+      .menu-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        border-radius: 0.6rem;
+        padding: 0.6rem 0.75rem;
+        font-size: 0.875rem;
+        transition: background-color 0.15s ease;
+      }
+      .menu-item:hover,
+      .menu-item:focus-visible {
+        background: #f5f3ee;
+      }
+
+      /* ---------- 05 radio tabs ---------- */
+      .tabs .panel {
+        display: none;
+      }
+      .tabs:has(#tab-a:checked) #panel-a,
+      .tabs:has(#tab-b:checked) #panel-b,
+      .tabs:has(#tab-c:checked) #panel-c {
+        display: block;
+        animation: panel-in 0.35s var(--ease-out-expo);
+      }
+      @keyframes panel-in {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .tabs .tab {
+        border-radius: 9999px;
+        padding: 0.4rem 0.9rem;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: #6b665c;
+        cursor: pointer;
+        transition:
+          background-color 0.2s ease,
+          color 0.2s ease;
+      }
+      .tabs .tab:hover {
+        color: #14130f;
+      }
+      .tabs:has(#tab-a:checked) label[for="tab-a"],
+      .tabs:has(#tab-b:checked) label[for="tab-b"],
+      .tabs:has(#tab-c:checked) label[for="tab-c"] {
+        background: #14130f;
+        color: #f5f3ee;
+      }
+      .tabs:has(#tab-a:focus-visible) label[for="tab-a"],
+      .tabs:has(#tab-b:focus-visible) label[for="tab-b"],
+      .tabs:has(#tab-c:focus-visible) label[for="tab-c"] {
+        outline: 2px solid #5b3df5;
+        outline-offset: 2px;
+      }
+
+      /* ---------- 06 accordion ---------- */
+      .acc-body {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.4s var(--ease-out-expo);
+      }
+      details[open] .acc-body {
+        grid-template-rows: 1fr;
+      }
+      .acc-body > div {
+        overflow: hidden;
+      }
+      .acc-chevron {
+        transition: transform 0.3s var(--ease-out-expo);
+      }
+      details[open] .acc-chevron {
+        transform: rotate(180deg);
+      }
+
+      /* ---------- 07 success morph ---------- */
+      .save-btn {
+        position: relative;
+        display: inline-grid;
+        place-items: center;
+        min-width: 9.5rem;
+        border-radius: 9999px;
+        background: #14130f;
+        padding: 0.65rem 1.25rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #f5f3ee;
+        cursor: pointer;
+        transition:
+          background-color 0.35s ease,
+          transform 0.2s var(--ease-out-back);
+      }
+      .save-btn:active {
+        transform: scale(0.97);
+      }
+      .save-idle,
+      .save-done {
+        grid-area: 1 / 1;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        transition:
+          opacity 0.25s ease,
+          transform 0.3s var(--ease-out-back);
+      }
+      .save-done {
+        opacity: 0;
+        transform: translateY(6px) scale(0.95);
+        color: #d9f56d;
+      }
+      .save-check {
+        stroke-dasharray: 20;
+        stroke-dashoffset: 20;
+        transition: stroke-dashoffset 0.3s var(--ease-out-expo) 0.15s;
+      }
+      #saved:checked ~ .save-wrap .save-btn {
+        background: #1f4030;
+      }
+      #saved:checked ~ .save-wrap .save-idle {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.95);
+      }
+      #saved:checked ~ .save-wrap .save-done {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      #saved:checked ~ .save-wrap .save-check {
+        stroke-dashoffset: 0;
+      }
+    </style>
+  </head>
+
+  <body class="min-h-dvh bg-paper text-ink antialiased">
+    <header class="sticky top-0 z-40 border-b border-line bg-paper/85 backdrop-blur">
+      <div class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
+        <a href="../index.html" class="text-sm text-muted transition-colors hover:text-ink">← Motion Lab</a>
+        <span class="hidden text-line sm:inline">/</span>
+        <span class="font-mono text-xs text-muted">04</span>
+        <h1 class="text-sm font-semibold">Page &amp; view transitions</h1>
+        <nav class="ml-auto flex items-center gap-2 text-xs">
+          <a href="#demos" class="rounded-md border border-line px-2.5 py-1.5 text-muted transition-colors hover:border-ink hover:text-ink">Demos</a>
+          <a href="README.md" class="rounded-md border border-line px-2.5 py-1.5 text-muted transition-colors hover:border-ink hover:text-ink">Notes</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="demos" class="mx-auto max-w-5xl scroll-mt-20 px-4 py-10">
+      <p class="max-w-2xl text-sm leading-relaxed text-muted">
+        A view transition is continuity: the browser snapshots the old state,
+        the new state renders, and named elements morph between them. Use it
+        for navigation, theme changes, and anything that replaces a whole
+        surface — not for every hover.
+      </p>
+
+      <!-- ============ 01 cross-document ============ -->
+      <section class="mt-10">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">01 · Cross-document transition</h2>
+          <span class="font-mono text-[11px] text-muted">@view-transition · no JS</span>
+        </div>
+
+        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+          <a href="../01-hero-landing/index.html" class="group rounded-2xl border border-line bg-card p-6 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-24px_rgb(20_19_15/0.45)]">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-muted">Try it</p>
+            <p class="mt-2 text-lg font-semibold group-hover:text-accent">Navigate to chapter 01 →</p>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              The header is shared between pages with
+              <code class="font-mono text-xs">view-transition-name: lab-header</code>.
+              In Chrome, Edge, and Safari the header stays put while the content
+              cross-fades.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-2 border-t border-line pt-4 font-mono text-[10px] uppercase tracking-wider text-muted">
+              <span class="rounded-full bg-paper px-2 py-1">Chrome 126+</span>
+              <span class="rounded-full bg-paper px-2 py-1">Safari 18+</span>
+              <span class="rounded-full bg-paper px-2 py-1">Edge 126+</span>
+              <span class="rounded-full bg-paper px-2 py-1">CSS only</span>
+            </div>
+          </a>
+
+          <div class="rounded-2xl border border-line bg-ink p-6 text-paper">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-lime">The whole setup</p>
+            <pre class="mt-3 overflow-x-auto font-mono text-[11px] leading-relaxed text-paper/80"><code>@view-transition {
+  navigation: auto;
+}
+
+header.sticky {
+  view-transition-name: lab-header;
+}
+
+::view-transition-old(lab-header),
+::view-transition-new(lab-header) {
+  animation-duration: 240ms;
+}</code></pre>
+            <p class="mt-3 text-xs leading-relaxed text-paper/50">
+              Firefox falls back to a normal navigation. Nothing breaks; you
+              just lose the morph.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 02 theme ============ -->
+      <section class="mt-12">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">02 · Theme swap</h2>
+          <span class="font-mono text-[11px] text-muted">:has() + custom properties</span>
+        </div>
+
+        <div class="theme-card mt-4 rounded-2xl border border-line p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="t-accent font-mono text-[10px] uppercase tracking-widest">Appearance</p>
+              <p class="mt-1 text-lg font-semibold">Pick a surface</p>
+            </div>
+            <div class="flex rounded-full border p-1" style="border-color: var(--t-line)">
+              <input type="radio" name="mode" id="mode-day" class="sr-only" checked />
+              <label for="mode-day" class="mode-label">Day</label>
+              <input type="radio" name="mode" id="mode-night" class="sr-only" />
+              <label for="mode-night" class="mode-label">Night</label>
+            </div>
+          </div>
+
+          <div class="t-surface mt-6 rounded-xl border p-5">
+            <div class="flex items-center justify-between">
+              <p class="text-sm font-semibold">Invoice #1042</p>
+              <span class="rounded-full border px-2 py-0.5 font-mono text-[10px]" style="border-color: var(--t-line)">Paid</span>
+            </div>
+            <p class="mt-3 font-display text-3xl">$4,200.00</p>
+            <p class="mt-1 text-xs" style="color: var(--t-muted)">Sent 12 Nov · viewed 2 minutes ago</p>
+            <div class="mt-4 h-1.5 overflow-hidden rounded-full" style="background-color: var(--t-line)">
+              <div class="h-full w-4/5 rounded-full" style="background-color: var(--t-accent)"></div>
+            </div>
+          </div>
+
+          <p class="mt-5 text-sm leading-relaxed" style="color: var(--t-muted)">
+            One checked radio changes five custom properties on the card.
+            Consuming elements transition their own colour, so the swap is a
+            smooth 450ms instead of a flash. No theme script, no class toggling.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ 03 modal ============ -->
+      <section class="mt-12">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">03 · Modal</h2>
+          <span class="font-mono text-[11px] text-muted">:target + visibility</span>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center gap-4 rounded-2xl border border-line bg-card p-6 sm:p-8">
+          <a href="#invite" class="rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-paper transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0">
+            Open invite dialog
+          </a>
+          <p class="max-w-md text-sm leading-relaxed text-muted">
+            The overlay is in the DOM, hidden with
+            <code class="font-mono text-xs">visibility</code>. Clicking the link
+            makes it <code class="font-mono text-xs">:target</code>, which
+            restores visibility without a script and lets the card spring in.
+          </p>
+        </div>
+
+        <div id="invite" class="modal" role="dialog" aria-modal="true" aria-labelledby="invite-title">
+          <a href="#demos" class="modal-backdrop" aria-label="Close dialog"></a>
+          <div class="modal-card rounded-2xl border border-line bg-card p-6 shadow-2xl">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <p class="font-mono text-[10px] uppercase tracking-widest text-muted">Share access</p>
+                <h3 id="invite-title" class="mt-1 text-lg font-semibold">Invite a teammate</h3>
+              </div>
+              <a href="#demos" class="grid size-8 place-items-center rounded-full border border-line text-muted transition-colors hover:border-ink hover:text-ink" aria-label="Close">✕</a>
+            </div>
+            <label class="mt-5 block text-xs font-medium text-muted" for="invite-email">Email address</label>
+            <input id="invite-email" type="email" placeholder="sam@studio.co" class="mt-1 w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/20" />
+            <div class="mt-4 flex items-center justify-between">
+              <button type="button" class="text-sm text-muted transition-colors hover:text-ink">Cancel</button>
+              <button type="button" class="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white transition-transform duration-200 hover:-translate-y-0.5">Send invite</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 04 popover ============ -->
+      <section class="mt-12">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">04 · Popover + @starting-style</h2>
+          <span class="font-mono text-[11px] text-muted">top layer · allow-discrete</span>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center gap-4 rounded-2xl border border-line bg-card p-6 sm:p-8">
+          <button type="button" popovertarget="command-menu" class="rounded-full border border-ink px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-ink hover:text-paper">
+            Open command menu
+          </button>
+          <p class="max-w-md text-sm leading-relaxed text-muted">
+            The popover API puts the menu in the top layer, handles Escape and
+            light-dismiss, and needs no JavaScript.
+            <code class="font-mono text-xs">@starting-style</code> gives it an
+            enter animation even though it was
+            <code class="font-mono text-xs">display: none</code> a moment ago.
+          </p>
+        </div>
+
+        <div id="command-menu" popover class="menu-pop">
+          <div class="flex items-center gap-2 border-b border-line px-3 py-2">
+            <span class="font-mono text-[11px] text-muted">⌘K</span>
+            <span class="text-sm text-muted">Jump to…</span>
+            <button type="button" popovertarget="command-menu" popovertargetaction="hide" class="ml-auto text-xs text-muted hover:text-ink">Esc</button>
+          </div>
+          <div class="mt-1">
+            <a href="#demos" class="menu-item"><span class="grid size-7 place-items-center rounded-md bg-accent-soft font-mono text-[10px] text-accent">01</span> Scroll motion</a>
+            <a href="#demos" class="menu-item"><span class="grid size-7 place-items-center rounded-md bg-lime font-mono text-[10px] text-lime-ink">02</span> Text &amp; SVG</a>
+            <a href="#demos" class="menu-item"><span class="grid size-7 place-items-center rounded-md bg-paper font-mono text-[10px] text-muted ring-1 ring-line">03</span> Performance</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 05 tabs ============ -->
+      <section class="mt-12">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">05 · Tabs</h2>
+          <span class="font-mono text-[11px] text-muted">radio group + :has()</span>
+        </div>
+
+        <div class="tabs mt-4 rounded-2xl border border-line bg-card p-6 sm:p-8">
+          <input type="radio" name="tabs" id="tab-a" class="sr-only" checked />
+          <input type="radio" name="tabs" id="tab-b" class="sr-only" />
+          <input type="radio" name="tabs" id="tab-c" class="sr-only" />
+
+          <div class="flex flex-wrap gap-1 rounded-full bg-paper p-1" aria-label="Plan details">
+            <label for="tab-a" class="tab">Overview</label>
+            <label for="tab-b" class="tab">Usage</label>
+            <label for="tab-c" class="tab">Billing</label>
+          </div>
+
+          <div id="panel-a" class="panel mt-5">
+            <h3 class="text-sm font-semibold">One plan, one price</h3>
+            <p class="mt-2 max-w-lg text-sm leading-relaxed text-muted">
+              $24 per seat, billed monthly. Unlimited invoices, two team
+              members free, and no per-transfer fee. The panel fades up 6px on
+              selection — enough to signal change without delaying the read.
+            </p>
+          </div>
+          <div id="panel-b" class="panel mt-5">
+            <h3 class="text-sm font-semibold">Usage this month</h3>
+            <p class="mt-2 max-w-lg text-sm leading-relaxed text-muted">
+              184 invoices sent, 171 paid, median time to payment 4.2 days.
+              Nothing is metered; this panel is reporting, not billing.
+            </p>
+          </div>
+          <div id="panel-c" class="panel mt-5">
+            <h3 class="text-sm font-semibold">Invoices and receipts</h3>
+            <p class="mt-2 max-w-lg text-sm leading-relaxed text-muted">
+              Every charge produces a PDF and a plain-text receipt. Update the
+              card in two fields; the next invoice uses it automatically.
+            </p>
+          </div>
+
+          <p class="mt-6 border-t border-line pt-4 text-xs leading-relaxed text-muted">
+            Honest note: native radios make the tabs keyboard-operable, but a
+            production tablist should still use
+            <code class="font-mono text-xs">aria-selected</code> and arrow-key
+            handling. This demo shows the motion, not a full ARIA widget.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ 06 accordion ============ -->
+      <section class="mt-12">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">06 · Accordion</h2>
+          <span class="font-mono text-[11px] text-muted">details + grid-template-rows</span>
+        </div>
+
+        <div class="mt-4 space-y-3">
+          <details class="group rounded-xl border border-line bg-card px-5 py-4" open>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold [&::-webkit-details-marker]:hidden">
+              How long does setup take?
+              <span class="acc-chevron text-muted" aria-hidden="true">⌄</span>
+            </summary>
+            <div class="acc-body mt-3">
+              <div>
+                <p class="text-sm leading-relaxed text-muted">
+                  About two minutes. Company name, one client, one line item.
+                  Everything else can wait until you send the first invoice.
+                </p>
+              </div>
+            </div>
+          </details>
+
+          <details class="group rounded-xl border border-line bg-card px-5 py-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold [&::-webkit-details-marker]:hidden">
+              Can I import existing invoices?
+              <span class="acc-chevron text-muted" aria-hidden="true">⌄</span>
+            </summary>
+            <div class="acc-body mt-3">
+              <div>
+                <p class="text-sm leading-relaxed text-muted">
+                  Yes — CSV with four columns: client, amount, currency, due
+                  date. Rows that fail validation are listed with the reason,
+                  not silently dropped.
+                </p>
+              </div>
+            </div>
+          </details>
+
+          <details class="group rounded-xl border border-line bg-card px-5 py-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold [&::-webkit-details-marker]:hidden">
+              What happens if I cancel?
+              <span class="acc-chevron text-muted" aria-hidden="true">⌄</span>
+            </summary>
+            <div class="acc-body mt-3">
+              <div>
+                <p class="text-sm leading-relaxed text-muted">
+                  You keep access until the end of the paid period. Invoices and
+                  receipts stay downloadable for 90 days, then the account is
+                  deleted.
+                </p>
+              </div>
+            </div>
+          </details>
+        </div>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          <span class="font-medium text-ink">Why grid rows:</span> animating
+          <code class="font-mono text-xs">height: auto</code> used to require a
+          measured pixel value. A 0fr → 1fr grid row interpolates natively, so
+          the content can be any size and still animate both ways.
+        </p>
+      </section>
+
+      <!-- ============ 07 success ============ -->
+      <section class="mt-12">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">07 · Success morph</h2>
+          <span class="font-mono text-[11px] text-muted">state change, not decoration</span>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center gap-6 rounded-2xl border border-line bg-card p-6 sm:p-8">
+          <input type="checkbox" id="saved" class="sr-only" />
+          <div class="save-wrap">
+            <label for="saved" class="save-btn">
+              <span class="save-idle">Save changes</span>
+              <span class="save-done">
+                Saved
+                <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                  <path class="save-check" d="m5 12 4.5 4.5L19 7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </label>
+          </div>
+          <p class="max-w-md text-sm leading-relaxed text-muted">
+            The button keeps its size while the label and colour swap, so the
+            page does not reflow. The check draws itself in 300ms — a small
+            proof that the save happened, not a celebration.
+          </p>
+        </div>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          <span class="font-medium text-ink">Rule:</span> a state transition
+          should be quicker than the action it confirms. If saving takes two
+          seconds, the morph should still be under 400ms.
+        </p>
+      </section>
+
+      <div class="mt-12 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-card p-4 text-sm">
+        <p class="text-muted"><span class="font-semibold text-ink">Next:</span> type and vector motion.</p>
+        <a href="../05-text-svg/index.html" class="rounded-full bg-ink px-4 py-2 font-semibold text-paper transition-transform duration-300 hover:-translate-y-0.5">05 · Text &amp; SVG →</a>
+      </div>
+    </main>
+  </body>
+</html>

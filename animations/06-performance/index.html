@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>06 · Animation performance — Motion Lab</title>
+    <link rel="stylesheet" href="../dist/tailwind.css" />
+    <style>
+      /* ---------- 01 transform vs left ---------- */
+      .race-track {
+        position: relative;
+        height: 3.5rem;
+        border-radius: 0.75rem;
+        background: #fffdf8;
+        border: 1px solid #ddd7ca;
+        overflow: hidden;
+      }
+      .race-dot {
+        position: absolute;
+        top: 50%;
+        left: 0.5rem;
+        width: 1.75rem;
+        height: 1.75rem;
+        margin-top: -0.875rem;
+        border-radius: 0.5rem;
+      }
+      .race-transform .race-dot {
+        animation: race-transform 2.4s ease-in-out infinite alternate;
+      }
+      .race-left .race-dot {
+        animation: race-left 2.4s ease-in-out infinite alternate;
+      }
+      @keyframes race-transform {
+        from { transform: translateX(0); }
+        to { transform: translateX(min(68vw, 20rem)); }
+      }
+      @keyframes race-left {
+        from { left: 0.5rem; }
+        to { left: calc(min(68vw, 20rem) + 0.5rem); }
+      }
+      .layout-flash {
+        animation: layout-flash 2.4s ease-in-out infinite alternate;
+      }
+      @keyframes layout-flash {
+        from { box-shadow: inset 0 0 0 0 rgb(220 38 38 / 0); }
+        to { box-shadow: inset 0 0 0 2px rgb(220 38 38 / 0.55); }
+      }
+
+      /* ---------- 02 paint vs composite ---------- */
+      .pulse-shadow {
+        animation: pulse-shadow 2s ease-in-out infinite alternate;
+      }
+      @keyframes pulse-shadow {
+        from { box-shadow: 0 2px 4px rgb(20 19 15 / 0.15); }
+        to { box-shadow: 0 24px 48px rgb(20 19 15 / 0.4); }
+      }
+      .pulse-ring::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        box-shadow: 0 0 0 2px #5b3df5;
+        opacity: 0;
+        transform: scale(1);
+        animation: pulse-ring 2s ease-in-out infinite alternate;
+      }
+      @keyframes pulse-ring {
+        from { opacity: 0.15; transform: scale(1); }
+        to { opacity: 0.8; transform: scale(1.06); }
+      }
+
+      /* ---------- 03 will-change ---------- */
+      .promote-demo .promo-card {
+        transition:
+          transform 0.3s var(--ease-out-expo),
+          box-shadow 0.3s ease;
+      }
+      .promote-demo .promo-card:hover {
+        transform: translateY(-6px) scale(1.02);
+        box-shadow: 0 20px 40px -24px rgb(20 19 15 / 0.5);
+      }
+      #promote:checked ~ .promote-demo .promo-card {
+        will-change: transform;
+      }
+      #promote:checked ~ .promote-demo .layer-badge {
+        background: #d9f56d;
+        color: #2d3406;
+      }
+
+      /* ---------- 04 content-visibility ---------- */
+      #cv:checked ~ .cv-list .cv-row {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 4.25rem;
+      }
+
+      /* ---------- 05 reduced motion ---------- */
+      .motion-demo .bob {
+        animation: bob 2s ease-in-out infinite;
+      }
+      @keyframes bob {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-0.75rem); }
+      }
+      .motion-demo .spin {
+        animation: spin-slow 2.4s linear infinite;
+      }
+      .motion-demo .fade {
+        animation: fade-in 1.6s ease-in-out infinite alternate;
+      }
+      .reduced-sim *,
+      .reduced-sim *::before,
+      .reduced-sim *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      /* ---------- 06 budget ---------- */
+      .budget-fill {
+        animation: budget 3s var(--ease-out-expo) both;
+        transform-origin: 0 50%;
+      }
+      @keyframes budget {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+      .playhead {
+        animation: playhead 3s linear infinite;
+      }
+      @keyframes playhead {
+        from { left: 0%; }
+        to { left: 100%; }
+      }
+
+      /* ---------- 07 backdrop-filter ---------- */
+      .glass-heavy {
+        backdrop-filter: blur(18px) saturate(160%);
+      }
+      .glass-anim::before {
+        content: "";
+        position: absolute;
+        inset: -40%;
+        z-index: 0;
+        background: conic-gradient(from 0deg, #5b3df5, #d9f56d, #5b3df5);
+        opacity: 0.35;
+        animation: spin-slow 8s linear infinite;
+      }
+      .glass-anim > * {
+        position: relative;
+        z-index: 1;
+      }
+    </style>
+  </head>
+
+  <body class="min-h-dvh bg-paper text-ink antialiased">
+    <header class="sticky top-0 z-40 border-b border-line bg-paper/85 backdrop-blur">
+      <div class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
+        <a href="../index.html" class="text-sm text-muted transition-colors hover:text-ink">← Motion Lab</a>
+        <span class="hidden text-line sm:inline">/</span>
+        <span class="font-mono text-xs text-muted">06</span>
+        <h1 class="text-sm font-semibold">Performance</h1>
+        <nav class="ml-auto flex items-center gap-2 text-xs">
+          <a href="#demos" class="rounded-md border border-line px-2.5 py-1.5 text-muted transition-colors hover:border-ink hover:text-ink">Demos</a>
+          <a href="README.md" class="rounded-md border border-line px-2.5 py-1.5 text-muted transition-colors hover:border-ink hover:text-ink">Notes</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="demos" class="mx-auto max-w-5xl scroll-mt-20 px-4 py-10">
+      <p class="max-w-2xl text-sm leading-relaxed text-muted">
+        Every frame has about 16.7ms on a 60Hz screen. Most of that is spent in
+        style, layout, paint, and composite, in that order. The skill is knowing
+        which properties skip which stages — and measuring instead of guessing.
+      </p>
+
+      <!-- ============ 01 transform vs left ============ -->
+      <section class="mt-10">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">01 · Transform vs left</h2>
+          <span class="font-mono text-[11px] text-muted">two identical movements</span>
+        </div>
+
+        <div class="mt-4 rounded-2xl border border-line bg-card p-6 sm:p-8">
+          <div class="space-y-6">
+            <div>
+              <div class="mb-2 flex items-center justify-between text-xs">
+                <span class="font-semibold">translateX</span>
+                <span class="font-mono text-[10px] text-muted">compositor only · no layout, no paint</span>
+              </div>
+              <div class="race-track race-transform">
+                <div class="race-dot bg-accent"></div>
+              </div>
+            </div>
+            <div>
+              <div class="mb-2 flex items-center justify-between text-xs">
+                <span class="font-semibold">left</span>
+                <span class="font-mono text-[10px] text-muted">layout + paint every frame</span>
+              </div>
+              <div class="race-track race-left layout-flash">
+                <div class="race-dot bg-danger"></div>
+              </div>
+            </div>
+          </div>
+          <p class="mt-6 text-sm leading-relaxed text-muted">
+            Both dots travel the same distance at the same speed. In DevTools,
+            the second row repaints the strip on every frame; the first one only
+            updates a compositor transform. On a fast laptop you may not see the
+            difference — on a mid-range phone, you will.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ 02 paint ============ -->
+      <section class="mt-12">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">02 · Paint vs composite</h2>
+          <span class="font-mono text-[11px] text-muted">shadow blur is expensive</span>
+        </div>
+
+        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+          <div class="pulse-shadow rounded-2xl border border-line bg-card p-6">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-danger">box-shadow</p>
+            <p class="mt-3 text-lg font-semibold">Painted every frame</p>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              A large blurred shadow forces the browser to re-rasterise the card
+              as the blur radius changes. One card is fine; forty in a list is
+              not.
+            </p>
+          </div>
+
+          <div class="pulse-ring relative rounded-2xl border border-line bg-card p-6">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-accent">ring + opacity</p>
+            <p class="mt-3 text-lg font-semibold">Composited every frame</p>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              A pseudo-element scales and fades. The card itself never repaints.
+              The visual is slightly different — that is the trade, and it is
+              usually the right one.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 03 will-change ============ -->
+      <section class="mt-12">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">03 · will-change</h2>
+          <span class="font-mono text-[11px] text-muted">a hint, not a switch</span>
+        </div>
+
+        <div class="mt-4 rounded-2xl border border-line bg-card p-6 sm:p-8">
+          <input type="checkbox" id="promote" class="sr-only" />
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <p class="text-sm leading-relaxed text-muted">
+              Hover the card. Toggle the hint and hover again.
+            </p>
+            <label for="promote" class="layer-badge cursor-pointer rounded-full bg-paper px-3 py-1.5 font-mono text-[10px] text-muted ring-1 ring-line transition-colors">
+              will-change: transform
+            </label>
+          </div>
+
+          <div class="promote-demo mt-5 grid gap-3 sm:grid-cols-3">
+            <div class="promo-card rounded-xl border border-line bg-paper p-4">
+              <div class="h-16 rounded-lg bg-[linear-gradient(135deg,#5b3df5,#b8a9ff)]"></div>
+              <p class="mt-3 text-sm font-semibold">Hover me</p>
+            </div>
+            <div class="promo-card rounded-xl border border-line bg-paper p-4">
+              <div class="h-16 rounded-lg bg-[linear-gradient(135deg,#d9f56d,#5b3df5)]"></div>
+              <p class="mt-3 text-sm font-semibold">Then me</p>
+            </div>
+            <div class="promo-card rounded-xl border border-line bg-paper p-4">
+              <div class="h-16 rounded-lg bg-[linear-gradient(135deg,#14130f,#6b665c)]"></div>
+              <p class="mt-3 text-sm font-semibold">And me</p>
+            </div>
+          </div>
+
+          <p class="mt-5 text-sm leading-relaxed text-muted">
+            <span class="font-medium text-ink">Warning:</span> a permanent
+            <code class="font-mono text-xs">will-change</code> on every card
+            keeps every layer alive, which costs memory and can make scrolling
+            worse. Add it just before an interaction and remove it after, or
+            accept it only on the one element that is always animating.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ 04 content-visibility ============ -->
+      <section class="mt-12">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">04 · content-visibility</h2>
+          <span class="font-mono text-[11px] text-muted">skip off-screen work</span>
+        </div>
+
+        <div class="mt-4 rounded-2xl border border-line bg-card p-4 sm:p-6">
+          <input type="checkbox" id="cv" class="sr-only" />
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <p class="text-sm leading-relaxed text-muted">
+              A long list of rows. Toggle containment.
+            </p>
+            <label for="cv" class="cursor-pointer rounded-full bg-ink px-3 py-1.5 font-mono text-[10px] text-paper">
+              content-visibility: auto
+            </label>
+          </div>
+
+          <div class="cv-list mt-4 max-h-[26rem] space-y-2 overflow-y-auto rounded-xl bg-paper p-3">
+            <div class="cv-row flex items-center gap-3 rounded-lg border border-line bg-card px-4 py-3"><span class="font-mono text-[10px] text-muted">001</span><span class="text-sm font-semibold">Maya Chen</span><span class="ml-auto font-mono text-[10px] text-muted">$1,240 · paid</span></div>
+            <div class="cv-row flex items-center gap-3 rounded-lg border border-line bg-card px-4 py-3"><span class="font-mono text-[10px] text-muted">002</span><span class="text-sm font-semibold">Owen Park</span><span class="ml-auto font-mono text-[10px] text-muted">$860 · sent</span></div>
+            <div class="cv-row flex items-center gap-3 rounded-lg border border-line bg-card px-4 py-3"><span class="font-mono text-[10px] text-muted">003</span><span class="text-sm font-semibold">Priya Nair</span><span class="ml-auto font-mono text-[10px] text-muted">$2,400 · paid</span></div>
+            <div class="cv-row flex items-center gap-3 rounded-lg border border-line bg-card px-4 py-3"><span class="font-mono text-[10px] text-muted">004</span><span class="text-sm font-semibold">Luis Ortega</span><span class="ml-auto font-mono text-[10px] text-muted">$310 · overdue</span></div>
+            <div class="cv-row flex items-center gap-3 rounded-lg border border-line bg-card px-4 py-3"><span class="font-mono text-[10px] text-muted">005</span><span class="text-sm font-semibold">Amina Yusuf</span><span class="ml-auto font-mono text-[10px] text-muted">$1,975 · paid</span></div>
+            <div class="cv-row flex items-center gap-3 rounded-lg border border-line bg-card px-4 py-3"><span class="font-mono text-[10px] text-muted">006</span><span class="text-sm font-semibold">Jonas Weber</span><span class="ml-auto font-mono text-[10px] text-muted">$640 · draft</span></div>
+            <div class="cv-row flex items-center gap-3 rounded-lg border border-line bg-card px-4 py-3"><span class="font-mono text-[10px] text-muted">007</span><span class="text-sm font-semibold">Sofia Rossi</span><span class="ml-auto font-mono text-[10px] text-muted">$1,120 · paid</span></div>
+            <div class="cv-row flex items-center gap-3 rounded-lg border border-line bg-card px-4 py-3"><span class="font-mono text-[10px] text-muted">008</span><span class="text-sm font-semibold">Noah Kim</span><span class="ml-auto font-mono text-[10px] text-muted">$540 · sent</span></div>
+            <div class="cv-row flex items-center gap-3 rounded-lg border border-line bg-card px-4 py-3"><span class="font-mono text-[10px] text-muted">009</span><span class="text-sm font-semibold">Elena Petrova</span><span class="ml-auto font-mono text-[10px] text-muted">$3,050 · paid</span></div>
+            <div class="cv-row flex items-center gap-3 rounded-lg border border-line bg-card px-4 py-3"><span class="font-mono text-[10px] text-muted">010</span><span class="text-sm font-semibold">Tom Okafor</span><span class="ml-auto font-mono text-[10px] text-muted">$780 · overdue</span></div>
+            <div class="cv-row flex items-center gap-3 rounded-lg border border-line bg-card px-4 py-3"><span class="font-mono text-[10px] text-muted">011</span><span class="text-sm font-semibold">Hana Sato</span><span class="ml-auto font-mono text-[10px] text-muted">$1,460 · paid</span></div>
+            <div class="cv-row flex items-center gap-3 rounded-lg border border-line bg-card px-4 py-3"><span class="font-mono text-[10px] text-muted">012</span><span class="text-sm font-semibold">Ben Carter</span><span class="ml-auto font-mono text-[10px] text-muted">$920 · sent</span></div>
+            <div class="cv-row flex items-center gap-3 rounded-lg border border-line bg-card px-4 py-3"><span class="font-mono text-[10px] text-muted">013</span><span class="text-sm font-semibold">Ava Müller</span><span class="ml-auto font-mono text-[10px] text-muted">$2,210 · paid</span></div>
+            <div class="cv-row flex items-center gap-3 rounded-lg border border-line bg-card px-4 py-3"><span class="font-mono text-[10px] text-muted">014</span><span class="text-sm font-semibold">Ravi Shah</span><span class="ml-auto font-mono text-[10px] text-muted">$410 · draft</span></div>
+            <div class="cv-row flex items-center gap-3 rounded-lg border border-line bg-card px-4 py-3"><span class="font-mono text-[10px] text-muted">015</span><span class="text-sm font-semibold">Clara Dubois</span><span class="ml-auto font-mono text-[10px] text-muted">$1,690 · paid</span></div>
+            <div class="cv-row flex items-center gap-3 rounded-lg border border-line bg-card px-4 py-3"><span class="font-mono text-[10px] text-muted">016</span><span class="text-sm font-semibold">Miles Grant</span><span class="ml-auto font-mono text-[10px] text-muted">$1,005 · sent</span></div>
+            <div class="cv-row flex items-center gap-3 rounded-lg border border-line bg-card px-4 py-3"><span class="font-mono text-[10px] text-muted">017</span><span class="text-sm font-semibold">Yara Haddad</span><span class="ml-auto font-mono text-[10px] text-muted">$2,860 · paid</span></div>
+            <div class="cv-row flex items-center gap-3 rounded-lg border border-line bg-card px-4 py-3"><span class="font-mono text-[10px] text-muted">018</span><span class="text-sm font-semibold">Felix Braun</span><span class="ml-auto font-mono text-[10px] text-muted">$730 · overdue</span></div>
+          </div>
+
+          <p class="mt-4 text-sm leading-relaxed text-muted">
+            The intrinsic size stops the scrollbar from jumping when rows are
+            skipped. Use this for long lists and below-the-fold sections — not
+            for the hero, and not when off-screen content must be measurable.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ 05 reduced motion ============ -->
+      <section class="mt-12">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">05 · Reduced motion, side by side</h2>
+          <span class="font-mono text-[11px] text-muted">simulated, not detected</span>
+        </div>
+
+        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+          <div class="motion-demo rounded-2xl border border-line bg-card p-6">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-muted">Default motion</p>
+            <div class="mt-6 flex items-center gap-6">
+              <span class="bob size-10 rounded-xl bg-accent"></span>
+              <svg viewBox="0 0 24 24" class="spin size-8 text-ink" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke-opacity="0.2" />
+                <path d="M21 12a9 9 0 0 0-9-9" stroke-linecap="round" />
+              </svg>
+              <span class="fade size-10 rounded-full bg-lime"></span>
+            </div>
+            <p class="mt-6 text-sm leading-relaxed text-muted">
+              Bob, spin, and fade — the kind of ambient motion that makes some
+              people nauseous or unable to focus.
+            </p>
+          </div>
+
+          <div class="reduced-sim rounded-2xl border-2 border-ink bg-card p-6">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-ink">prefers-reduced-motion</p>
+            <div class="mt-6 flex items-center gap-6">
+              <span class="bob size-10 rounded-xl bg-accent"></span>
+              <svg viewBox="0 0 24 24" class="spin size-8 text-ink" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke-opacity="0.2" />
+                <path d="M21 12a9 9 0 0 0-9-9" stroke-linecap="round" />
+              </svg>
+              <span class="fade size-10 rounded-full bg-lime"></span>
+            </div>
+            <p class="mt-6 text-sm leading-relaxed text-muted">
+              Same components, no motion. State is still communicated by colour
+              and position, so nothing is lost.
+            </p>
+          </div>
+        </div>
+
+        <pre class="mt-4 overflow-x-auto rounded-xl bg-ink p-5 font-mono text-[11px] leading-relaxed text-paper/80"><code>@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}</code></pre>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          This lab ships that rule globally in
+          <code class="font-mono text-xs">src/input.css</code>. Zeroing the delay
+          is not optional: entrances use <code class="font-mono text-xs">both</code>
+          fill, so a delayed animation holds its invisible from-state until the
+          delay ends. Without the delay reset, reduced-motion users briefly see
+          blank headings. The better version also removes transforms and
+          disables marquees in the affected components.
+        </p>
+      </section>
+
+      <!-- ============ 06 budget ============ -->
+      <section class="mt-12">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">06 · The 16.7ms budget</h2>
+          <span class="font-mono text-[11px] text-muted">60fps · one frame</span>
+        </div>
+
+        <div class="mt-4 rounded-2xl border border-line bg-card p-6 sm:p-8">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold">A healthy frame</span>
+            <span class="font-mono text-[10px] text-muted">≈ 8ms of work</span>
+          </div>
+          <div class="mt-2 flex h-5 overflow-hidden rounded-full bg-paper">
+            <div class="budget-fill h-full w-[12%] bg-muted"></div>
+            <div class="budget-fill h-full w-[18%] bg-accent" style="animation-delay: 0.1s"></div>
+            <div class="budget-fill h-full w-[20%] bg-lime" style="animation-delay: 0.2s"></div>
+            <div class="budget-fill h-full w-[16%] bg-ink" style="animation-delay: 0.3s"></div>
+          </div>
+          <div class="mt-2 flex flex-wrap gap-4 font-mono text-[10px] text-muted">
+            <span>style</span><span>layout</span><span>paint</span><span>composite</span>
+            <span class="ml-auto">remaining headroom</span>
+          </div>
+
+          <div class="mt-7 flex items-center justify-between text-xs">
+            <span class="font-semibold">An over-budget frame</span>
+            <span class="font-mono text-[10px] text-danger">22ms → dropped frame</span>
+          </div>
+          <div class="relative mt-2 h-5 overflow-hidden rounded-full bg-paper">
+            <div class="flex h-full w-[130%]">
+              <div class="budget-fill h-full w-[8%] bg-muted"></div>
+              <div class="budget-fill h-full w-[34%] bg-danger" style="animation-delay: 0.1s"></div>
+              <div class="budget-fill h-full w-[45%] bg-warning" style="animation-delay: 0.2s"></div>
+              <div class="budget-fill h-full w-[30%] bg-ink" style="animation-delay: 0.3s"></div>
+            </div>
+            <div class="playhead absolute inset-y-0 w-0.5 bg-ink"></div>
+          </div>
+          <p class="mt-4 text-sm leading-relaxed text-muted">
+            Layout and paint dominate this frame. The playhead marks the 60fps
+            deadline; anything past it is a missed frame and a visible stutter.
+            The fix is almost always fewer properties, not a faster computer.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ 07 table ============ -->
+      <section class="mt-12">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">07 · Property cost table</h2>
+          <span class="font-mono text-[11px] text-muted">what each property triggers</span>
+        </div>
+
+        <div class="mt-4 overflow-x-auto rounded-2xl border border-line bg-card">
+          <table class="w-full min-w-[34rem] text-left text-sm">
+            <thead class="border-b border-line text-[10px] uppercase tracking-wider text-muted">
+              <tr>
+                <th scope="col" class="px-5 py-3 font-semibold">Property</th>
+                <th scope="col" class="px-5 py-3 font-semibold">Stages</th>
+                <th scope="col" class="px-5 py-3 font-semibold">Verdict</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-line">
+              <tr>
+                <td class="px-5 py-3 font-mono text-xs">transform</td>
+                <td class="px-5 py-3 text-muted">composite</td>
+                <td class="px-5 py-3 text-success">Safe for continuous motion</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3 font-mono text-xs">opacity</td>
+                <td class="px-5 py-3 text-muted">composite</td>
+                <td class="px-5 py-3 text-success">Safe for continuous motion</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3 font-mono text-xs">filter</td>
+                <td class="px-5 py-3 text-muted">paint + composite</td>
+                <td class="px-5 py-3 text-warning">Fine in small areas</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3 font-mono text-xs">box-shadow</td>
+                <td class="px-5 py-3 text-muted">paint</td>
+                <td class="px-5 py-3 text-warning">Avoid animating blur radius</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3 font-mono text-xs">background-color</td>
+                <td class="px-5 py-3 text-muted">paint</td>
+                <td class="px-5 py-3 text-warning">Cheap on small surfaces</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3 font-mono text-xs">clip-path</td>
+                <td class="px-5 py-3 text-muted">paint + composite</td>
+                <td class="px-5 py-3 text-warning">Keep the clipped area small</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3 font-mono text-xs">width / height</td>
+                <td class="px-5 py-3 text-muted">layout + paint</td>
+                <td class="px-5 py-3 text-danger">Avoid per-frame animation</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3 font-mono text-xs">top / left</td>
+                <td class="px-5 py-3 text-muted">layout + paint</td>
+                <td class="px-5 py-3 text-danger">Use transform instead</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3 font-mono text-xs">backdrop-filter</td>
+                <td class="px-5 py-3 text-muted">paint + composite</td>
+                <td class="px-5 py-3 text-danger">Never animate on large surfaces</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+          <div id="glass" class="glass-anim relative scroll-mt-24 overflow-hidden rounded-2xl border border-line bg-card p-6">
+            <div class="glass-heavy relative rounded-xl border border-white/40 bg-white/10 p-5">
+              <p class="font-mono text-[10px] uppercase tracking-widest text-muted">Animated backdrop</p>
+              <p class="mt-2 text-sm font-semibold">Blur + moving gradient = expensive</p>
+            </div>
+            <p class="mt-4 text-sm leading-relaxed text-muted">
+              A spinning gradient behind a 18px backdrop blur re-blurs a large
+              area every frame. Fine for a hero on desktop, painful on a phone.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-line bg-card p-6">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-muted">Isolate the work</p>
+            <pre class="mt-3 overflow-x-auto rounded-lg bg-ink p-3 font-mono text-[10px] leading-relaxed text-paper/75"><code>.card {
+  contain: layout paint;
+  will-change: transform;
+}
+.card.ok {
+  content-visibility: auto;
+}</code></pre>
+            <p class="mt-3 text-sm leading-relaxed text-muted">
+              <code class="font-mono text-xs">contain</code> stops layout and
+              paint from escaping the card. It is not a magic speed-up — it
+              limits the blast radius of a change.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 08 workflow ============ -->
+      <section class="mt-12">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">08 · Debug workflow</h2>
+          <span class="font-mono text-[11px] text-muted">measure, then change one thing</span>
+        </div>
+
+        <ol class="mt-4 space-y-3">
+          <li class="flex gap-4 rounded-xl border border-line bg-card p-4">
+            <span class="font-mono text-xs text-accent">01</span>
+            <p class="text-sm leading-relaxed text-muted"><span class="font-semibold text-ink">Record a performance profile</span> while the animation runs. Do not trust how it looks on your machine.</p>
+          </li>
+          <li class="flex gap-4 rounded-xl border border-line bg-card p-4">
+            <span class="font-mono text-xs text-accent">02</span>
+            <p class="text-sm leading-relaxed text-muted"><span class="font-semibold text-ink">Enable paint flashing.</span> If the whole card flashes every frame, you are animating paint.</p>
+          </li>
+          <li class="flex gap-4 rounded-xl border border-line bg-card p-4">
+            <span class="font-mono text-xs text-accent">03</span>
+            <p class="text-sm leading-relaxed text-muted"><span class="font-semibold text-ink">Check Layers.</span> Too many promoted layers use memory; too few mean layout work.</p>
+          </li>
+          <li class="flex gap-4 rounded-xl border border-line bg-card p-4">
+            <span class="font-mono text-xs text-accent">04</span>
+            <p class="text-sm leading-relaxed text-muted"><span class="font-semibold text-ink">Throttle to 4× CPU</span> and test on the cheapest device you support. That is the real target.</p>
+          </li>
+          <li class="flex gap-4 rounded-xl border border-line bg-card p-4">
+            <span class="font-mono text-xs text-accent">05</span>
+            <p class="text-sm leading-relaxed text-muted"><span class="font-semibold text-ink">Then reduce:</span> fewer properties, shorter distances, smaller areas, fewer simultaneous animations.</p>
+          </li>
+        </ol>
+      </section>
+
+      <div class="mt-12 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-card p-4 text-sm">
+        <p class="text-muted"><span class="font-semibold text-ink">Done:</span> all six chapters. Go build something.</p>
+        <a href="../index.html" class="rounded-full bg-ink px-4 py-2 font-semibold text-paper transition-transform duration-300 hover:-translate-y-0.5">Back to the lab →</a>
+      </div>
+    </main>
+  </body>
+</html>

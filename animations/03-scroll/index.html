@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>03 · Scroll motion — Motion Lab</title>
+    <link rel="stylesheet" href="../dist/tailwind.css" />
+    <style>
+      /* ---------- 01 reading progress ---------- */
+      .read-progress {
+        display: none;
+      }
+      @supports (animation-timeline: scroll()) {
+        .read-progress {
+          display: block;
+          transform-origin: 0 50%;
+          animation: read-progress linear both;
+          animation-timeline: scroll(root block);
+        }
+        .nav-chip {
+          animation: nav-chip linear both;
+          animation-timeline: scroll(root block);
+          animation-range: 0 260px;
+        }
+      }
+      @keyframes read-progress {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+      @keyframes nav-chip {
+        from { opacity: 0; transform: translateY(-4px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      /* ---------- 02 reveal on entry ---------- */
+      .reveal {
+        animation: reveal-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 28%;
+      }
+      .reveal-2 { animation-range: entry 6% cover 34%; }
+      .reveal-3 { animation-range: entry 12% cover 40%; }
+      @keyframes reveal-in {
+        from { opacity: 0; transform: translateY(2rem); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      /* ---------- 03 parallax ---------- */
+      .parallax-art {
+        animation: parallax linear both;
+        animation-timeline: view();
+        animation-range: cover 0% cover 100%;
+      }
+      @keyframes parallax {
+        from { transform: translateY(-9%) scale(1.08); }
+        to { transform: translateY(9%) scale(1.08); }
+      }
+
+      /* ---------- 04 sticky story ---------- */
+      .story {
+        view-timeline: --story block;
+        timeline-scope: --story;
+      }
+      .story-fill {
+        transform-origin: 50% 0;
+        animation: story-fill linear both;
+        animation-timeline: --story;
+        animation-range: cover 20% cover 80%;
+      }
+      @keyframes story-fill {
+        from { transform: scaleY(0); }
+        to { transform: scaleY(1); }
+      }
+      .story-step {
+        animation: step-dim linear both;
+        animation-timeline: view();
+        animation-range: cover 15% cover 65%;
+      }
+      @keyframes step-dim {
+        from { opacity: 0.35; }
+        to { opacity: 1; }
+      }
+
+      /* ---------- 05 snap gallery ---------- */
+      .gallery-wrap {
+        timeline-scope: --gallery;
+      }
+      .gallery {
+        scroll-timeline: --gallery inline;
+      }
+      .gallery-progress {
+        display: none;
+      }
+      @supports (animation-timeline: --gallery) {
+        .gallery-progress {
+          display: block;
+          transform-origin: 0 50%;
+          animation: grow-x linear both;
+          animation-timeline: --gallery;
+        }
+      }
+      @keyframes grow-x {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+      .gallery::-webkit-scrollbar { height: 6px; }
+      .gallery::-webkit-scrollbar-thumb { background: #ddd7ca; border-radius: 999px; }
+
+      /* ---------- 06 scroll-linked colour ---------- */
+      .colour-band {
+        background-color: var(--color-accent-soft);
+        animation: band-colour linear both;
+        animation-timeline: view();
+        animation-range: entry 10% exit 90%;
+      }
+      @keyframes band-colour {
+        from { background-color: #ece8ff; }
+        50% { background-color: #d9f56d; }
+        to { background-color: #14130f; }
+      }
+      .band-card {
+        animation: band-card linear both;
+        animation-timeline: view();
+        animation-range: entry 20% exit 70%;
+      }
+      @keyframes band-card {
+        from { opacity: 0; transform: translateY(1.5rem); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      /* Fallback note: without scroll-timeline support the content is simply
+         visible at its final state. Nothing is hidden behind motion. */
+    </style>
+  </head>
+
+  <body class="min-h-dvh bg-paper text-ink antialiased">
+    <div class="read-progress fixed inset-x-0 top-0 z-50 h-1 bg-accent" aria-hidden="true"></div>
+
+    <header class="sticky top-0 z-40 border-b border-line bg-paper/85 backdrop-blur">
+      <div class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
+        <a href="../index.html" class="text-sm text-muted transition-colors hover:text-ink">← Motion Lab</a>
+        <span class="hidden text-line sm:inline">/</span>
+        <span class="font-mono text-xs text-muted">03</span>
+        <h1 class="text-sm font-semibold">Scroll motion</h1>
+        <span class="nav-chip hidden rounded-full bg-accent-soft px-2 py-0.5 font-mono text-[10px] text-accent sm:inline">scrolling</span>
+        <nav class="ml-auto flex items-center gap-2 text-xs">
+          <a href="#demos" class="rounded-md border border-line px-2.5 py-1.5 text-muted transition-colors hover:border-ink hover:text-ink">Demos</a>
+          <a href="README.md" class="rounded-md border border-line px-2.5 py-1.5 text-muted transition-colors hover:border-ink hover:text-ink">Notes</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="demos" class="mx-auto max-w-5xl scroll-mt-20 px-4 py-10">
+      <p class="max-w-2xl text-sm leading-relaxed text-muted">
+        Scroll-driven CSS moves the playhead from the scroll position. The page
+        becomes a timeline: no observers, no listeners, no frames dropped to
+        JavaScript. The demos below are all CSS — and if a browser lacks
+        support, every one degrades to readable static content.
+      </p>
+
+      <!-- ============ 01 progress ============ -->
+      <section class="mt-10">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">01 · Reading progress</h2>
+          <span class="font-mono text-[11px] text-muted">scroll(root block)</span>
+        </div>
+
+        <div class="mt-4 rounded-2xl border border-line bg-card p-6 sm:p-8">
+          <div class="flex items-center gap-4">
+            <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-paper">
+              <div class="read-progress h-full rounded-full bg-accent"></div>
+            </div>
+            <span class="font-mono text-[11px] text-muted">page scroll → width</span>
+          </div>
+          <p class="mt-4 text-sm leading-relaxed text-muted">
+            The bar at the very top of this page is the same trick at document
+            scale: <code class="rounded bg-paper px-1 py-0.5 font-mono text-xs">animation-timeline: scroll(root block)</code>.
+            One keyframe scales the bar from 0 to 1. The small “scrolling” chip
+            in the header uses the same timeline with
+            <code class="rounded bg-paper px-1 py-0.5 font-mono text-xs">animation-range: 0 260px</code>
+            so it appears only after you leave the intro.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ 02 reveals ============ -->
+      <section class="mt-12">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">02 · Reveal on entry</h2>
+          <span class="font-mono text-[11px] text-muted">view() · 0% → 28%</span>
+        </div>
+
+        <div class="mt-4 space-y-4">
+          <article class="reveal rounded-2xl border border-line bg-card p-6">
+            <div class="flex items-start gap-4">
+              <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-accent-soft font-mono text-xs text-accent">A</span>
+              <div>
+                <h3 class="text-sm font-semibold">The card enters, then settles</h3>
+                <p class="mt-1 text-sm leading-relaxed text-muted">
+                  This card starts 32px low and transparent. It finishes the
+                  animation at 28% of its entry into the viewport — well before
+                  it reaches the middle of the screen, so it never competes with
+                  reading.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="reveal reveal-2 rounded-2xl border border-line bg-card p-6">
+            <div class="flex items-start gap-4">
+              <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-lime font-mono text-xs text-lime-ink">B</span>
+              <div>
+                <h3 class="text-sm font-semibold">A range, not a trigger</h3>
+                <p class="mt-1 text-sm leading-relaxed text-muted">
+                  <code class="font-mono text-xs">entry 6% cover 34%</code> shifts
+                  the window slightly later. Because it is continuous, scrolling
+                  back up reverses it perfectly. There is no “is it visible yet?”
+                  state to debug.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="reveal reveal-3 rounded-2xl border border-line bg-card p-6">
+            <div class="flex items-start gap-4">
+              <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-ink font-mono text-xs text-paper">C</span>
+              <div>
+                <h3 class="text-sm font-semibold">Content is always in the DOM</h3>
+                <p class="mt-1 text-sm leading-relaxed text-muted">
+                  Nothing is display:none waiting for a script. In a browser
+                  without scroll timelines the final state is what you get, so
+                  search, print, and assistive tech see the full page.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          <span class="font-medium text-ink">Rule:</span> reveals should finish
+          in the first third of entry and travel fewer than 40px. Large, slow
+          entrances make a page feel heavy.
+        </p>
+      </section>
+
+      <!-- ============ 03 parallax ============ -->
+      <section class="mt-12">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">03 · Parallax band</h2>
+          <span class="font-mono text-[11px] text-muted">view() · cover 0% → 100%</span>
+        </div>
+
+        <div class="mt-4 overflow-hidden rounded-2xl border border-line bg-ink">
+          <div class="relative h-72 overflow-hidden">
+            <div class="parallax-art absolute inset-x-0 -top-[10%] h-[120%] bg-[radial-gradient(circle_at_30%_25%,#b8a9ff,transparent_45%),radial-gradient(circle_at_75%_65%,#d9f56d,transparent_40%),linear-gradient(135deg,#4526d8,#14130f)]" aria-hidden="true"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" aria-hidden="true"></div>
+            <div class="absolute inset-x-0 bottom-0 p-6 text-paper sm:p-8">
+              <p class="font-mono text-[10px] uppercase tracking-widest text-lime">Depth without parallax libraries</p>
+              <p class="mt-2 max-w-md font-display text-2xl leading-snug">The art moves ±9% while the section crosses the viewport.</p>
+            </div>
+          </div>
+        </div>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          The layer is 120% tall and offset -10%, so the edges never show. Keep
+          parallax under 15% and put it on decorative art only. Text that moves
+          independently of the page is a reading problem, not a delight.
+        </p>
+      </section>
+
+      <!-- ============ 04 sticky story ============ -->
+      <section class="mt-12">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">04 · Sticky scrollytelling</h2>
+          <span class="font-mono text-[11px] text-muted">position: sticky + named timeline</span>
+        </div>
+
+        <div class="story mt-4 grid gap-6 rounded-2xl border border-line bg-card p-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] sm:p-8">
+          <div class="hidden sm:block">
+            <div class="sticky top-24">
+              <p class="font-mono text-[10px] uppercase tracking-widest text-muted">The project</p>
+              <p class="mt-3 font-display text-3xl leading-tight">From 9 steps to 5.</p>
+              <div class="mt-6 h-40 w-1 rounded-full bg-paper">
+                <div class="story-fill h-full w-full rounded-full bg-accent"></div>
+              </div>
+              <div class="mt-5 flex gap-2 text-[10px] text-muted">
+                <span class="rounded-full bg-paper px-2 py-1">audit</span>
+                <span class="rounded-full bg-paper px-2 py-1">rebuild</span>
+                <span class="rounded-full bg-paper px-2 py-1">measure</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-24 py-6">
+            <div class="story-step">
+              <p class="font-mono text-xs text-accent">Step 01</p>
+              <h3 class="mt-2 text-lg font-semibold">Audit every screen</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                Nine screens, four of them collecting the same company address.
+                The first win was deletion, not animation.
+              </p>
+            </div>
+            <div class="story-step">
+              <p class="font-mono text-xs text-accent">Step 02</p>
+              <h3 class="mt-2 text-lg font-semibold">Find the real drop-off</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                Session replays showed people abandoning at the team-size
+                question, not at payment. The flow was optimised for the wrong
+                step.
+              </p>
+            </div>
+            <div class="story-step">
+              <p class="font-mono text-xs text-accent">Step 03</p>
+              <h3 class="mt-2 text-lg font-semibold">Rebuild around one path</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                Five steps, one question per screen, a visible total, and Back
+                that never loses input.
+              </p>
+            </div>
+            <div class="story-step">
+              <p class="font-mono text-xs text-accent">Step 04</p>
+              <h3 class="mt-2 text-lg font-semibold">Measure honestly</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                Completion went from 41% to 68% over six weeks. The report says
+                six weeks and shows the sample size.
+              </p>
+            </div>
+          </div>
+        </div>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          The fill bar is driven by a named view timeline on the story
+          container, not by each step. One timeline, one progress indicator —
+          much easier to keep in sync than four observers.
+        </p>
+      </section>
+
+      <!-- ============ 05 snap gallery ============ -->
+      <section class="mt-12">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">05 · Horizontal snap gallery</h2>
+          <span class="font-mono text-[11px] text-muted">scroll-timeline + timeline-scope</span>
+        </div>
+
+        <div class="gallery-wrap mt-4 rounded-2xl border border-line bg-card p-4 sm:p-6">
+          <div class="flex items-center gap-3">
+            <div class="h-1 flex-1 overflow-hidden rounded-full bg-paper">
+              <div class="gallery-progress h-full rounded-full bg-accent"></div>
+            </div>
+            <span class="font-mono text-[10px] text-muted">drag / swipe →</span>
+          </div>
+
+          <div class="gallery mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3">
+            <article class="w-64 shrink-0 snap-start rounded-xl bg-ink p-5 text-paper">
+              <p class="font-mono text-[10px] text-lime">01 / audit</p>
+              <p class="mt-2 text-lg font-semibold">Screen inventory</p>
+              <p class="mt-2 text-sm text-paper/60">Every route, every state, every dead end.</p>
+            </article>
+            <article class="w-64 shrink-0 snap-start rounded-xl bg-accent p-5 text-white">
+              <p class="font-mono text-[10px] text-white/60">02 / flow</p>
+              <p class="mt-2 text-lg font-semibold">Tap-through prototype</p>
+              <p class="mt-2 text-sm text-white/70">Five screens, real copy, no lorem ipsum.</p>
+            </article>
+            <article class="w-64 shrink-0 snap-start rounded-xl bg-lime p-5 text-lime-ink">
+              <p class="font-mono text-[10px] text-lime-ink/60">03 / test</p>
+              <p class="mt-2 text-lg font-semibold">Five sessions</p>
+              <p class="mt-2 text-sm text-lime-ink/70">Watch where the thumb hesitates.</p>
+            </article>
+            <article class="w-64 shrink-0 snap-start rounded-xl bg-card p-5 ring-1 ring-line">
+              <p class="font-mono text-[10px] text-muted">04 / ship</p>
+              <p class="mt-2 text-lg font-semibold">Small, measured release</p>
+              <p class="mt-2 text-sm text-muted">One variant, one metric, one week.</p>
+            </article>
+          </div>
+        </div>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          <code class="font-mono text-xs">timeline-scope</code> on the wrapper lets
+          the progress bar — which sits outside the scroller — reference the
+          gallery's named timeline. Without it, the bar would have to live
+          inside the scrolling content.
+        </p>
+      </section>
+
+      <!-- ============ 06 colour ============ -->
+      <section class="mt-12">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">06 · Scroll-linked colour</h2>
+          <span class="font-mono text-[11px] text-muted">background-color over a view range</span>
+        </div>
+
+        <div class="colour-band mt-4 overflow-hidden rounded-2xl p-6 sm:p-10">
+          <div class="band-card max-w-md rounded-xl bg-card/90 p-6 backdrop-blur">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-muted">Mood shift</p>
+            <p class="mt-2 font-display text-2xl leading-snug">
+              The same section travels from lavender to lime to ink as you scroll.
+            </p>
+            <p class="mt-3 text-sm leading-relaxed text-muted">
+              Colour interpolation is continuous, so the transition has no
+              start-stop feel. Use this for one chapter break, not for every
+              band on the page.
+            </p>
+          </div>
+        </div>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          <span class="font-medium text-ink">Accessibility:</span> the card keeps
+          an opaque surface, so text contrast never depends on where the scroll
+          happens to be. Never let a scroll-linked background run behind live
+          text.
+        </p>
+      </section>
+
+      <div class="mt-12 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-card p-4 text-sm">
+        <p class="text-muted"><span class="font-semibold text-ink">Next:</span> moving between views without a hard cut.</p>
+        <a href="../04-transitions/index.html" class="rounded-full bg-ink px-4 py-2 font-semibold text-paper transition-transform duration-300 hover:-translate-y-0.5">04 · Transitions →</a>
+      </div>
+    </main>
+  </body>
+</html>

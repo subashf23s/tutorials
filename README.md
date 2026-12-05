@@ -6,6 +6,7 @@ folder with its own dependencies, build step, and entry point.
 | Folder | Topic | Start here |
 | --- | --- | --- |
 | [`frontend-ui-ux/`](./frontend-ui-ux/) | UI/UX design in plain HTML + Tailwind CSS | [`frontend-ui-ux/index.html`](./frontend-ui-ux/index.html) |
+| [`animations/`](./animations/) | CSS animation lab: hero, hover, scroll, transitions, text/SVG, performance | [`animations/index.html`](./animations/index.html) |
 | `dsa/` | Data structures & algorithms *(planned)* | — |
 | `system-design/` | System design *(planned)* | — |
 
@@ -15,14 +16,21 @@ folder with its own dependencies, build step, and entry point.
 .
 ├── README.md               # this index
 ├── .gitignore              # shared ignore rules
-└── frontend-ui-ux/         # one topic = one folder
+├── frontend-ui-ux/         # one topic = one folder
+│   ├── README.md
+│   ├── plan.md
+│   ├── index.html          # course map
+│   ├── package.json
+│   ├── src/input.css
+│   ├── dist/               # generated, gitignored
+│   └── concept01-vocabulary/ … concept24-case-study/
+└── animations/             # second topic, same shape
     ├── README.md
-    ├── plan.md
-    ├── index.html          # course map
+    ├── index.html          # lab index
     ├── package.json
-    ├── src/input.css
+    ├── src/input.css       # tokens + shared keyframes
     ├── dist/               # generated, gitignored
-    └── concept01-vocabulary/ … concept24-case-study/
+    └── 01-hero-landing/ … 06-performance/
 ```
 
 ## Running a tutorial
@@ -36,11 +44,20 @@ npm run dev      # rebuild styles on save
 npm run serve    # http://localhost:3000 in a second terminal
 ```
 
+For the animation lab:
+
+```bash
+cd animations
+npm install
+npm run dev      # rebuild styles on save
+npm run serve    # http://localhost:3001 in a second terminal
+```
+
 Or build once and open the HTML files directly:
 
 ```bash
-cd frontend-ui-ux
-npm run build
+cd frontend-ui-ux && npm run build
+cd animations && npm run build
 ```
 
 ## Adding a tutorial

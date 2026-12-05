@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Motion Lab — CSS animation examples</title>
+    <link rel="stylesheet" href="./dist/tailwind.css" />
+    <style>
+      .hero-line > span {
+        display: inline-block;
+        animation: rise-mask 0.9s var(--ease-out-expo) both;
+      }
+      .hero-line:nth-child(2) > span {
+        animation-delay: 0.08s;
+      }
+      .hero-line:nth-child(3) > span {
+        animation-delay: 0.16s;
+      }
+
+      .orb {
+        animation: drift 18s ease-in-out infinite;
+      }
+
+      .preview-rise {
+        animation: preview-rise 2.4s var(--ease-out-expo) infinite;
+        transform-origin: bottom;
+      }
+      .preview-rise:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+      .preview-rise:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      @keyframes preview-rise {
+        0%,
+        15% {
+          transform: scaleY(0.15);
+          opacity: 0.4;
+        }
+        45%,
+        70% {
+          transform: scaleY(1);
+          opacity: 1;
+        }
+        100% {
+          transform: scaleY(0.15);
+          opacity: 0.4;
+        }
+      }
+
+      .preview-sweep {
+        background: linear-gradient(
+          100deg,
+          transparent 20%,
+          rgb(255 255 255 / 0.35) 45%,
+          transparent 70%
+        );
+        background-size: 250% 100%;
+        animation: shimmer 2.6s linear infinite;
+      }
+
+      .preview-progress {
+        animation: preview-progress 2.8s var(--ease-out) infinite;
+      }
+      @keyframes preview-progress {
+        0% {
+          width: 8%;
+        }
+        70%,
+        100% {
+          width: 100%;
+        }
+      }
+
+      .preview-swap-a {
+        animation: swap-a 3s ease-in-out infinite;
+      }
+      .preview-swap-b {
+        animation: swap-b 3s ease-in-out infinite;
+      }
+      @keyframes swap-a {
+        0%,
+        40% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+        55%,
+        100% {
+          opacity: 0;
+          transform: translateY(-8px) scale(0.96);
+        }
+      }
+      @keyframes swap-b {
+        0%,
+        40% {
+          opacity: 0;
+          transform: translateY(8px) scale(0.96);
+        }
+        55%,
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .preview-draw circle {
+        stroke-dasharray: 264;
+        animation: preview-draw 3s ease-in-out infinite;
+      }
+      @keyframes preview-draw {
+        0% {
+          stroke-dashoffset: 264;
+        }
+        45%,
+        70% {
+          stroke-dashoffset: 0;
+        }
+        100% {
+          stroke-dashoffset: -264;
+        }
+      }
+
+      .preview-transform {
+        animation: preview-transform 2.2s var(--ease-out-expo) infinite alternate;
+      }
+      .preview-layout {
+        animation: preview-layout 2.2s var(--ease-out-expo) infinite alternate;
+      }
+      @keyframes preview-transform {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(4.5rem);
+        }
+      }
+      @keyframes preview-layout {
+        from {
+          margin-left: 0;
+        }
+        to {
+          margin-left: 4.5rem;
+        }
+      }
+
+      /* Reduced motion: show a representative still, not a frozen first frame. */
+      @media (prefers-reduced-motion: reduce) {
+        .preview-rise {
+          transform: scaleY(1);
+          opacity: 1;
+        }
+        .preview-progress {
+          width: 70%;
+        }
+        .preview-draw circle {
+          stroke-dashoffset: 0;
+        }
+        .preview-transform {
+          transform: translateX(4.5rem);
+        }
+        .preview-layout {
+          margin-left: 4.5rem;
+        }
+        .preview-sweep {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="min-h-dvh bg-paper text-ink antialiased">
+    <header class="border-b border-line">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+        <a href="./index.html" class="flex items-center gap-2 text-sm font-semibold">
+          <span class="grid size-7 place-items-center rounded-lg bg-ink text-xs text-paper">ML</span>
+          Motion Lab
+        </a>
+        <p class="font-mono text-[11px] uppercase tracking-wider text-muted">CSS only · no JavaScript</p>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-4 pb-20">
+      <!-- hero -->
+      <section class="relative mt-10 overflow-hidden rounded-3xl bg-ink px-6 py-14 text-paper sm:px-12 sm:py-20">
+        <div class="orb pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-accent/50 blur-3xl" aria-hidden="true"></div>
+        <div class="orb pointer-events-none absolute -bottom-24 left-1/3 size-64 rounded-full bg-lime/20 blur-3xl" style="animation-delay: -7s" aria-hidden="true"></div>
+
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-lime">Animation examples</p>
+        <h1 class="mt-4 font-display text-4xl leading-[1.05] tracking-tight sm:text-6xl">
+          <span class="hero-line block overflow-hidden"><span>Motion is a</span></span>
+          <span class="hero-line block overflow-hidden"><span>design decision,</span></span>
+          <span class="hero-line block overflow-hidden"><span class="italic text-lime">not a garnish.</span></span>
+        </h1>
+        <p class="mt-5 max-w-xl text-sm leading-relaxed text-paper/70 sm:text-base">
+          Six chapters of copyable examples: staged heroes, hover
+          micro-interactions, scroll-driven motion, page transitions, text and
+          SVG, and the performance rules that keep it all at 60fps.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="#chapters" class="rounded-full bg-lime px-5 py-2.5 text-sm font-semibold text-lime-ink transition-transform duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime">
+            Browse the six chapters
+          </a>
+          <a href="./README.md" class="rounded-full border border-paper/25 px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:border-paper/60 hover:bg-paper/10">
+            How to use this lab
+          </a>
+        </div>
+
+        <dl class="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-paper/15 pt-5 text-sm">
+          <div>
+            <dt class="text-paper/50">Chapters</dt>
+            <dd class="mt-1 text-lg font-semibold">06</dd>
+          </div>
+          <div>
+            <dt class="text-paper/50">Demos</dt>
+            <dd class="mt-1 text-lg font-semibold">30+</dd>
+          </div>
+          <div>
+            <dt class="text-paper/50">Dependencies</dt>
+            <dd class="mt-1 text-lg font-semibold">Zero JS</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- chapters -->
+      <section id="chapters" class="mt-14 scroll-mt-6">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-3">
+          <h2 class="font-display text-2xl">Six chapters</h2>
+          <span class="text-xs uppercase tracking-wider text-muted">Each demo is a live page</span>
+        </div>
+
+        <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- 01 -->
+          <a href="./01-hero-landing/index.html" class="group flex flex-col rounded-2xl border border-line bg-card p-5 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-24px_rgb(20_19_15/0.45)]">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-muted">01</span>
+              <span class="rounded-full border border-line px-2 py-0.5 text-[10px] uppercase tracking-wide text-muted">hero · landing</span>
+            </div>
+            <div class="mt-4 flex h-28 items-end justify-center gap-3 overflow-hidden rounded-xl bg-ink px-6 pb-5">
+              <span class="preview-rise h-12 w-8 rounded-t bg-accent"></span>
+              <span class="preview-rise h-20 w-8 rounded-t bg-lime"></span>
+              <span class="preview-rise h-16 w-8 rounded-t bg-paper/80"></span>
+            </div>
+            <h3 class="mt-4 text-base font-semibold group-hover:text-accent">Hero &amp; landing</h3>
+            <p class="mt-1 text-sm leading-relaxed text-muted">Staged entrances, ambient backgrounds, CTA states, full-page flow.</p>
+          </a>
+
+          <!-- 02 -->
+          <a href="./02-hover-micro/index.html" class="group flex flex-col rounded-2xl border border-line bg-card p-5 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-24px_rgb(20_19_15/0.45)]">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-muted">02</span>
+              <span class="rounded-full border border-line px-2 py-0.5 text-[10px] uppercase tracking-wide text-muted">hover · micro</span>
+            </div>
+            <div class="mt-4 grid h-28 place-items-center overflow-hidden rounded-xl bg-ink px-6">
+              <span class="preview-sweep rounded-full bg-accent px-5 py-2 text-xs font-semibold text-paper">Sweep</span>
+            </div>
+            <h3 class="mt-4 text-base font-semibold group-hover:text-accent">Hover &amp; micro-interactions</h3>
+            <p class="mt-1 text-sm leading-relaxed text-muted">Buttons, cards, tooltips, icon morphs, toggles, image reveals.</p>
+          </a>
+
+          <!-- 03 -->
+          <a href="./03-scroll/index.html" class="group flex flex-col rounded-2xl border border-line bg-card p-5 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-24px_rgb(20_19_15/0.45)]">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-muted">03</span>
+              <span class="rounded-full border border-line px-2 py-0.5 text-[10px] uppercase tracking-wide text-muted">scroll-driven</span>
+            </div>
+            <div class="mt-4 flex h-28 flex-col justify-center gap-2 overflow-hidden rounded-xl bg-ink px-6">
+              <span class="text-[10px] text-paper/50">reading progress</span>
+              <div class="h-1.5 overflow-hidden rounded-full bg-paper/15">
+                <div class="preview-progress h-full rounded-full bg-lime"></div>
+              </div>
+              <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-paper/15">
+                <div class="preview-progress h-full rounded-full bg-accent" style="animation-delay: 1.1s"></div>
+              </div>
+            </div>
+            <h3 class="mt-4 text-base font-semibold group-hover:text-accent">Scroll motion</h3>
+            <p class="mt-1 text-sm leading-relaxed text-muted">Reveals, parallax, sticky stories, progress, scroll-linked colour.</p>
+          </a>
+
+          <!-- 04 -->
+          <a href="./04-transitions/index.html" class="group flex flex-col rounded-2xl border border-line bg-card p-5 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-24px_rgb(20_19_15/0.45)]">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-muted">04</span>
+              <span class="rounded-full border border-line px-2 py-0.5 text-[10px] uppercase tracking-wide text-muted">transitions</span>
+            </div>
+            <div class="relative mt-4 h-28 overflow-hidden rounded-xl bg-ink px-6">
+              <div class="preview-swap-a absolute inset-x-6 top-6 rounded-lg bg-paper/10 p-3">
+                <div class="h-2 w-20 rounded bg-lime"></div>
+                <div class="mt-2 h-2 w-32 rounded bg-paper/30"></div>
+              </div>
+              <div class="preview-swap-b absolute inset-x-6 top-6 rounded-lg bg-accent/30 p-3">
+                <div class="h-2 w-16 rounded bg-paper"></div>
+                <div class="mt-2 h-2 w-28 rounded bg-paper/40"></div>
+              </div>
+            </div>
+            <h3 class="mt-4 text-base font-semibold group-hover:text-accent">Page &amp; view transitions</h3>
+            <p class="mt-1 text-sm leading-relaxed text-muted">Cross-document morphs, modals, sheets, tabs, theme swaps.</p>
+          </a>
+
+          <!-- 05 -->
+          <a href="./05-text-svg/index.html" class="group flex flex-col rounded-2xl border border-line bg-card p-5 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-24px_rgb(20_19_15/0.45)]">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-muted">05</span>
+              <span class="rounded-full border border-line px-2 py-0.5 text-[10px] uppercase tracking-wide text-muted">text · svg</span>
+            </div>
+            <div class="mt-4 grid h-28 place-items-center overflow-hidden rounded-xl bg-ink">
+              <svg viewBox="0 0 120 120" class="preview-draw size-20" fill="none" aria-hidden="true">
+                <circle cx="60" cy="60" r="42" stroke="#d9f56d" stroke-width="4" stroke-linecap="round" transform="rotate(-90 60 60)" />
+              </svg>
+            </div>
+            <h3 class="mt-4 text-base font-semibold group-hover:text-accent">Text &amp; SVG</h3>
+            <p class="mt-1 text-sm leading-relaxed text-muted">Split reveals, typewriter, marquee, line draw, counters.</p>
+          </a>
+
+          <!-- 06 -->
+          <a href="./06-performance/index.html" class="group flex flex-col rounded-2xl border border-line bg-card p-5 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-24px_rgb(20_19_15/0.45)]">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-muted">06</span>
+              <span class="rounded-full border border-line px-2 py-0.5 text-[10px] uppercase tracking-wide text-muted">performance</span>
+            </div>
+            <div class="relative mt-4 h-28 overflow-hidden rounded-xl bg-ink px-6 pt-8">
+              <span class="preview-transform absolute left-6 size-8 rounded-lg bg-lime"></span>
+              <span class="preview-layout absolute left-6 top-20 size-8 rounded-lg bg-accent"></span>
+              <span class="absolute bottom-3 right-4 font-mono text-[9px] text-paper/40">transform vs layout</span>
+            </div>
+            <h3 class="mt-4 text-base font-semibold group-hover:text-accent">Performance</h3>
+            <p class="mt-1 text-sm leading-relaxed text-muted">Compositor cost, will-change, content-visibility, reduced motion.</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- how to use -->
+      <section class="mt-14 grid gap-6 rounded-2xl border border-line bg-card p-6 sm:grid-cols-2 sm:p-8">
+        <div>
+          <h2 class="font-display text-2xl">How to use the lab</h2>
+          <ol class="mt-4 space-y-3 text-sm leading-relaxed text-muted">
+            <li><span class="font-semibold text-ink">1.</span> Open a chapter and scroll the demos.</li>
+            <li><span class="font-semibold text-ink">2.</span> Read the label: what property is animating, and why.</li>
+            <li><span class="font-semibold text-ink">3.</span> View source. Every effect is in the page's <code class="rounded bg-paper px-1 py-0.5 font-mono text-xs">&lt;style&gt;</code> block or in <code class="rounded bg-paper px-1 py-0.5 font-mono text-xs">src/input.css</code>.</li>
+            <li><span class="font-semibold text-ink">4.</span> Copy one effect into your own project and change one variable.</li>
+            <li><span class="font-semibold text-ink">5.</span> Do the chapter exercise in its README before moving on.</li>
+          </ol>
+        </div>
+        <div class="rounded-xl bg-paper p-5">
+          <p class="text-xs font-semibold uppercase tracking-wider text-muted">House rules</p>
+          <ul class="mt-3 space-y-2 text-sm leading-relaxed text-muted">
+            <li>Motion explains a change or directs attention. If it does neither, cut it.</li>
+            <li>Prefer <code class="font-mono text-xs">transform</code> and <code class="font-mono text-xs">opacity</code>.</li>
+            <li>Under 300ms for feedback, 300–700ms for entrances.</li>
+            <li>Always ship a <code class="font-mono text-xs">prefers-reduced-motion</code> path.</li>
+            <li>No JavaScript. CSS-only, by constraint.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-line">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-sm text-muted">
+        <p>Motion Lab · built with Tailwind CSS v4 and plain CSS.</p>
+        <a href="../README.md" class="hover:text-ink">All tutorials</a>
+      </div>
+    </footer>
+  </body>
+</html>

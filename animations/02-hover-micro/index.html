@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>02 · Hover &amp; micro-interactions — Motion Lab</title>
+    <link rel="stylesheet" href="../dist/tailwind.css" />
+    <style>
+      /* ---------- button gallery ---------- */
+      .b-sweep {
+        background-image: linear-gradient(#5b3df5, #5b3df5);
+        background-repeat: no-repeat;
+        background-size: 0% 100%;
+        transition:
+          background-size 0.35s var(--ease-out-expo),
+          color 0.25s ease,
+          border-color 0.25s ease;
+      }
+      .b-sweep:hover,
+      .b-sweep:focus-visible {
+        background-size: 100% 100%;
+        color: #fff;
+        border-color: #5b3df5;
+      }
+
+      .b-shine {
+        position: relative;
+        overflow: hidden;
+      }
+      .b-shine::after {
+        content: "";
+        position: absolute;
+        inset: -40% -60%;
+        background: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%);
+        transform: translateX(-70%) rotate(8deg);
+        transition: transform 0.6s var(--ease-out-expo);
+      }
+      .b-shine:hover::after {
+        transform: translateX(70%) rotate(8deg);
+      }
+
+      .b-border {
+        position: relative;
+      }
+      .b-border::after {
+        content: "";
+        position: absolute;
+        inset: 4px;
+        border: 1px solid currentColor;
+        border-radius: 9999px;
+        opacity: 0;
+        transform: scale(0.9);
+        transition:
+          opacity 0.25s ease,
+          transform 0.3s var(--ease-out-back);
+      }
+      .b-border:hover::after {
+        opacity: 0.5;
+        transform: scale(1);
+      }
+
+      .b-lift {
+        transition:
+          transform 0.25s var(--ease-out-back),
+          box-shadow 0.3s ease;
+      }
+      .b-lift:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 24px -16px rgb(20 19 15 / 0.5);
+      }
+      .b-lift:active {
+        transform: translateY(-1px) scale(0.98);
+      }
+
+      .b-arrow .arrow {
+        transition: transform 0.25s var(--ease-out-expo);
+      }
+      .b-arrow:hover .arrow {
+        transform: translateX(5px);
+      }
+
+      .b-ripple {
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.15s ease;
+      }
+      .b-ripple::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 8px;
+        height: 8px;
+        border-radius: 9999px;
+        background: rgb(255 255 255 / 0.45);
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+      }
+      .b-ripple:active {
+        transform: scale(0.97);
+      }
+      .b-ripple:active::after {
+        animation: ripple 0.5s ease-out;
+      }
+      @keyframes ripple {
+        0% {
+          transform: translate(-50%, -50%) scale(0);
+          opacity: 0.8;
+        }
+        100% {
+          transform: translate(-50%, -50%) scale(22);
+          opacity: 0;
+        }
+      }
+
+      /* ---------- card hover ---------- */
+      .hover-card {
+        transition:
+          transform 0.4s var(--ease-out-expo),
+          box-shadow 0.4s ease,
+          border-color 0.4s ease;
+      }
+      .hover-card:hover {
+        transform: translateY(-8px);
+        border-color: #bdb4ff;
+        box-shadow: 0 28px 50px -30px rgb(20 19 15 / 0.45);
+      }
+      .hover-card .thumb {
+        transition: transform 0.6s var(--ease-out-expo);
+      }
+      .hover-card:hover .thumb {
+        transform: scale(1.07);
+      }
+      .hover-card .caption {
+        transition:
+          transform 0.4s var(--ease-out-expo),
+          opacity 0.4s ease;
+      }
+      .hover-card:hover .caption {
+        transform: translateY(-4px);
+      }
+
+      /* ---------- tooltip ---------- */
+      .tip {
+        opacity: 0;
+        transform: translateY(4px) scale(0.97);
+        pointer-events: none;
+        transition:
+          opacity 0.2s ease,
+          transform 0.25s var(--ease-out-back);
+      }
+      .tip-wrap:hover .tip,
+      .tip-wrap:focus-within .tip {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      /* ---------- icon morphs ---------- */
+      .bars span {
+        transition:
+          transform 0.3s var(--ease-out-expo),
+          opacity 0.2s ease;
+      }
+      #burger:checked ~ .burger-label .bar-1 {
+        transform: translateY(7px) rotate(45deg);
+      }
+      #burger:checked ~ .burger-label .bar-2 {
+        opacity: 0;
+        transform: scaleX(0.4);
+      }
+      #burger:checked ~ .burger-label .bar-3 {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+
+      .play-icon,
+      .pause-icon {
+        transition:
+          opacity 0.2s ease,
+          transform 0.3s var(--ease-out-back);
+      }
+      #player:checked ~ .player-label .play-icon {
+        opacity: 0;
+        transform: scale(0.6) rotate(-20deg);
+      }
+      #player:checked ~ .player-label .pause-icon {
+        opacity: 1;
+        transform: scale(1);
+      }
+      .player-label .pause-icon {
+        opacity: 0;
+        transform: scale(0.6) rotate(20deg);
+      }
+
+      .heart-icon {
+        transition:
+          transform 0.3s var(--ease-out-back),
+          color 0.3s ease,
+          fill 0.3s ease;
+      }
+      #heart:checked ~ .heart-label .heart-icon {
+        transform: scale(1.15);
+        color: #5b3df5;
+        fill: #5b3df5;
+      }
+      #heart:checked ~ .heart-label {
+        animation: heart-pop 0.4s var(--ease-out-back);
+      }
+      @keyframes heart-pop {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        40% {
+          transform: scale(1.25);
+        }
+      }
+
+      /* ---------- toggle ---------- */
+      .toggle-track {
+        transition: background-color 0.3s ease;
+      }
+      .toggle-knob {
+        transition: transform 0.3s var(--ease-out-back);
+      }
+      #notify:checked ~ .toggle-label .toggle-track {
+        background-color: #5b3df5;
+      }
+      #notify:checked ~ .toggle-label .toggle-knob {
+        transform: translateX(20px);
+      }
+
+      /* ---------- checkbox draw ---------- */
+      .check-box {
+        transition:
+          background-color 0.25s ease,
+          border-color 0.25s ease;
+      }
+      .check-mark {
+        stroke-dasharray: 24;
+        stroke-dashoffset: 24;
+        transition: stroke-dashoffset 0.3s var(--ease-out-expo) 0.05s;
+      }
+      #terms:checked ~ .terms-label .check-box {
+        background-color: #5b3df5;
+        border-color: #5b3df5;
+      }
+      #terms:checked ~ .terms-label .check-mark {
+        stroke-dashoffset: 0;
+      }
+
+      /* ---------- image wipe ---------- */
+      .wipe-img {
+        clip-path: inset(0 0 0 0);
+        transition: clip-path 0.5s var(--ease-out-expo);
+      }
+      .wipe-wrap:hover .wipe-img,
+      .wipe-wrap:focus-within .wipe-img {
+        clip-path: inset(0 0 0 38%);
+      }
+      .wipe-copy {
+        transform: translateX(1rem);
+        opacity: 0;
+        transition:
+          transform 0.5s var(--ease-out-expo),
+          opacity 0.4s ease;
+      }
+      .wipe-wrap:hover .wipe-copy,
+      .wipe-wrap:focus-within .wipe-copy {
+        transform: translateX(0);
+        opacity: 1;
+      }
+
+      /* ---------- spotlight ---------- */
+      .spotlight {
+        position: relative;
+        overflow: hidden;
+      }
+      .spotlight::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 40%;
+        width: 20rem;
+        height: 20rem;
+        transform: translate(-50%, -50%) scale(0.6);
+        background: radial-gradient(circle, rgb(217 245 109 / 0.28), transparent 65%);
+        opacity: 0;
+        transition:
+          opacity 0.4s ease,
+          transform 0.6s var(--ease-out-expo);
+      }
+      .spotlight:hover::before {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+      .spotlight > * {
+        position: relative;
+      }
+
+      /* ---------- link effects ---------- */
+      .link-sweep {
+        background-image: linear-gradient(#5b3df5, #5b3df5);
+        background-position: 0 100%;
+        background-repeat: no-repeat;
+        background-size: 0 2px;
+        transition:
+          background-size 0.3s var(--ease-out-expo),
+          color 0.3s ease;
+      }
+      .link-sweep:hover {
+        background-size: 100% 2px;
+        color: #4526d8;
+      }
+      .link-highlight {
+        background-image: linear-gradient(transparent 62%, rgb(217 245 109 / 0.85) 62%);
+        background-repeat: no-repeat;
+        background-size: 0% 100%;
+        transition: background-size 0.35s var(--ease-out-expo);
+      }
+      .link-highlight:hover {
+        background-size: 100% 100%;
+      }
+      .link-arrow .arrow {
+        display: inline-block;
+        transition: transform 0.25s var(--ease-out-expo);
+      }
+      .link-arrow:hover .arrow {
+        transform: translate(3px, -3px);
+      }
+    </style>
+  </head>
+
+  <body class="min-h-dvh bg-paper text-ink antialiased">
+    <header class="sticky top-0 z-40 border-b border-line bg-paper/85 backdrop-blur">
+      <div class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
+        <a href="../index.html" class="text-sm text-muted transition-colors hover:text-ink">← Motion Lab</a>
+        <span class="hidden text-line sm:inline">/</span>
+        <span class="font-mono text-xs text-muted">02</span>
+        <h1 class="text-sm font-semibold">Hover &amp; micro-interactions</h1>
+        <nav class="ml-auto flex items-center gap-2 text-xs">
+          <a href="#demos" class="rounded-md border border-line px-2.5 py-1.5 text-muted transition-colors hover:border-ink hover:text-ink">Demos</a>
+          <a href="README.md" class="rounded-md border border-line px-2.5 py-1.5 text-muted transition-colors hover:border-ink hover:text-ink">Notes</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="demos" class="mx-auto max-w-5xl scroll-mt-20 px-4 py-10">
+      <p class="max-w-2xl text-sm leading-relaxed text-muted">
+        Micro-interactions answer one question: “did that work?” They should be
+        fast (100–300ms), reversible, and never the only feedback. Hover every
+        demo; tab through them too, because keyboard users deserve the same
+        signals.
+      </p>
+
+      <!-- ============ 01 buttons ============ -->
+      <section class="mt-10">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">01 · Button feedback</h2>
+          <span class="font-mono text-[11px] text-muted">six patterns</span>
+        </div>
+
+        <div class="mt-4 grid gap-3 rounded-2xl border border-line bg-card p-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="rounded-xl bg-paper p-4">
+            <p class="mb-3 text-[10px] uppercase tracking-wider text-muted">Fill sweep</p>
+            <button type="button" class="b-sweep rounded-full border border-ink px-4 py-2 text-sm font-semibold">Send invoice</button>
+          </div>
+          <div class="rounded-xl bg-paper p-4">
+            <p class="mb-3 text-[10px] uppercase tracking-wider text-muted">Shine</p>
+            <button type="button" class="b-shine rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper">Upgrade</button>
+          </div>
+          <div class="rounded-xl bg-paper p-4">
+            <p class="mb-3 text-[10px] uppercase tracking-wider text-muted">Inner border</p>
+            <button type="button" class="b-border rounded-full border border-line bg-card px-4 py-2 text-sm font-semibold">Learn more</button>
+          </div>
+          <div class="rounded-xl bg-paper p-4">
+            <p class="mb-3 text-[10px] uppercase tracking-wider text-muted">Lift</p>
+            <button type="button" class="b-lift rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white">Pay $90.72</button>
+          </div>
+          <div class="rounded-xl bg-paper p-4">
+            <p class="mb-3 text-[10px] uppercase tracking-wider text-muted">Arrow</p>
+            <button type="button" class="b-arrow inline-flex items-center gap-2 rounded-full border border-ink px-4 py-2 text-sm font-semibold">Continue <span class="arrow" aria-hidden="true">→</span></button>
+          </div>
+          <div class="rounded-xl bg-paper p-4">
+            <p class="mb-3 text-[10px] uppercase tracking-wider text-muted">Ripple (press)</p>
+            <button type="button" class="b-ripple rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper">Confirm</button>
+          </div>
+        </div>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          <span class="font-medium text-ink">Rule:</span> one primary motion per
+          control. A lift plus a sweep plus a shadow is noise. The ripple is
+          feedback for <em>press</em>, not hover, because hover already has the
+          pointer.
+        </p>
+      </section>
+
+      <!-- ============ 02 card ============ -->
+      <section class="mt-12">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">02 · Card lift &amp; image zoom</h2>
+          <span class="font-mono text-[11px] text-muted">group hover · 400ms</span>
+        </div>
+
+        <div class="mt-4 grid gap-4 rounded-2xl border border-line bg-card p-6 sm:grid-cols-3">
+          <article class="hover-card group overflow-hidden rounded-2xl border border-line bg-paper">
+            <div class="overflow-hidden">
+              <div class="thumb h-36 bg-[radial-gradient(circle_at_30%_20%,#b8a9ff,transparent_55%),linear-gradient(135deg,#5b3df5,#14130f)]"></div>
+            </div>
+            <div class="caption p-4">
+              <p class="text-[10px] uppercase tracking-wider text-muted">Case study</p>
+              <h3 class="mt-1 text-sm font-semibold">Nine steps to five</h3>
+              <p class="mt-1 text-sm leading-relaxed text-muted">Onboarding, rebuilt from the funnel up.</p>
+            </div>
+          </article>
+
+          <article class="hover-card group overflow-hidden rounded-2xl border border-line bg-paper">
+            <div class="overflow-hidden">
+              <div class="thumb h-36 bg-[radial-gradient(circle_at_70%_30%,#d9f56d,transparent_55%),linear-gradient(135deg,#14130f,#5b3df5)]"></div>
+            </div>
+            <div class="caption p-4">
+              <p class="text-[10px] uppercase tracking-wider text-muted">Playbook</p>
+              <h3 class="mt-1 text-sm font-semibold">Pricing page teardown</h3>
+              <p class="mt-1 text-sm leading-relaxed text-muted">What changed when we removed a tier.</p>
+            </div>
+          </article>
+
+          <article class="hover-card group overflow-hidden rounded-2xl border border-line bg-paper">
+            <div class="overflow-hidden">
+              <div class="thumb h-36 bg-[radial-gradient(circle_at_40%_70%,#ffffff33,transparent_60%),linear-gradient(135deg,#4526d8,#14130f)]"></div>
+            </div>
+            <div class="caption p-4">
+              <p class="text-[10px] uppercase tracking-wider text-muted">Note</p>
+              <h3 class="mt-1 text-sm font-semibold">Motion tokens, explained</h3>
+              <p class="mt-1 text-sm leading-relaxed text-muted">Durations and easings as a system.</p>
+            </div>
+          </article>
+        </div>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          8px of lift is enough. The image scales 1.07 inside a clipping parent,
+          so the card's border never moves. The shadow deepens once, not on both
+          the card and the image.
+        </p>
+      </section>
+
+      <!-- ============ 03 icon morphs ============ -->
+      <section class="mt-12">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">03 · Icon morphs</h2>
+          <span class="font-mono text-[11px] text-muted">checkbox + transform</span>
+        </div>
+
+        <div class="mt-4 grid gap-3 rounded-2xl border border-line bg-card p-6 sm:grid-cols-2 lg:grid-cols-4">
+          <!-- burger -->
+          <div class="flex flex-col items-center gap-3 rounded-xl bg-paper p-5">
+            <input type="checkbox" id="burger" class="peer sr-only" />
+            <label for="burger" class="burger-label bars grid size-12 cursor-pointer place-items-center gap-[5px] rounded-xl border border-line bg-card transition-colors hover:bg-ink focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent">
+              <span class="bar-1 block h-0.5 w-5 rounded bg-current"></span>
+              <span class="bar-2 block h-0.5 w-5 rounded bg-current"></span>
+              <span class="bar-3 block h-0.5 w-5 rounded bg-current"></span>
+            </label>
+            <p class="text-[10px] uppercase tracking-wider text-muted">Menu ↔ close</p>
+          </div>
+
+          <!-- player -->
+          <div class="flex flex-col items-center gap-3 rounded-xl bg-paper p-5">
+            <input type="checkbox" id="player" class="peer sr-only" />
+            <label for="player" class="player-label relative grid size-12 cursor-pointer place-items-center rounded-full bg-ink text-paper focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent">
+              <svg class="play-icon absolute size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" /></svg>
+              <svg class="pause-icon absolute size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
+            </label>
+            <p class="text-[10px] uppercase tracking-wider text-muted">Play ↔ pause</p>
+          </div>
+
+          <!-- heart -->
+          <div class="flex flex-col items-center gap-3 rounded-xl bg-paper p-5">
+            <input type="checkbox" id="heart" class="peer sr-only" />
+            <label for="heart" class="heart-label grid size-12 cursor-pointer place-items-center rounded-xl border border-line bg-card text-muted transition-colors hover:text-accent focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent">
+              <svg class="heart-icon size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.2A4.1 4.1 0 0 1 12 7a4.1 4.1 0 0 1 7 3.8C19 15.6 12 20 12 20Z" stroke-linejoin="round" /></svg>
+            </label>
+            <p class="text-[10px] uppercase tracking-wider text-muted">Save (toggle)</p>
+          </div>
+
+          <!-- check -->
+          <div class="flex flex-col items-center gap-3 rounded-xl bg-paper p-5">
+            <input type="checkbox" id="terms" class="peer sr-only" />
+            <label for="terms" class="terms-label flex cursor-pointer items-center gap-2 text-sm text-muted">
+              <span class="check-box grid size-6 place-items-center rounded-md border border-line bg-card">
+                <svg viewBox="0 0 24 24" class="size-4 text-white" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path class="check-mark" d="m5 12 4.5 4.5L19 7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </span>
+              I agree
+            </label>
+            <p class="text-[10px] uppercase tracking-wider text-muted">Check draw</p>
+          </div>
+        </div>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          These use the checkbox hack: a hidden input plus
+          <code class="font-mono text-xs">:checked ~ label</code>. It is keyboard
+          accessible for free. Real apps would use a component with the same CSS.
+        </p>
+      </section>
+
+      <!-- ============ 04 tooltip + toggle ============ -->
+      <section class="mt-12">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">04 · Tooltip &amp; switch</h2>
+          <span class="font-mono text-[11px] text-muted">focus-within · transform</span>
+        </div>
+
+        <div class="mt-4 grid gap-6 rounded-2xl border border-line bg-card p-6 sm:grid-cols-2">
+          <div>
+            <p class="text-xs font-medium text-muted">Hover or tab to the button</p>
+            <div class="tip-wrap relative mt-10 inline-block">
+              <button type="button" aria-describedby="tip-copy" class="grid size-11 place-items-center rounded-xl border border-line bg-paper text-muted transition-colors hover:border-ink hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" stroke-linecap="round" /></svg>
+              </button>
+              <span role="tooltip" id="tip-copy" class="tip absolute bottom-full left-1/2 mb-2 w-40 -translate-x-1/2 rounded-lg bg-ink px-3 py-2 text-center text-xs text-paper shadow-lg">
+                Copy invoice link
+                <span class="absolute left-1/2 top-full size-2 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-ink" aria-hidden="true"></span>
+              </span>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-xs font-medium text-muted">Animated switch</p>
+            <div class="mt-10">
+              <input type="checkbox" id="notify" class="peer sr-only" />
+              <label for="notify" class="toggle-label flex cursor-pointer items-center gap-3 text-sm">
+                <span class="toggle-track flex h-6 w-11 items-center rounded-full bg-line p-0.5">
+                  <span class="toggle-knob size-5 rounded-full bg-white shadow transition-transform"></span>
+                </span>
+                Email reminders
+              </label>
+            </div>
+            <p class="mt-3 text-xs leading-relaxed text-muted">
+              300ms, overshoot easing, knob only. The track colour changes at the
+              same time, which is the actual state signal.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 05 links ============ -->
+      <section class="mt-12">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">05 · Link treatments</h2>
+          <span class="font-mono text-[11px] text-muted">background-size · 300ms</span>
+        </div>
+
+        <div class="mt-4 grid gap-5 rounded-2xl border border-line bg-card p-6 sm:grid-cols-3">
+          <div>
+            <p class="text-[10px] uppercase tracking-wider text-muted">Underline sweep</p>
+            <a href="#demos" class="link-sweep mt-2 inline-block text-sm font-semibold">Read the changelog</a>
+          </div>
+          <div>
+            <p class="text-[10px] uppercase tracking-wider text-muted">Highlighter</p>
+            <a href="#demos" class="link-highlight mt-2 inline-block text-sm font-semibold">See the pricing</a>
+          </div>
+          <div>
+            <p class="text-[10px] uppercase tracking-wider text-muted">Arrow nudge</p>
+            <a href="#demos" class="link-arrow mt-2 inline-flex items-center gap-1 text-sm font-semibold">Open the docs <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          Underline motion is the safest link effect: it reinforces the existing
+          affordance instead of replacing it. Never animate a link's position on
+          hover inside a paragraph — it shifts the line and causes reflow.
+        </p>
+      </section>
+
+      <!-- ============ 06 image reveal ============ -->
+      <section class="mt-12">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">06 · Image wipe &amp; spotlight</h2>
+          <span class="font-mono text-[11px] text-muted">clip-path · radial-gradient</span>
+        </div>
+
+        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+          <div class="wipe-wrap group relative h-60 overflow-hidden rounded-2xl border border-line bg-ink text-paper" tabindex="0">
+            <div class="wipe-img absolute inset-0 bg-[radial-gradient(circle_at_25%_30%,#b8a9ff,transparent_55%),linear-gradient(135deg,#5b3df5,#14130f)]"></div>
+            <div class="wipe-copy absolute inset-y-0 right-0 flex w-[45%] flex-col justify-end p-5">
+              <p class="text-[10px] uppercase tracking-widest text-lime">New</p>
+              <p class="mt-1 text-sm font-semibold">The invoice editor, rebuilt.</p>
+            </div>
+            <p class="absolute left-4 top-4 text-xs font-semibold">Hover to reveal →</p>
+          </div>
+
+          <div class="spotlight rounded-2xl border border-line bg-ink p-6 text-paper" tabindex="0">
+            <p class="text-[10px] uppercase tracking-widest text-lime">Spotlight</p>
+            <p class="mt-2 font-display text-2xl">A glow that asks for nothing.</p>
+            <p class="mt-2 max-w-xs text-sm text-paper/55">
+              A radial gradient blooms behind the content on hover. Cheap, subtle,
+              and it reads as focus rather than decoration.
+            </p>
+          </div>
+        </div>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          The wipe uses <code class="font-mono text-xs">clip-path</code>, which
+          composites in modern browsers but can be expensive on large surfaces.
+          Keep it to a card, not a full-page background.
+        </p>
+      </section>
+
+      <div class="mt-10 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-card p-4 text-sm">
+        <p class="text-muted"><span class="font-semibold text-ink">Next:</span> motion that responds to scroll.</p>
+        <a href="../03-scroll/index.html" class="rounded-full bg-ink px-4 py-2 font-semibold text-paper transition-transform duration-300 hover:-translate-y-0.5">03 · Scroll →</a>
+      </div>
+    </main>
+  </body>
+</html>

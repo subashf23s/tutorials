@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>01 · Hero &amp; landing motion — Motion Lab</title>
+    <link rel="stylesheet" href="../dist/tailwind.css" />
+    <style>
+      /* ---------- staged hero ---------- */
+      .hero-nav > * {
+        animation: fade-in 0.6s ease both;
+      }
+      .hero-nav > :nth-child(1) { animation-delay: 0.05s; }
+      .hero-nav > :nth-child(2) { animation-delay: 0.12s; }
+      .hero-nav > :nth-child(3) { animation-delay: 0.19s; }
+      .hero-nav > :nth-child(4) { animation-delay: 0.26s; }
+
+      .hero-eyebrow {
+        animation: fade-in 0.7s ease 0.1s both;
+      }
+
+      .hero-line > span {
+        display: inline-block;
+        animation: rise-mask 0.9s var(--ease-out-expo) both;
+      }
+      .hero-line:nth-child(1) > span { animation-delay: 0.16s; }
+      .hero-line:nth-child(2) > span { animation-delay: 0.24s; }
+      .hero-line:nth-child(3) > span { animation-delay: 0.32s; }
+
+      .hero-copy {
+        animation: rise 0.8s var(--ease-out-expo) 0.5s both;
+      }
+      .hero-cta {
+        animation: pop-in 0.7s var(--ease-out-back) 0.62s both;
+      }
+      .hero-art {
+        animation: fade-in 1.2s ease 0.3s both;
+      }
+      .hero-card-1 {
+        animation: float 6s ease-in-out infinite;
+      }
+      .hero-card-2 {
+        animation: float 7s ease-in-out -2.5s infinite;
+      }
+
+      /* ---------- ambient stage ---------- */
+      .ambient-ring {
+        animation: spin-slow 24s linear infinite;
+      }
+      .ambient-blob-a {
+        animation: drift 16s ease-in-out infinite;
+      }
+      .ambient-blob-b {
+        animation: drift 20s ease-in-out -6s infinite;
+      }
+      .ambient-text {
+        background-image: linear-gradient(100deg, #d9f56d 10%, #ffffff 30%, #b8a9ff 50%, #d9f56d 70%);
+        background-size: 250% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: shimmer 6s linear infinite;
+      }
+      .ambient-badge {
+        animation: float 5s ease-in-out infinite;
+      }
+      .ambient-badge:nth-child(2) {
+        animation-delay: -1.6s;
+      }
+      .ambient-badge:nth-child(3) {
+        animation-delay: -3.2s;
+      }
+
+      /* ---------- buttons ---------- */
+      .btn-arrow {
+        transition: transform 0.25s var(--ease-out-expo);
+      }
+      .btn-primary:hover .btn-arrow {
+        transform: translateX(4px);
+      }
+      .btn-primary {
+        box-shadow: 0 0 0 0 rgb(91 61 245 / 0.35);
+        transition:
+          transform 0.2s var(--ease-out-back),
+          box-shadow 0.3s ease,
+          background-color 0.2s ease;
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 30px -14px rgb(91 61 245 / 0.7);
+      }
+      .btn-primary:active {
+        transform: translateY(0) scale(0.98);
+      }
+      .link-underline {
+        background-image: linear-gradient(currentColor, currentColor);
+        background-position: 0 100%;
+        background-repeat: no-repeat;
+        background-size: 0 1px;
+        transition: background-size 0.3s var(--ease-out-expo);
+      }
+      .link-underline:hover,
+      .link-underline:focus-visible {
+        background-size: 100% 1px;
+      }
+      .btn-ghost {
+        transition:
+          background-color 0.25s ease,
+          color 0.25s ease;
+      }
+
+      /* ---------- landing reveals ---------- */
+      @supports (animation-timeline: view()) {
+        .reveal {
+          animation: rise 0.8s var(--ease-out-expo) both;
+          animation-timeline: view();
+          animation-range: entry 10% cover 32%;
+        }
+        .reveal-2 {
+          animation-range: entry 18% cover 38%;
+        }
+        .reveal-3 {
+          animation-range: entry 26% cover 44%;
+        }
+      }
+
+      .feature-card {
+        transition:
+          transform 0.35s var(--ease-out-expo),
+          box-shadow 0.35s ease,
+          border-color 0.35s ease;
+      }
+      .feature-card:hover {
+        transform: translateY(-6px);
+        border-color: #bdb4ff;
+        box-shadow: 0 22px 40px -28px rgb(20 19 15 / 0.4);
+      }
+      .feature-card:hover .feature-icon {
+        transform: rotate(-6deg) scale(1.08);
+      }
+      .feature-icon {
+        transition: transform 0.35s var(--ease-out-back);
+      }
+    </style>
+  </head>
+
+  <body class="min-h-dvh bg-paper text-ink antialiased">
+    <header class="sticky top-0 z-40 border-b border-line bg-paper/85 backdrop-blur">
+      <div class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
+        <a href="../index.html" class="text-sm text-muted transition-colors hover:text-ink">← Motion Lab</a>
+        <span class="hidden text-line sm:inline">/</span>
+        <span class="font-mono text-xs text-muted">01</span>
+        <h1 class="text-sm font-semibold">Hero &amp; landing</h1>
+        <nav class="ml-auto flex items-center gap-2 text-xs">
+          <a href="#demos" class="rounded-md border border-line px-2.5 py-1.5 text-muted transition-colors hover:border-ink hover:text-ink">Demos</a>
+          <a href="README.md" class="rounded-md border border-line px-2.5 py-1.5 text-muted transition-colors hover:border-ink hover:text-ink">Notes</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="demos" class="mx-auto max-w-5xl scroll-mt-20 px-4 py-10">
+      <p class="max-w-2xl text-sm leading-relaxed text-muted">
+        A hero is a sequence, not a picture. The eye should land on the promise
+        first, then the proof, then the action. These demos build that sequence
+        with <code class="rounded bg-card px-1 py-0.5 font-mono text-xs">transform</code>,
+        <code class="rounded bg-card px-1 py-0.5 font-mono text-xs">opacity</code>,
+        and a strict delay ladder — no JavaScript.
+      </p>
+
+      <!-- ============ 01 staged hero ============ -->
+      <section class="mt-10">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">01 · Staged hero entrance</h2>
+          <span class="font-mono text-[11px] text-muted">mask + stagger + delay</span>
+        </div>
+
+        <div class="mt-4 overflow-hidden rounded-2xl bg-ink text-paper">
+          <div class="relative px-5 py-6 sm:px-10 sm:py-8">
+            <div class="pointer-events-none absolute -right-16 -top-20 size-72 rounded-full bg-accent/40 blur-3xl" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute -bottom-24 left-1/4 size-64 rounded-full bg-lime/15 blur-3xl" aria-hidden="true"></div>
+
+            <nav class="hero-nav relative flex items-center justify-between text-xs">
+              <span class="flex items-center gap-2 font-semibold">
+                <span class="grid size-6 place-items-center rounded-md bg-paper text-[10px] text-ink">L</span>
+                Ledgerly
+              </span>
+              <span class="hidden gap-5 text-paper/60 sm:flex">
+                <span>Product</span>
+                <span>Pricing</span>
+                <span>Customers</span>
+              </span>
+              <span class="rounded-full bg-paper/10 px-3 py-1.5 text-paper">Sign in</span>
+            </nav>
+
+            <div class="relative mt-12 max-w-2xl">
+              <p class="hero-eyebrow text-[11px] font-semibold uppercase tracking-[0.2em] text-lime">
+                Invoicing for independents
+              </p>
+
+              <h2 class="mt-4 font-display text-3xl leading-[1.06] tracking-tight sm:text-5xl">
+                <span class="hero-line block overflow-hidden"><span>Invoices that feel</span></span>
+                <span class="hero-line block overflow-hidden"><span>as fast as sending</span></span>
+                <span class="hero-line block overflow-hidden"><span class="italic text-lime">a text.</span></span>
+              </h2>
+
+              <p class="hero-copy mt-5 max-w-md text-sm leading-relaxed text-paper/65">
+                Create, send, and chase an invoice in under a minute. No setup
+                wizard, no twelve-field form, no surprises on the total.
+              </p>
+
+              <div class="hero-cta mt-7 flex flex-wrap items-center gap-4">
+                <a href="#demos" class="btn-primary inline-flex items-center gap-2 rounded-full bg-lime px-5 py-2.5 text-sm font-semibold text-lime-ink">
+                  Start free
+                  <span class="btn-arrow" aria-hidden="true">→</span>
+                </a>
+                <a href="#demos" class="link-underline text-sm font-medium text-paper/80 hover:text-paper">See a live demo</a>
+              </div>
+
+              <p class="hero-copy mt-4 text-[11px] text-paper/40">No card required · 2-minute setup</p>
+            </div>
+
+            <!-- floating proof cards -->
+            <div class="hero-art pointer-events-none absolute right-6 top-24 hidden w-56 lg:block">
+              <div class="hero-card-1 rounded-xl border border-paper/15 bg-paper/10 p-3 backdrop-blur">
+                <p class="text-[10px] text-paper/50">Invoice #1042</p>
+                <p class="mt-1 text-sm font-semibold">$4,200.00</p>
+                <div class="mt-2 flex items-center gap-1.5 text-[10px] text-lime">
+                  <span class="size-1.5 rounded-full bg-lime"></span>
+                  Paid · 2 days early
+                </div>
+              </div>
+              <div class="hero-card-2 ml-10 mt-4 rounded-xl border border-paper/15 bg-paper/10 p-3 backdrop-blur">
+                <p class="text-[10px] text-paper/50">Time to first invoice</p>
+                <p class="mt-1 text-sm font-semibold">2:05</p>
+                <div class="mt-2 h-1 overflow-hidden rounded-full bg-paper/15">
+                  <div class="h-full w-4/5 rounded-full bg-accent"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative mt-10 flex flex-wrap items-center justify-between gap-2 border-t border-paper/10 pt-3 text-[10px] text-paper/35">
+              <span class="font-mono">nav 50ms · eyebrow 100ms · lines 160–320ms · copy 500ms · CTA 620ms</span>
+              <span class="font-mono">Refresh to replay ↻</span>
+            </div>
+          </div>
+        </div>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          <span class="font-medium text-ink">Why it works:</span> each element
+          starts 60–100ms after the one before it. The delay ladder creates
+          hierarchy without a single border or arrow. The headline uses a mask
+          (<code class="font-mono text-xs">overflow-hidden</code> + translateY)
+          so words rise from behind a line.
+        </p>
+      </section>
+
+      <!-- ============ 02 ambient ============ -->
+      <section class="mt-12">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">02 · Ambient background</h2>
+          <span class="font-mono text-[11px] text-muted">drift · spin · shimmer</span>
+        </div>
+
+        <div class="relative mt-4 grid min-h-[22rem] place-items-center overflow-hidden rounded-2xl bg-ink px-6 text-center text-paper">
+          <div class="ambient-ring pointer-events-none absolute size-[34rem] rounded-full border border-paper/10" aria-hidden="true">
+            <div class="absolute inset-0 rounded-full bg-[conic-gradient(from_0deg,transparent_0deg,rgb(91_61_245/0.35)_90deg,transparent_180deg,rgb(217_245_109/0.25)_280deg,transparent_360deg)] blur-2xl"></div>
+          </div>
+          <div class="ambient-blob-a pointer-events-none absolute -left-16 top-10 size-56 rounded-full bg-accent/40 blur-3xl" aria-hidden="true"></div>
+          <div class="ambient-blob-b pointer-events-none absolute -right-10 bottom-0 size-64 rounded-full bg-lime/20 blur-3xl" aria-hidden="true"></div>
+
+          <div class="relative">
+            <div class="mx-auto flex w-fit items-center gap-2 rounded-full border border-paper/15 bg-paper/5 px-3 py-1 text-[10px] uppercase tracking-widest text-paper/60">
+              <span class="size-1.5 animate-pulse rounded-full bg-lime"></span>
+              Live preview
+            </div>
+            <p class="ambient-text mt-5 font-display text-4xl leading-tight sm:text-5xl">
+              Money in motion.
+            </p>
+            <p class="mx-auto mt-3 max-w-sm text-sm text-paper/55">
+              Slow ambient loops make a static page feel alive without competing
+              with the message. 16–24s cycles, low contrast, no sudden changes.
+            </p>
+
+            <div class="mt-6 flex flex-wrap justify-center gap-2 text-[11px]">
+              <span class="ambient-badge rounded-full border border-paper/15 bg-paper/5 px-3 py-1 text-paper/70">Paid · $4,200</span>
+              <span class="ambient-badge rounded-full border border-lime/30 bg-lime/10 px-3 py-1 text-lime">Sent · 09:12</span>
+              <span class="ambient-badge rounded-full border border-paper/15 bg-paper/5 px-3 py-1 text-paper/70">Viewed · 2m ago</span>
+            </div>
+          </div>
+        </div>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          <span class="font-medium text-ink">Why it works:</span> ambient motion
+          must be ignorable. Everything here is low-opacity, heavily blurred, or
+          20s+ per cycle. It adds depth; it never asks for a click.
+        </p>
+      </section>
+
+      <!-- ============ 03 CTA states ============ -->
+      <section class="mt-12">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">03 · CTA states</h2>
+          <span class="font-mono text-[11px] text-muted">transform · shadow · background-size</span>
+        </div>
+
+        <div class="mt-4 rounded-2xl border border-line bg-card p-6 sm:p-8">
+          <div class="flex flex-wrap items-center gap-5">
+            <a href="#demos" class="btn-primary inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white">
+              Send invoice
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="#demos" class="link-underline text-sm font-semibold text-ink">Read the docs</a>
+            <a href="#demos" class="btn-ghost rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-ink hover:bg-ink hover:text-paper">
+              Secondary
+            </a>
+            <a href="#demos" class="rounded-full px-4 py-2.5 text-sm font-semibold text-muted transition-colors hover:bg-paper hover:text-ink">
+              Quiet
+            </a>
+          </div>
+          <p class="mt-6 text-xs leading-relaxed text-muted">
+            Hover each one. The primary lifts 2px and deepens its shadow; the arrow
+            slides 4px; the text link draws an underline from the left. All are
+            transform/opacity/background-size — no layout.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ 04 landing page ============ -->
+      <section class="mt-12">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">04 · Full landing flow</h2>
+          <span class="font-mono text-[11px] text-muted">scroll-reveal + hover</span>
+        </div>
+
+        <div class="mt-4 overflow-hidden rounded-2xl border border-line">
+          <!-- landing hero band -->
+          <div class="bg-card px-6 py-12 text-center sm:px-10">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">The whole flow</p>
+            <h3 class="mx-auto mt-3 max-w-xl font-display text-3xl leading-tight sm:text-4xl">
+              From “I should invoice” to money in the bank.
+            </h3>
+            <p class="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted">
+              Three steps, one screen each. Scroll this section to see the cards
+              arrive as they enter the viewport.
+            </p>
+            <a href="#demos" class="btn-primary mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-paper">
+              Try the flow
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <!-- features -->
+          <div class="grid gap-4 bg-paper px-6 py-10 sm:grid-cols-3 sm:px-10">
+            <article class="feature-card reveal rounded-2xl border border-line bg-card p-5">
+              <div class="feature-icon grid size-9 place-items-center rounded-xl bg-accent-soft text-accent" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="size-5">
+                  <path d="m13 3-8 11h6l-1 7 9-12h-6l1-6Z" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <h4 class="mt-4 text-sm font-semibold">Send in seconds</h4>
+              <p class="mt-1 text-sm leading-relaxed text-muted">One field per step. The total stays visible the whole time.</p>
+            </article>
+
+            <article class="feature-card reveal reveal-2 rounded-2xl border border-line bg-card p-5">
+              <div class="feature-icon grid size-9 place-items-center rounded-xl bg-lime text-lime-ink" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="size-5">
+                  <path d="M4 7h16v10H4z" stroke-linejoin="round" />
+                  <path d="M8 7V5h8v2M4 11h16" />
+                </svg>
+              </div>
+              <h4 class="mt-4 text-sm font-semibold">Chase politely</h4>
+              <p class="mt-1 text-sm leading-relaxed text-muted">Reminders that sound like you, scheduled from the due date.</p>
+            </article>
+
+            <article class="feature-card reveal reveal-3 rounded-2xl border border-line bg-card p-5">
+              <div class="feature-icon grid size-9 place-items-center rounded-xl bg-ink text-paper" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="size-5">
+                  <path d="M4 19V9m5 10V5m5 14v-7m5 7V8" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h4 class="mt-4 text-sm font-semibold">Get paid faster</h4>
+              <p class="mt-1 text-sm leading-relaxed text-muted">Cards, bank transfer, and a receipt the client can actually read.</p>
+            </article>
+          </div>
+
+          <!-- stats band -->
+          <div class="grid gap-6 border-y border-line bg-card px-6 py-8 sm:grid-cols-3 sm:px-10">
+            <div class="reveal">
+              <p class="font-display text-3xl">71%</p>
+              <p class="mt-1 text-xs text-muted">faster time to first invoice</p>
+            </div>
+            <div class="reveal reveal-2">
+              <p class="font-display text-3xl">2:05</p>
+              <p class="mt-1 text-xs text-muted">median setup, down from 6:20</p>
+            </div>
+            <div class="reveal reveal-3">
+              <p class="font-display text-3xl">4.9/5</p>
+              <p class="mt-1 text-xs text-muted">from 1,240 freelancers</p>
+            </div>
+          </div>
+
+          <!-- closing CTA -->
+          <div class="reveal bg-ink px-6 py-10 text-center text-paper sm:px-10">
+            <h4 class="font-display text-2xl">Your next invoice can take a minute.</h4>
+            <p class="mx-auto mt-2 max-w-sm text-sm text-paper/60">Start free. No card, no setup wizard, no surprise fees.</p>
+            <a href="#demos" class="btn-primary mt-5 inline-flex items-center gap-2 rounded-full bg-lime px-5 py-2.5 text-sm font-semibold text-lime-ink">
+              Start free
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          <span class="font-medium text-ink">Why it works:</span> the page has a
+          rhythm — quiet hero, three equal cards, a numbers band, one closing
+          action. Motion only marks arrival. In browsers without scroll
+          timelines the content simply appears; nothing is hidden.
+        </p>
+      </section>
+
+      <div class="mt-10 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-card p-4 text-sm">
+        <p class="text-muted"><span class="font-semibold text-ink">Next:</span> hover and micro-interactions.</p>
+        <a href="../02-hover-micro/index.html" class="rounded-full bg-ink px-4 py-2 font-semibold text-paper transition-transform duration-300 hover:-translate-y-0.5">02 · Hover →</a>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+/* Only this topic's pages. The course has its own stylesheet. */
+@source "../index.html";
+@source "../0*/**/*.html";
+
+@theme {
+  --color-paper: #f5f3ee;
+  --color-card: #fffdf8;
+  --color-ink: #14130f;
+  --color-muted: #6b665c;
+  --color-line: #ddd7ca;
+  --color-accent: #5b3df5;
+  --color-accent-strong: #4526d8;
+  --color-accent-soft: #ece8ff;
+  --color-lime: #d9f56d;
+  --color-lime-ink: #2d3406;
+  --color-danger: #b42318;
+  --color-success: #2f7a4f;
+  --color-warning: #9a6700;
+
+  --font-display: ui-serif, Georgia, "Times New Roman", serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/*
+  Cross-document view transitions. Chapter 04 explains these; declaring them
+  globally means navigation between any two lab pages morphs the sticky header
+  in browsers that support the API.
+*/
+@view-transition {
+  navigation: auto;
+}
+
+header.sticky {
+  view-transition-name: lab-header;
+}
+
+/* Shared keyframes used by the hub and more than one chapter. */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rise-mask {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -0.75rem, 0);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(2rem, -1.5rem, 0) scale(1.06);
+  }
+  66% {
+    transform: translate3d(-1.5rem, 1rem, 0) scale(0.97);
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% center;
+  }
+  to {
+    background-position: -200% center;
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: var(--draw-length, 600);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/*
+  House rule: every demo must degrade to readable, static content.
+  This is the baseline, not the whole strategy — chapter 06 goes deeper.
+*/
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
