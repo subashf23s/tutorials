@@ -19,25 +19,35 @@ Each chapter is an isolated, self-contained concept demo you can open in a brows
 
 ## Repo shape
 
+The repo is a tutorials hub. Each subject is a self-contained folder; this course
+is the `frontend-ui-ux/` topic.
+
 ```
-ui-ux-design/
-├── plan.md                   # this file
-├── package.json              # @tailwindcss/cli, scripts: build / watch / serve
-├── src/input.css             # @import "tailwindcss"; @source; @theme tokens
-├── dist/tailwind.css         # single compiled stylesheet (gitignored)
-├── index.html                # course map: all 24 chapters + progress
-├── concept01-vocabulary/
-│   ├── README.md             # the lesson
-│   └── index.html            # "Naive" vs "Refined" side-by-side demo
-├── concept02-spacing/
-│   ├── README.md
-│   └── index.html
-└── ...
+ui-ux-design/                 # repo root = tutorials hub
+├── README.md                 # index of tutorial folders
+├── .gitignore                # shared ignore rules
+└── frontend-ui-ux/           # this course
+    ├── plan.md               # this file
+    ├── package.json          # @tailwindcss/cli, scripts: build / watch / serve
+    ├── src/input.css         # @import "tailwindcss"; @source; @theme tokens
+    ├── dist/tailwind.css     # single compiled stylesheet (gitignored)
+    ├── index.html            # course map: all 24 chapters + progress
+    ├── concept01-vocabulary/
+    │   ├── README.md         # the lesson
+    │   └── index.html        # "Naive" vs "Refined" side-by-side demo
+    ├── concept02-spacing/
+    │   ├── README.md
+    │   └── index.html
+    └── ...
 ```
 
-**One shared stylesheet.** `src/input.css` globs every `concept*/**/*.html` with
-`@source`, so a single `npm run watch` rebuilds all chapters. No per-folder
-config, no drift between demos.
+Future topics (`dsa/`, `system-design/`) sit next to `frontend-ui-ux/` and keep
+their own dependencies, build step, and entry point. No imports across topics.
+
+**One shared stylesheet per topic.** `src/input.css` globs every
+`concept*/**/*.html` with `@source`, so a single `npm run watch` rebuilds all
+chapters in this course. No per-folder config, no drift between demos. Other
+topics keep their own stylesheet and build.
 
 ## Demo page anatomy (identical in all 24)
 
@@ -134,6 +144,8 @@ config, no drift between demos.
 
 ## Workflow
 
+Run these from `frontend-ui-ux/`:
+
 ```bash
 npm install          # once
 npm run dev          # Tailwind watch — rebuilds dist/tailwind.css on save
@@ -141,7 +153,7 @@ npm run serve        # static server at http://localhost:3000 (second terminal)
 npm run build        # one-off minified build
 ```
 
-Open `index.html` at the repo root for the course map.
+Open `index.html` in this folder for the course map.
 
 ## Progress tracking
 
@@ -172,3 +184,4 @@ Aim for 24/24, not 24 green checkmarks in one weekend.
 | 2026-12-05 | Part 5 (ch 18–21): checkout heuristic audit with error summary, clickable five-step onboarding wireframe, six-state revenue widget with working retry, and an accessibility pair with highlight-issues overlay and keyboard/SR patterns. Course map updated for 18–21. |
 | 2026-12-05 | Part 6 (ch 22–24): honest-vs-truncated chart demo with table fallback and density switch, a ranked critique board with impact/effort matrix, and a weak-vs-strong portfolio case study with a saved checklist. Course map fully wired: 24/24 chapters live. |
 | 2026-12-05 | Final verification: stylesheet rebuilt (64.5K), 124 local refs across 25 pages checked with 0 broken, course map at 24/24 chapters with progress tracking, all Part 1–6 demos screenshot-reviewed. |
+| 2026-12-05 | Restructured the repo into a tutorials hub. The full course now lives in `frontend-ui-ux/`; the root README indexes topics, and future folders (`dsa/`, `system-design/`) keep their own dependencies and build. All internal links and the Tailwind build moved with the course. |
