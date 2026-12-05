@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>05 · Layout — UI/UX in code</title>
+    <link rel="stylesheet" href="../dist/tailwind.css" />
+  </head>
+
+  <body class="min-h-dvh bg-neutral-100 text-neutral-900 antialiased">
+    <header
+      class="sticky top-0 z-40 border-b border-neutral-200 bg-white/85 backdrop-blur"
+    >
+      <div
+        class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3"
+      >
+        <a
+          href="../index.html"
+          class="text-sm text-neutral-500 transition-colors hover:text-neutral-900"
+          >← Course map</a
+        >
+        <span class="hidden text-neutral-300 sm:inline">/</span>
+        <span class="font-mono text-xs text-neutral-400">05</span>
+        <h1 class="text-sm font-semibold">Layout</h1>
+
+        <div class="ml-auto flex items-center gap-2">
+          <div
+            class="flex rounded-lg bg-neutral-100 p-0.5"
+            role="group"
+            aria-label="Switch between the naive and refined version"
+          >
+            <button
+              type="button"
+              data-variant="naive"
+              aria-pressed="true"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Naive
+            </button>
+            <button
+              type="button"
+              data-variant="refined"
+              aria-pressed="false"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Refined
+            </button>
+          </div>
+          <a
+            href="README.md"
+            class="hidden rounded-md border border-neutral-200 px-2.5 py-1.5 text-xs text-neutral-500 transition-colors hover:border-neutral-300 hover:text-neutral-900 sm:inline-block"
+            >Notes</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-4 py-8">
+      <p class="max-w-2xl text-sm leading-relaxed text-neutral-500">
+        A documentation page with three width decisions. Naive stretches every
+        zone to the window. Refined uses prose (65ch), content (56rem), and a
+        full-bleed band — with one deliberate breakout for the table.
+      </p>
+
+      <div
+        class="mt-4 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm"
+      >
+        <!-- ================= NAIVE ================= -->
+        <section data-panel="naive" aria-label="Naive version" class="bg-white px-2 py-2">
+          <p class="text-xs text-indigo-500">GUIDE</p>
+
+          <h2 class="mt-1 text-xl">
+            Pricing work you've never done
+          </h2>
+
+          <p class="mt-1 text-sm text-gray-500">
+            A repeatable method for quoting projects when the scope is unclear.
+          </p>
+
+          <p class="mt-2 text-sm leading-snug text-gray-700">
+            Quoting a project you have never done is one of the most common
+            sources of anxiety for freelancers. You know roughly what the work
+            involves, but you do not know how long it will take, what will go
+            wrong, or how many revisions the client will ask for. So you guess,
+            and the guess is usually wrong in one direction or the other.
+          </p>
+
+          <div class="mt-3 border border-gray-300 bg-gray-50 p-2 text-xs">
+            <span class="font-bold">Rule of thumb:</span> if you cannot describe
+            the outcome in one sentence, you cannot price it yet.
+          </div>
+
+          <h3 class="mt-2 text-base">Comparing the three numbers</h3>
+
+          <table class="mt-1 w-full border-collapse border border-gray-300 text-xs">
+            <thead class="bg-gray-100">
+              <tr>
+                <th class="border border-gray-300 p-1 text-left">Scenario</th>
+                <th class="border border-gray-300 p-1 text-left">Low</th>
+                <th class="border border-gray-300 p-1 text-left">Middle</th>
+                <th class="border border-gray-300 p-1 text-left">High</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="border border-gray-300 p-1">Familiar redesign</td>
+                <td class="border border-gray-300 p-1">$4,000</td>
+                <td class="border border-gray-300 p-1">$6,000</td>
+                <td class="border border-gray-300 p-1">$8,000</td>
+              </tr>
+              <tr>
+                <td class="border border-gray-300 p-1">New integration</td>
+                <td class="border border-gray-300 p-1">$6,000</td>
+                <td class="border border-gray-300 p-1">$9,500</td>
+                <td class="border border-gray-300 p-1">$14,000</td>
+              </tr>
+              <tr>
+                <td class="border border-gray-300 p-1">Ongoing retainer</td>
+                <td class="border border-gray-300 p-1">$2,000</td>
+                <td class="border border-gray-300 p-1">$3,200</td>
+                <td class="border border-gray-300 p-1">$5,000</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="mt-3 bg-gray-900 p-2 text-white">
+            <h3 class="text-lg">Ready to quote with confidence?</h3>
+            <p class="mt-1 text-xs">
+              Get the pricing worksheet, the proposal template, and the range
+              model in one download.
+            </p>
+          </div>
+        </section>
+
+        <!-- ================= REFINED ================= -->
+        <section data-panel="refined" aria-label="Refined version" hidden>
+          <div class="bg-white">
+            <!-- header shares the prose column's left edge -->
+            <div class="mx-auto max-w-prose px-6 pt-16">
+              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-600">
+                Guide
+              </p>
+              <h2 class="mt-3 text-4xl font-semibold tracking-tight text-neutral-900 sm:text-5xl">
+                Pricing work you've never done
+              </h2>
+              <p class="mt-4 max-w-2xl text-lg leading-relaxed text-neutral-600">
+                A repeatable method for quoting projects when the scope is
+                unclear.
+              </p>
+            </div>
+
+            <!-- prose width -->
+            <div class="mx-auto max-w-prose px-6 py-10">
+              <p class="text-[1.0625rem] leading-[1.75] text-neutral-700">
+                Quoting a project you have never done is one of the most common
+                sources of anxiety for freelancers. You know roughly what the
+                work involves, but you do not know how long it will take, what
+                will go wrong, or how many revisions the client will ask for. So
+                you guess — and the guess is usually wrong in one direction or
+                the other.
+              </p>
+
+              <div class="mt-8 rounded-xl border border-indigo-100 bg-indigo-50 p-5">
+                <p class="text-sm font-semibold text-indigo-900">Rule of thumb</p>
+                <p class="mt-1 text-sm leading-relaxed text-indigo-800">
+                  If you cannot describe the outcome in one sentence, you cannot
+                  price it yet. Scope first, number second.
+                </p>
+              </div>
+
+              <p class="mt-8 text-[1.0625rem] leading-[1.75] text-neutral-700">
+                Write the assumptions down and put them in the proposal. This is
+                not defensive paperwork. It is the clearest signal you can send
+                that you have done this before.
+              </p>
+            </div>
+
+            <!-- deliberate breakout: wide table -->
+            <div class="mx-auto max-w-4xl px-6 pb-16">
+              <h3 class="text-2xl font-semibold tracking-tight text-neutral-900">
+                Comparing the three numbers
+              </h3>
+
+              <div class="mt-6 overflow-x-auto rounded-xl border border-neutral-200">
+                <table class="w-full min-w-[32rem] text-left text-sm">
+                  <thead class="bg-neutral-50 text-xs uppercase tracking-wider text-neutral-500">
+                    <tr>
+                      <th class="px-4 py-3 font-medium">Scenario</th>
+                      <th class="px-4 py-3 font-medium">Low</th>
+                      <th class="px-4 py-3 font-medium">Middle</th>
+                      <th class="px-4 py-3 font-medium">High</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-neutral-200">
+                    <tr>
+                      <td class="px-4 py-3 text-neutral-700">Familiar redesign</td>
+                      <td class="px-4 py-3 tabular-nums text-neutral-700">$4,000</td>
+                      <td class="px-4 py-3 font-medium tabular-nums text-neutral-900">$6,000</td>
+                      <td class="px-4 py-3 tabular-nums text-neutral-700">$8,000</td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-3 text-neutral-700">New integration</td>
+                      <td class="px-4 py-3 tabular-nums text-neutral-700">$6,000</td>
+                      <td class="px-4 py-3 font-medium tabular-nums text-neutral-900">$9,500</td>
+                      <td class="px-4 py-3 tabular-nums text-neutral-700">$14,000</td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-3 text-neutral-700">Ongoing retainer</td>
+                      <td class="px-4 py-3 tabular-nums text-neutral-700">$2,000</td>
+                      <td class="px-4 py-3 font-medium tabular-nums text-neutral-900">$3,200</td>
+                      <td class="px-4 py-3 tabular-nums text-neutral-700">$5,000</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- full-bleed band -->
+            <div class="bg-neutral-900">
+              <div class="mx-auto max-w-4xl px-6 py-16">
+                <h3 class="text-2xl font-semibold tracking-tight text-white">
+                  Ready to quote with confidence?
+                </h3>
+                <p class="mt-3 max-w-xl text-neutral-300">
+                  Get the pricing worksheet, the proposal template, and the range
+                  model in one download.
+                </p>
+                <a
+                  href="#"
+                  class="mt-6 inline-block rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-neutral-900 transition-colors hover:bg-neutral-200"
+                >
+                  Download the kit
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= ANNOTATIONS ================= -->
+      <div class="mt-8 rounded-xl border border-neutral-200 bg-white p-5">
+        <h2 class="text-sm font-semibold text-neutral-900">The width map</h2>
+        <div class="mt-4 grid gap-3 sm:grid-cols-3">
+          <div class="rounded-lg border border-neutral-200 p-3">
+            <p class="font-mono text-xs text-neutral-500">max-w-prose</p>
+            <p class="mt-1 text-sm font-medium text-neutral-900">65ch</p>
+            <p class="mt-1 text-xs leading-relaxed text-neutral-500">
+              Body copy and inline callouts. Nothing in here breaks out.
+            </p>
+          </div>
+          <div class="rounded-lg border border-neutral-200 p-3">
+            <p class="font-mono text-xs text-neutral-500">max-w-4xl</p>
+            <p class="mt-1 text-sm font-medium text-neutral-900">56rem</p>
+            <p class="mt-1 text-xs leading-relaxed text-neutral-500">
+              Header, wide table, band content. Structural, not prose.
+            </p>
+          </div>
+          <div class="rounded-lg border border-neutral-200 p-3">
+            <p class="font-mono text-xs text-neutral-500">w-full</p>
+            <p class="mt-1 text-sm font-medium text-neutral-900">full-bleed</p>
+            <p class="mt-1 text-xs leading-relaxed text-neutral-500">
+              Background only. Its content still uses a container.
+            </p>
+          </div>
+        </div>
+        <p class="mt-4 text-sm leading-relaxed text-neutral-600">
+          The table breaks out because its content is genuinely 2D — four columns
+          need room. The callout stays at prose width because it belongs to the
+          sentence flow. Breakout is a content decision, not a styling one.
+        </p>
+      </div>
+
+      <p
+        class="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900"
+      >
+        <span class="font-semibold">Exercise:</span> rebuild the naive page with
+        three widths and one breakout. Then tab through it — visual order and
+        focus order must match.
+      </p>
+    </main>
+
+    <div
+      class="fixed bottom-3 right-3 rounded-full border border-neutral-200 bg-white/90 px-2.5 py-1 font-mono text-[10px] text-neutral-500 shadow-sm backdrop-blur"
+      aria-hidden="true"
+    >
+      <span id="viewport-width">0</span>px
+    </div>
+
+    <script>
+      (function () {
+        const KEY = "uiux-variant-05";
+        const buttons = document.querySelectorAll("[data-variant]");
+        const panels = document.querySelectorAll("[data-panel]");
+
+        function setVariant(variant) {
+          panels.forEach((panel) => {
+            panel.hidden = panel.dataset.panel !== variant;
+          });
+          buttons.forEach((button) => {
+            const active = button.dataset.variant === variant;
+            button.setAttribute("aria-pressed", String(active));
+            button.classList.toggle("bg-white", active);
+            button.classList.toggle("text-neutral-900", active);
+            button.classList.toggle("shadow-sm", active);
+            button.classList.toggle("text-neutral-500", !active);
+          });
+          localStorage.setItem(KEY, variant);
+        }
+
+        buttons.forEach((button) => {
+          button.addEventListener("click", () =>
+            setVariant(button.dataset.variant),
+          );
+        });
+        const requested = new URLSearchParams(location.search).get("variant");
+        setVariant(requested || localStorage.getItem(KEY) || "naive");
+
+        const chip = document.getElementById("viewport-width");
+        function updateWidth() {
+          chip.textContent = window.innerWidth;
+        }
+        updateWidth();
+        window.addEventListener("resize", updateWidth);
+      })();
+    </script>
+  </body>
+</html>

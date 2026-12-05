@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>12 · Cards &amp; lists — UI/UX in code</title>
+    <link rel="stylesheet" href="../dist/tailwind.css" />
+  </head>
+
+  <body class="min-h-dvh bg-neutral-100 text-neutral-900 antialiased">
+    <header
+      class="sticky top-0 z-40 border-b border-neutral-200 bg-white/85 backdrop-blur"
+    >
+      <div
+        class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3"
+      >
+        <a
+          href="../index.html"
+          class="text-sm text-neutral-500 transition-colors hover:text-neutral-900"
+          >← Course map</a
+        >
+        <span class="hidden text-neutral-300 sm:inline">/</span>
+        <span class="font-mono text-xs text-neutral-400">12</span>
+        <h1 class="text-sm font-semibold">Cards &amp; lists</h1>
+
+        <div class="ml-auto flex items-center gap-2">
+          <div
+            class="flex rounded-lg bg-neutral-100 p-0.5"
+            role="group"
+            aria-label="Switch between the naive and refined version"
+          >
+            <button
+              type="button"
+              data-variant="naive"
+              aria-pressed="true"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Naive
+            </button>
+            <button
+              type="button"
+              data-variant="refined"
+              aria-pressed="false"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Refined
+            </button>
+          </div>
+          <a
+            href="README.md"
+            class="hidden rounded-md border border-neutral-200 px-2.5 py-1.5 text-xs text-neutral-500 transition-colors hover:border-neutral-300 hover:text-neutral-900 sm:inline-block"
+            >Notes</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-4 py-8">
+      <p class="max-w-2xl text-sm leading-relaxed text-neutral-500">
+        Five invoices, two containers. Naive crams eight columns into a bordered,
+        zebra-striped table. Refined uses one density scale and lets you switch
+        between table, list, and cards — the same data, three different tasks.
+      </p>
+
+      <div
+        class="mt-4 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm"
+      >
+        <!-- ================= NAIVE ================= -->
+        <section data-panel="naive" aria-label="Naive version" class="bg-white p-2">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold">Invoices</h2>
+            <button type="button" class="bg-blue-600 px-1.5 py-0.5 text-xs text-white">
+              New
+            </button>
+          </div>
+
+          <table class="mt-2 w-full border-collapse border border-gray-300 text-[10px]">
+            <thead class="bg-gray-100">
+              <tr>
+                <th class="border border-gray-300 p-1 text-left">Client</th>
+                <th class="border border-gray-300 p-1 text-left">Invoice</th>
+                <th class="border border-gray-300 p-1 text-center">Amount</th>
+                <th class="border border-gray-300 p-1 text-center">Status</th>
+                <th class="border border-gray-300 p-1 text-center">Due</th>
+                <th class="border border-gray-300 p-1 text-left">Owner</th>
+                <th class="border border-gray-300 p-1 text-center">Days</th>
+                <th class="border border-gray-300 p-1 text-left">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="even:bg-gray-50">
+                <td class="truncate border border-gray-300 p-1">Northwind Trading Company</td>
+                <td class="border border-gray-300 p-1">#1042</td>
+                <td class="border border-gray-300 p-1 text-center">4200.00</td>
+                <td class="border border-gray-300 p-1 text-center text-blue-600">Sent</td>
+                <td class="border border-gray-300 p-1 text-center">14 Dec</td>
+                <td class="border border-gray-300 p-1">Ada</td>
+                <td class="border border-gray-300 p-1 text-center">9</td>
+                <td class="truncate border border-gray-300 p-1">Quarterly retainer</td>
+              </tr>
+              <tr class="even:bg-gray-50">
+                <td class="truncate border border-gray-300 p-1">Aurora Creative</td>
+                <td class="border border-gray-300 p-1">#1039</td>
+                <td class="border border-gray-300 p-1 text-center">980.00</td>
+                <td class="border border-gray-300 p-1 text-center text-green-600">Paid</td>
+                <td class="border border-gray-300 p-1 text-center">2 Dec</td>
+                <td class="border border-gray-300 p-1">Ada</td>
+                <td class="border border-gray-300 p-1 text-center">0</td>
+                <td class="border border-gray-300 p-1">—</td>
+              </tr>
+              <tr class="even:bg-gray-50">
+                <td class="truncate border border-gray-300 p-1">Kestrel Studio</td>
+                <td class="border border-gray-300 p-1">#1036</td>
+                <td class="border border-gray-300 p-1 text-center">7500.00</td>
+                <td class="border border-gray-300 p-1 text-center text-red-600">Overdue</td>
+                <td class="border border-gray-300 p-1 text-center">20 Nov</td>
+                <td class="border border-gray-300 p-1">Sam</td>
+                <td class="border border-gray-300 p-1 text-center">21</td>
+                <td class="truncate border border-gray-300 p-1">Brand refresh phase two</td>
+              </tr>
+              <tr class="even:bg-gray-50">
+                <td class="truncate border border-gray-300 p-1">Meridian Labs</td>
+                <td class="border border-gray-300 p-1">#1031</td>
+                <td class="border border-gray-300 p-1 text-center">2150.00</td>
+                <td class="border border-gray-300 p-1 text-center text-red-600">Overdue</td>
+                <td class="border border-gray-300 p-1 text-center">12 Nov</td>
+                <td class="border border-gray-300 p-1">Sam</td>
+                <td class="border border-gray-300 p-1 text-center">29</td>
+                <td class="border border-gray-300 p-1">Second reminder sent</td>
+              </tr>
+              <tr class="even:bg-gray-50">
+                <td class="truncate border border-gray-300 p-1">Papertrail Co</td>
+                <td class="border border-gray-300 p-1">#1028</td>
+                <td class="border border-gray-300 p-1 text-center">3600.00</td>
+                <td class="border border-gray-300 p-1 text-center">Draft</td>
+                <td class="border border-gray-300 p-1 text-center">—</td>
+                <td class="border border-gray-300 p-1">Ada</td>
+                <td class="border border-gray-300 p-1 text-center">—</td>
+                <td class="border border-gray-300 p-1">Awaiting scope</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p class="mt-1 text-[10px] text-gray-400">
+            Note the centered amounts — try comparing them at a glance.
+          </p>
+        </section>
+
+        <!-- ================= REFINED ================= -->
+        <section data-panel="refined" aria-label="Refined version" hidden>
+          <div class="bg-white p-4 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-base font-semibold text-neutral-900">Invoices</h2>
+                <p class="text-sm text-neutral-500">5 records · updated 2m ago</p>
+              </div>
+
+              <div
+                class="inline-flex rounded-lg bg-neutral-100 p-0.5"
+                role="group"
+                aria-label="View as"
+              >
+                <button
+                  type="button"
+                  data-view="table"
+                  aria-pressed="true"
+                  class="rounded-md px-3 py-1.5 text-xs font-medium"
+                >
+                  Table
+                </button>
+                <button
+                  type="button"
+                  data-view="list"
+                  aria-pressed="false"
+                  class="rounded-md px-3 py-1.5 text-xs font-medium"
+                >
+                  List
+                </button>
+                <button
+                  type="button"
+                  data-view="cards"
+                  aria-pressed="false"
+                  class="rounded-md px-3 py-1.5 text-xs font-medium"
+                >
+                  Cards
+                </button>
+              </div>
+            </div>
+
+            <!-- ---------- table view ---------- -->
+            <div data-view-panel="table" class="mt-5">
+              <div class="overflow-x-auto rounded-xl border border-neutral-200">
+                <table class="w-full min-w-[36rem] text-left text-sm">
+                  <thead class="bg-neutral-50 text-xs uppercase tracking-wider text-neutral-500">
+                    <tr>
+                      <th class="px-4 py-2.5 font-medium">Client</th>
+                      <th class="px-4 py-2.5 text-right font-medium">Amount</th>
+                      <th class="px-4 py-2.5 font-medium">Status</th>
+                      <th class="px-4 py-2.5 font-medium">Due</th>
+                      <th class="px-4 py-2.5 font-medium">Owner</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-neutral-200">
+                    <tr class="hover:bg-neutral-50">
+                      <td class="px-4 py-3">
+                        <p class="font-medium text-neutral-900">Northwind Trading</p>
+                        <p class="text-xs text-neutral-500">#1042 · Quarterly retainer</p>
+                      </td>
+                      <td class="px-4 py-3 text-right tabular-nums text-neutral-900">$4,200.00</td>
+                      <td class="px-4 py-3">
+                        <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700">
+                          <span class="size-1.5 rounded-full bg-blue-500" aria-hidden="true"></span>
+                          Sent
+                        </span>
+                      </td>
+                      <td class="px-4 py-3 tabular-nums text-neutral-600">14 Dec</td>
+                      <td class="px-4 py-3 text-neutral-600">Ada</td>
+                    </tr>
+
+                    <tr class="hover:bg-neutral-50">
+                      <td class="px-4 py-3">
+                        <p class="font-medium text-neutral-900">Aurora Creative</p>
+                        <p class="text-xs text-neutral-500">#1039 · Brand refresh</p>
+                      </td>
+                      <td class="px-4 py-3 text-right tabular-nums text-neutral-900">$980.00</td>
+                      <td class="px-4 py-3">
+                        <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700">
+                          <span class="size-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
+                          Paid
+                        </span>
+                      </td>
+                      <td class="px-4 py-3 tabular-nums text-neutral-600">2 Dec</td>
+                      <td class="px-4 py-3 text-neutral-600">Ada</td>
+                    </tr>
+
+                    <tr class="hover:bg-neutral-50">
+                      <td class="px-4 py-3">
+                        <p class="font-medium text-neutral-900">Kestrel Studio</p>
+                        <p class="text-xs text-neutral-500">#1036 · Phase two</p>
+                      </td>
+                      <td class="px-4 py-3 text-right tabular-nums text-neutral-900">$7,500.00</td>
+                      <td class="px-4 py-3">
+                        <span class="inline-flex items-center gap-1.5 rounded-full bg-red-50 px-2.5 py-1 text-xs font-medium text-red-700">
+                          <span class="size-1.5 rounded-full bg-red-500" aria-hidden="true"></span>
+                          Overdue
+                        </span>
+                      </td>
+                      <td class="px-4 py-3 tabular-nums text-red-600">20 Nov</td>
+                      <td class="px-4 py-3 text-neutral-600">Sam</td>
+                    </tr>
+
+                    <tr class="hover:bg-neutral-50">
+                      <td class="px-4 py-3">
+                        <p class="font-medium text-neutral-900">Meridian Labs</p>
+                        <p class="text-xs text-neutral-500">#1031 · Research sprint</p>
+                      </td>
+                      <td class="px-4 py-3 text-right tabular-nums text-neutral-900">$2,150.00</td>
+                      <td class="px-4 py-3">
+                        <span class="inline-flex items-center gap-1.5 rounded-full bg-red-50 px-2.5 py-1 text-xs font-medium text-red-700">
+                          <span class="size-1.5 rounded-full bg-red-500" aria-hidden="true"></span>
+                          Overdue
+                        </span>
+                      </td>
+                      <td class="px-4 py-3 tabular-nums text-red-600">12 Nov</td>
+                      <td class="px-4 py-3 text-neutral-600">Sam</td>
+                    </tr>
+
+                    <tr class="hover:bg-neutral-50">
+                      <td class="px-4 py-3">
+                        <p class="font-medium text-neutral-900">Papertrail Co</p>
+                        <p class="text-xs text-neutral-500">#1028 · Awaiting scope</p>
+                      </td>
+                      <td class="px-4 py-3 text-right tabular-nums text-neutral-900">$3,600.00</td>
+                      <td class="px-4 py-3">
+                        <span class="inline-flex items-center gap-1.5 rounded-full bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-600">
+                          <span class="size-1.5 rounded-full bg-neutral-400" aria-hidden="true"></span>
+                          Draft
+                        </span>
+                      </td>
+                      <td class="px-4 py-3 tabular-nums text-neutral-400">—</td>
+                      <td class="px-4 py-3 text-neutral-600">Ada</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="mt-2 text-xs text-neutral-400">
+                Amounts right-aligned and tabular; one divider; status has a label
+                and a dot.
+              </p>
+            </div>
+
+            <!-- ---------- list view ---------- -->
+            <div data-view-panel="list" class="mt-5" hidden>
+              <ul class="divide-y divide-neutral-200 overflow-hidden rounded-xl border border-neutral-200">
+                <li class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-50">
+                  <div class="grid size-9 shrink-0 place-items-center rounded-full bg-indigo-100 text-xs font-semibold text-indigo-700" aria-hidden="true">NW</div>
+                  <div class="min-w-0 flex-1">
+                    <p class="truncate text-sm font-medium text-neutral-900">Northwind Trading Company</p>
+                    <p class="truncate text-sm text-neutral-500">#1042 · due 14 Dec</p>
+                  </div>
+                  <div class="shrink-0 text-right">
+                    <p class="text-sm font-medium tabular-nums text-neutral-900">$4,200.00</p>
+                    <p class="text-xs text-blue-700">Sent</p>
+                  </div>
+                </li>
+
+                <li class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-50">
+                  <div class="grid size-9 shrink-0 place-items-center rounded-full bg-emerald-100 text-xs font-semibold text-emerald-700" aria-hidden="true">AC</div>
+                  <div class="min-w-0 flex-1">
+                    <p class="truncate text-sm font-medium text-neutral-900">Aurora Creative</p>
+                    <p class="truncate text-sm text-neutral-500">#1039 · paid 2 Dec</p>
+                  </div>
+                  <div class="shrink-0 text-right">
+                    <p class="text-sm font-medium tabular-nums text-neutral-900">$980.00</p>
+                    <p class="text-xs text-emerald-700">Paid</p>
+                  </div>
+                </li>
+
+                <li class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-50">
+                  <div class="grid size-9 shrink-0 place-items-center rounded-full bg-neutral-200 text-xs font-semibold text-neutral-700" aria-hidden="true">KS</div>
+                  <div class="min-w-0 flex-1">
+                    <p class="truncate text-sm font-medium text-neutral-900">Kestrel Studio</p>
+                    <p class="truncate text-sm text-neutral-500">#1036 · due 20 Nov</p>
+                  </div>
+                  <div class="shrink-0 text-right">
+                    <p class="text-sm font-medium tabular-nums text-neutral-900">$7,500.00</p>
+                    <p class="text-xs text-red-700">Overdue</p>
+                  </div>
+                </li>
+
+                <li class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-50">
+                  <div class="grid size-9 shrink-0 place-items-center rounded-full bg-red-100 text-xs font-semibold text-red-700" aria-hidden="true">ML</div>
+                  <div class="min-w-0 flex-1">
+                    <p class="truncate text-sm font-medium text-neutral-900">Meridian Labs</p>
+                    <p class="truncate text-sm text-neutral-500">#1031 · due 12 Nov</p>
+                  </div>
+                  <div class="shrink-0 text-right">
+                    <p class="text-sm font-medium tabular-nums text-neutral-900">$2,150.00</p>
+                    <p class="text-xs text-red-700">Overdue</p>
+                  </div>
+                </li>
+
+                <li class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-50">
+                  <div class="grid size-9 shrink-0 place-items-center rounded-full bg-neutral-200 text-xs font-semibold text-neutral-700" aria-hidden="true">PC</div>
+                  <div class="min-w-0 flex-1">
+                    <p class="truncate text-sm font-medium text-neutral-900">Papertrail Co</p>
+                    <p class="truncate text-sm text-neutral-500">#1028 · no due date</p>
+                  </div>
+                  <div class="shrink-0 text-right">
+                    <p class="text-sm font-medium tabular-nums text-neutral-900">$3,600.00</p>
+                    <p class="text-xs text-neutral-500">Draft</p>
+                  </div>
+                </li>
+              </ul>
+              <p class="mt-2 text-xs text-neutral-400">
+                One primary value per row; truncation protected by
+                <code class="font-mono">min-w-0</code>.
+              </p>
+            </div>
+
+            <!-- ---------- cards view ---------- -->
+            <div data-view-panel="cards" class="mt-5" hidden>
+              <div class="grid gap-3 sm:grid-cols-2">
+                <article class="rounded-xl border border-neutral-200 p-4">
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="min-w-0">
+                      <p class="truncate text-sm font-medium text-neutral-900">Northwind Trading</p>
+                      <p class="text-xs text-neutral-500">#1042</p>
+                    </div>
+                    <span class="shrink-0 rounded-full bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700">Sent</span>
+                  </div>
+                  <p class="mt-4 text-xl font-semibold tracking-tight tabular-nums">$4,200.00</p>
+                  <p class="mt-1 text-xs text-neutral-500">Due 14 Dec · Ada</p>
+                  <button type="button" class="mt-4 w-full rounded-lg border border-neutral-300 py-2 text-sm font-medium hover:bg-neutral-50">
+                    View invoice
+                  </button>
+                </article>
+
+                <article class="rounded-xl border border-neutral-200 p-4">
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="min-w-0">
+                      <p class="truncate text-sm font-medium text-neutral-900">Aurora Creative</p>
+                      <p class="text-xs text-neutral-500">#1039</p>
+                    </div>
+                    <span class="shrink-0 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">Paid</span>
+                  </div>
+                  <p class="mt-4 text-xl font-semibold tracking-tight tabular-nums">$980.00</p>
+                  <p class="mt-1 text-xs text-neutral-500">Paid 2 Dec · Ada</p>
+                  <button type="button" class="mt-4 w-full rounded-lg border border-neutral-300 py-2 text-sm font-medium hover:bg-neutral-50">
+                    View invoice
+                  </button>
+                </article>
+
+                <article class="rounded-xl border border-neutral-200 p-4">
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="min-w-0">
+                      <p class="truncate text-sm font-medium text-neutral-900">Kestrel Studio</p>
+                      <p class="text-xs text-neutral-500">#1036</p>
+                    </div>
+                    <span class="shrink-0 rounded-full bg-red-50 px-2 py-0.5 text-xs font-medium text-red-700">Overdue</span>
+                  </div>
+                  <p class="mt-4 text-xl font-semibold tracking-tight tabular-nums">$7,500.00</p>
+                  <p class="mt-1 text-xs text-red-600">Due 20 Nov · 21 days late</p>
+                  <button type="button" class="mt-4 w-full rounded-lg border border-neutral-300 py-2 text-sm font-medium hover:bg-neutral-50">
+                    Send reminder
+                  </button>
+                </article>
+
+                <article class="rounded-xl border border-neutral-200 p-4">
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="min-w-0">
+                      <p class="truncate text-sm font-medium text-neutral-900">Meridian Labs</p>
+                      <p class="text-xs text-neutral-500">#1031</p>
+                    </div>
+                    <span class="shrink-0 rounded-full bg-red-50 px-2 py-0.5 text-xs font-medium text-red-700">Overdue</span>
+                  </div>
+                  <p class="mt-4 text-xl font-semibold tracking-tight tabular-nums">$2,150.00</p>
+                  <p class="mt-1 text-xs text-red-600">Due 12 Nov · 29 days late</p>
+                  <button type="button" class="mt-4 w-full rounded-lg border border-neutral-300 py-2 text-sm font-medium hover:bg-neutral-50">
+                    Send reminder
+                  </button>
+                </article>
+              </div>
+              <p class="mt-2 text-xs text-neutral-400">
+                Cards trade comparison for browsing — only four fit above the fold.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= ANNOTATIONS ================= -->
+      <div class="mt-8 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <h2 class="text-sm font-semibold text-neutral-900">Naive failures</h2>
+          <ul class="mt-3 space-y-2 text-sm leading-relaxed text-neutral-600">
+            <li>Eight columns squeezed into a 10px font.</li>
+            <li>Amounts centered — impossible to compare by place value.</li>
+            <li>Zebra stripes + full borders + hover: three separators.</li>
+            <li>Client names truncate with no fallback.</li>
+            <li>Status encoded only in text color.</li>
+            <li>No mobile strategy; columns clip.</li>
+          </ul>
+        </div>
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <h2 class="text-sm font-semibold text-neutral-900">Refined moves</h2>
+          <ul class="mt-3 space-y-2 text-sm leading-relaxed text-neutral-600">
+            <li>Five columns, each earning its width.</li>
+            <li>Amounts right-aligned with <code class="font-mono text-xs">tabular-nums</code>.</li>
+            <li>One divider; hover is feedback, not structure.</li>
+            <li>Status = label + dot + tinted background.</li>
+            <li>Three containers for three different tasks.</li>
+            <li>Table scrolls; list and cards reflow.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p
+        class="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900"
+      >
+        <span class="font-semibold">Exercise:</span> switch between Table, List,
+        and Cards. For “find every overdue invoice over $5,000”, which container
+        wins — and why? Then rebuild the naive table with five columns.
+      </p>
+    </main>
+
+    <div
+      class="fixed bottom-3 right-3 rounded-full border border-neutral-200 bg-white/90 px-2.5 py-1 font-mono text-[10px] text-neutral-500 shadow-sm backdrop-blur"
+      aria-hidden="true"
+    >
+      <span id="viewport-width">0</span>px
+    </div>
+
+    <script>
+      (function () {
+        const KEY = "uiux-variant-12";
+        const buttons = document.querySelectorAll("[data-variant]");
+        const panels = document.querySelectorAll("[data-panel]");
+
+        function setVariant(variant) {
+          panels.forEach((panel) => {
+            panel.hidden = panel.dataset.panel !== variant;
+          });
+          buttons.forEach((button) => {
+            const active = button.dataset.variant === variant;
+            button.setAttribute("aria-pressed", String(active));
+            button.classList.toggle("bg-white", active);
+            button.classList.toggle("text-neutral-900", active);
+            button.classList.toggle("shadow-sm", active);
+            button.classList.toggle("text-neutral-500", !active);
+          });
+          localStorage.setItem(KEY, variant);
+        }
+
+        buttons.forEach((button) => {
+          button.addEventListener("click", () =>
+            setVariant(button.dataset.variant),
+          );
+        });
+        const requested = new URLSearchParams(location.search).get("variant");
+        setVariant(requested || localStorage.getItem(KEY) || "naive");
+
+        const chip = document.getElementById("viewport-width");
+        function updateWidth() {
+          chip.textContent = window.innerWidth;
+        }
+        updateWidth();
+        window.addEventListener("resize", updateWidth);
+      })();
+
+      /* ---------- view switcher ---------- */
+      (function () {
+        const buttons = document.querySelectorAll("[data-view]");
+        const panels = document.querySelectorAll("[data-view-panel]");
+        if (!buttons.length) return;
+
+        function setView(view) {
+          panels.forEach((panel) => {
+            panel.hidden = panel.dataset.viewPanel !== view;
+          });
+          buttons.forEach((button) => {
+            const active = button.dataset.view === view;
+            button.setAttribute("aria-pressed", String(active));
+            button.classList.toggle("bg-white", active);
+            button.classList.toggle("text-neutral-900", active);
+            button.classList.toggle("shadow-sm", active);
+            button.classList.toggle("text-neutral-500", !active);
+          });
+        }
+
+        buttons.forEach((button) => {
+          button.addEventListener("click", () => setView(button.dataset.view));
+        });
+
+        setView("table");
+      })();
+    </script>
+  </body>
+</html>

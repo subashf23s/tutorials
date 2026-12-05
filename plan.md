@@ -166,3 +166,9 @@ Aim for 24/24, not 24 green checkmarks in one weekend.
 | Date | Work |
 | --- | --- |
 | 2026-12-04 | Scaffolded repo, Tailwind v4 build, course map, Part 1 (ch 01–04) |
+| 2026-12-05 | Part 2 (ch 05–08): layout, flexbox, grid, responsive. Interactive container-query and breakpoint demos. Course map updated for 01–08. |
+| 2026-12-05 | Part 3 (ch 09–13): buttons, forms, navigation, cards & lists, overlays. Seven-state button gallery, blur-validated form, view-switching data table, native `<dialog>` + undo toast. Course map updated for 09–13. |
+| 2026-12-05 | Part 4 (ch 14–17): design tokens (`@theme` primitive/semantic/component tier), variant gallery composed from three maps, class-scoped dark theme with Light/Dark/System, and a motion demo with a reduced-motion simulator. Course map updated for 14–17. |
+| 2026-12-05 | Part 5 (ch 18–21): checkout heuristic audit with error summary, clickable five-step onboarding wireframe, six-state revenue widget with working retry, and an accessibility pair with highlight-issues overlay and keyboard/SR patterns. Course map updated for 18–21. |
+| 2026-12-05 | Part 6 (ch 22–24): honest-vs-truncated chart demo with table fallback and density switch, a ranked critique board with impact/effort matrix, and a weak-vs-strong portfolio case study with a saved checklist. Course map fully wired: 24/24 chapters live. |
+| 2026-12-05 | Final verification: stylesheet rebuilt (64.5K), 124 local refs across 25 pages checked with 0 broken, course map at 24/24 chapters with progress tracking, all Part 1–6 demos screenshot-reviewed. |

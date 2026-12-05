@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>23 · Critique — UI/UX in code</title>
+    <link rel="stylesheet" href="../dist/tailwind.css" />
+    <style>
+      [data-pin].pin-active {
+        transform: scale(1.15);
+        box-shadow: 0 0 0 4px rgb(253 230 138);
+      }
+    </style>
+  </head>
+
+  <body class="min-h-dvh bg-neutral-100 text-neutral-900 antialiased">
+    <header
+      class="sticky top-0 z-40 border-b border-neutral-200 bg-white/85 backdrop-blur"
+    >
+      <div
+        class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3"
+      >
+        <a
+          href="../index.html"
+          class="text-sm text-neutral-500 transition-colors hover:text-neutral-900"
+          >← Course map</a
+        >
+        <span class="hidden text-neutral-300 sm:inline">/</span>
+        <span class="font-mono text-xs text-neutral-400">23</span>
+        <h1 class="text-sm font-semibold">Critique</h1>
+
+        <div class="ml-auto flex items-center gap-2">
+          <div
+            class="flex rounded-lg bg-neutral-100 p-0.5"
+            role="group"
+            aria-label="Switch between the reviewed screen and the fixed screen"
+          >
+            <button
+              type="button"
+              data-variant="naive"
+              aria-pressed="true"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Before
+            </button>
+            <button
+              type="button"
+              data-variant="refined"
+              aria-pressed="false"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              After
+            </button>
+          </div>
+          <a
+            href="README.md"
+            class="hidden rounded-md border border-neutral-200 px-2.5 py-1.5 text-xs text-neutral-500 transition-colors hover:border-neutral-300 hover:text-neutral-900 sm:inline-block"
+            >Notes</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-4 py-8">
+      <p class="max-w-2xl text-sm leading-relaxed text-neutral-500">
+        A critique of the chapter 19 onboarding, written the way it should be:
+        goal first, six findings, ranked by impact and confidence per effort.
+        Numbers on the before screen match the findings below. Click a finding to
+        locate it, then switch to After to see the smallest diffs.
+      </p>
+
+      <div
+        class="mt-4 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm"
+      >
+        <!-- ================= BEFORE ================= -->
+        <section data-panel="naive" aria-label="Before version" class="bg-white">
+          <div class="bg-neutral-50 p-4 sm:p-8">
+            <div class="mx-auto max-w-md">
+              <div class="mb-3 flex items-center justify-between">
+                <h2 class="text-sm font-semibold text-neutral-900">Before · onboarding, step 1 of 9</h2>
+                <span class="text-xs text-neutral-400">1280 × 900 · new user</span>
+              </div>
+
+              <div class="relative rounded-2xl border-2 border-neutral-800 bg-white p-4">
+                <span data-pin="1" class="absolute -left-2 -top-2 grid size-7 place-items-center rounded-full bg-neutral-900 text-xs font-bold text-white transition-shadow">1</span>
+                <span data-pin="3" class="absolute -left-2 top-36 grid size-7 place-items-center rounded-full bg-neutral-900 text-xs font-bold text-white transition-shadow">3</span>
+                <span data-pin="4" class="absolute -left-2 top-[19.4rem] grid size-6 place-items-center rounded-full bg-neutral-900 text-[10px] font-bold text-white transition-shadow">4</span>
+                <span data-pin="2" class="absolute left-[34%] top-[19.4rem] grid size-6 place-items-center rounded-full bg-neutral-900 text-[10px] font-bold text-white transition-shadow">2</span>
+                <span data-pin="5" class="absolute -right-2 top-[23.2rem] grid size-7 place-items-center rounded-full bg-neutral-900 text-xs font-bold text-white transition-shadow">5</span>
+
+                <div class="flex items-center justify-between text-xs text-neutral-400">
+                  <span>Step 1 of 9</span>
+                  <span>No skip</span>
+                </div>
+
+                <p class="mt-4 text-base font-bold text-neutral-900">Create your account</p>
+                <p class="text-xs text-neutral-500">All fields are required.</p>
+
+                <div class="mt-3 grid grid-cols-2 gap-2">
+                  <input placeholder="First name" aria-label="First name" class="border border-neutral-400 px-2 py-1.5 text-xs" />
+                  <input placeholder="Last name" aria-label="Last name" class="border border-neutral-400 px-2 py-1.5 text-xs" />
+                  <input placeholder="Work email" aria-label="Work email" class="col-span-2 border border-neutral-400 px-2 py-1.5 text-xs" />
+                  <input placeholder="Company" aria-label="Company" class="border border-neutral-400 px-2 py-1.5 text-xs" />
+                  <input placeholder="Team size" aria-label="Team size" class="border border-neutral-400 px-2 py-1.5 text-xs" />
+                  <input type="password" placeholder="Password" aria-label="Password" class="col-span-2 border border-neutral-400 px-2 py-1.5 text-xs" />
+                  <input type="password" placeholder="Confirm password" aria-label="Confirm password" class="col-span-2 border border-neutral-400 px-2 py-1.5 text-xs" />
+                </div>
+
+                <p class="mt-1 text-[10px] text-red-600">
+                  Password needs 14 characters, a symbol, and no dictionary words.
+                </p>
+
+                <div class="mt-3 flex items-center gap-2">
+                  <button type="button" disabled class="cursor-not-allowed bg-blue-300 px-3 py-1.5 text-xs font-semibold text-white">
+                    Next
+                  </button>
+                  <button type="button" class="border border-neutral-300 px-3 py-1.5 text-xs text-neutral-400">
+                    Back
+                  </button>
+                </div>
+                <p class="mt-1 text-[10px] text-neutral-400">
+                  Next stays disabled until every rule passes. No reason is shown.
+                </p>
+
+                <p class="mt-2 text-[10px] text-neutral-400">
+                  Notification permission is requested immediately.
+                </p>
+
+                <div class="mt-4 rounded border border-dashed border-neutral-300 p-3 text-center">
+                  <p class="text-[10px] text-neutral-400">After step 9</p>
+                  <div class="mt-1 grid h-16 place-items-center rounded bg-neutral-100 text-[10px] text-neutral-400">
+                    Empty dashboard · no next action
+                    <span data-pin="6" class="ml-1 inline-grid size-5 place-items-center rounded-full bg-neutral-900 text-[10px] font-bold text-white transition-shadow">6</span>
+                  </div>
+                </div>
+              </div>
+
+              <p class="mt-3 text-xs leading-relaxed text-neutral-500">
+                The screen itself is not ugly. The flow is the problem. That
+                distinction is the whole skill.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= AFTER ================= -->
+        <section data-panel="refined" aria-label="After version" hidden>
+          <div class="bg-surface-muted p-4 sm:p-8">
+            <div class="mx-auto max-w-3xl">
+              <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-sm font-semibold text-ink">After · the smallest diffs, not a redesign</h2>
+                <span class="text-xs text-ink-subtle">Same job · same tone · fewer steps</span>
+              </div>
+
+              <div class="grid gap-4 md:grid-cols-[20rem_minmax(0,1fr)]">
+                <div class="rounded-2xl border border-border bg-surface p-4 shadow-card">
+                  <div class="flex items-center justify-between text-xs text-ink-muted">
+                    <span>Step 1 of 5</span>
+                    <div class="flex gap-1" aria-hidden="true">
+                      <span class="h-1 w-5 rounded-full bg-brand"></span>
+                      <span class="h-1 w-5 rounded-full bg-border"></span>
+                      <span class="h-1 w-5 rounded-full bg-border"></span>
+                      <span class="h-1 w-5 rounded-full bg-border"></span>
+                      <span class="h-1 w-5 rounded-full bg-border"></span>
+                    </div>
+                  </div>
+
+                  <p class="mt-4 text-base font-semibold text-ink">Set up your workspace</p>
+                  <p class="mt-1 text-xs leading-relaxed text-ink-muted">
+                    Three short steps, then your first invoice. You can change
+                    everything later.
+                  </p>
+
+                  <label for="critique-workspace" class="mt-4 block text-xs font-medium text-ink">Workspace name</label>
+                  <input id="critique-workspace" type="text" value="Ledgerly Design" class="mt-1 block w-full rounded-control border border-border-strong bg-surface px-2.5 py-2 text-sm text-ink focus:border-brand focus:outline-2 focus:outline-brand/30" />
+                  <p class="mt-1 text-[10px] text-ink-subtle">Pre-filled. Rename it later in Settings.</p>
+
+                  <div class="mt-4 flex items-center justify-between">
+                    <button type="button" class="text-xs font-semibold text-ink-muted hover:text-ink">Skip</button>
+                    <button type="button" class="rounded-control bg-brand px-3 py-2 text-xs font-semibold text-on-brand hover:bg-brand-strong">
+                      Continue
+                    </button>
+                  </div>
+
+                  <p class="mt-3 rounded-control bg-surface-muted px-2.5 py-2 text-[10px] leading-relaxed text-ink-subtle">
+                    Notifications are requested later, when you first share an
+                    invoice.
+                  </p>
+                </div>
+
+                <div class="space-y-3">
+                  <div class="rounded-card border border-success/30 bg-success-soft p-4">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-success">Fixed</p>
+                    <ul class="mt-2 space-y-1.5 text-sm text-success">
+                      <li>9 steps → 5, with 3 to first value.</li>
+                      <li>Back works and preserves input.</li>
+                      <li>Optional steps are skippable and labeled.</li>
+                      <li>Submit-time validation names each fix.</li>
+                      <li>Permissions asked at the moment of need.</li>
+                      <li>Success names the next action.</li>
+                    </ul>
+                  </div>
+
+                  <div class="rounded-card border border-border bg-surface p-4">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-ink-subtle">Kept on purpose</p>
+                    <ul class="mt-2 space-y-1.5 text-sm text-ink-muted">
+                      <li>The single-column, one-job-per-screen structure.</li>
+                      <li>Plain language and the workspace concept.</li>
+                      <li>The pre-filled default that makes step 2 optional in practice.</li>
+                    </ul>
+                    <p class="mt-2 text-xs leading-relaxed text-ink-subtle">
+                      A critique that can't name what works will eventually delete
+                      it by accident.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- metrics -->
+              <div class="mt-4 grid gap-3 sm:grid-cols-4">
+                <div class="rounded-card border border-border bg-surface p-3">
+                  <p class="text-xs text-ink-muted">Steps to first value</p>
+                  <p class="mt-1 text-lg font-semibold tabular-nums text-ink">9 <span class="text-ink-subtle">→</span> 5</p>
+                </div>
+                <div class="rounded-card border border-border bg-surface p-3">
+                  <p class="text-xs text-ink-muted">Median time</p>
+                  <p class="mt-1 text-lg font-semibold tabular-nums text-ink">6:20 <span class="text-ink-subtle">→</span> 2:05</p>
+                </div>
+                <div class="rounded-card border border-border bg-surface p-3">
+                  <p class="text-xs text-ink-muted">Drop-off at step 2</p>
+                  <p class="mt-1 text-lg font-semibold tabular-nums text-success">38% <span class="text-ink-subtle">→</span> 11%</p>
+                </div>
+                <div class="rounded-card border border-border bg-surface p-3">
+                  <p class="text-xs text-ink-muted">Support tickets / wk</p>
+                  <p class="mt-1 text-lg font-semibold tabular-nums text-success">24 <span class="text-ink-subtle">→</span> 9</p>
+                </div>
+              </div>
+              <p class="mt-2 text-xs text-ink-subtle">
+                Illustrative figures for the exercise. A real write-up would link
+                the dashboard and the session clips.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= FINDINGS ================= -->
+      <div class="mt-8 grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem]">
+        <div class="rounded-2xl border border-neutral-200 bg-white p-4 sm:p-6">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 class="text-base font-semibold text-neutral-900">Findings, ranked</h2>
+            <span class="text-xs text-neutral-400">impact × confidence / effort</span>
+          </div>
+          <p class="mt-1 text-sm text-neutral-500">
+            Click a finding to locate its pin on the Before screen.
+          </p>
+
+          <ol class="mt-4 space-y-2">
+            <li>
+              <button type="button" data-finding="1" class="w-full rounded-xl border border-neutral-200 p-3 text-left transition-colors hover:border-neutral-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="grid size-6 shrink-0 place-items-center rounded-full bg-neutral-900 font-mono text-xs text-white">1</span>
+                  <span class="rounded-full bg-red-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-red-700">Blocker</span>
+                  <span class="text-sm font-semibold text-neutral-900">Nine steps before the first value</span>
+                  <span class="ml-auto font-mono text-[10px] text-neutral-400">5 × 5 / M</span>
+                </div>
+                <p class="mt-1.5 text-sm leading-relaxed text-neutral-600">
+                  <span class="font-medium text-neutral-900">Observation:</span>
+                  the job — send an invoice — appears only after nine screens.<br />
+                  <span class="font-medium text-neutral-900">Mechanism:</span>
+                  time-to-value; cognitive load.<br />
+                  <span class="font-medium text-neutral-900">Fix:</span> cut to five
+                  steps with three before value. <span class="text-neutral-500">Effort M.</span>
+                </p>
+              </button>
+            </li>
+
+            <li>
+              <button type="button" data-finding="2" class="w-full rounded-xl border border-neutral-200 p-3 text-left transition-colors hover:border-neutral-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="grid size-6 shrink-0 place-items-center rounded-full bg-neutral-900 font-mono text-xs text-white">2</span>
+                  <span class="rounded-full bg-red-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-red-700">Blocker</span>
+                  <span class="text-sm font-semibold text-neutral-900">Back is decorative</span>
+                  <span class="ml-auto font-mono text-[10px] text-neutral-400">4 × 5 / S</span>
+                </div>
+                <p class="mt-1.5 text-sm leading-relaxed text-neutral-600">
+                  <span class="font-medium text-neutral-900">Observation:</span>
+                  Back renders but does nothing once the user leaves step 1.<br />
+                  <span class="font-medium text-neutral-900">Mechanism:</span>
+                  user control and freedom (H3); no recovery from a wrong entry.<br />
+                  <span class="font-medium text-neutral-900">Fix:</span> real back that
+                  preserves state. <span class="text-neutral-500">Effort S.</span>
+                </p>
+              </button>
+            </li>
+
+            <li>
+              <button type="button" data-finding="3" class="w-full rounded-xl border border-neutral-200 p-3 text-left transition-colors hover:border-neutral-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="grid size-6 shrink-0 place-items-center rounded-full bg-neutral-900 font-mono text-xs text-white">3</span>
+                  <span class="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-800">Major</span>
+                  <span class="text-sm font-semibold text-neutral-900">Optional fields are marked required</span>
+                  <span class="ml-auto font-mono text-[10px] text-neutral-400">3 × 5 / S</span>
+                </div>
+                <p class="mt-1.5 text-sm leading-relaxed text-neutral-600">
+                  <span class="font-medium text-neutral-900">Observation:</span>
+                  “All fields are required” includes role, team size, and phone —
+                  none of which the flow needs.<br />
+                  <span class="font-medium text-neutral-900">Mechanism:</span>
+                  unnecessary cognitive load; no skip path.<br />
+                  <span class="font-medium text-neutral-900">Fix:</span> mark optional,
+                  add skip, default what you can. <span class="text-neutral-500">Effort S.</span>
+                </p>
+              </button>
+            </li>
+
+            <li>
+              <button type="button" data-finding="4" class="w-full rounded-xl border border-neutral-200 p-3 text-left transition-colors hover:border-neutral-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="grid size-6 shrink-0 place-items-center rounded-full bg-neutral-900 font-mono text-xs text-white">4</span>
+                  <span class="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-800">Major</span>
+                  <span class="text-sm font-semibold text-neutral-900">Disabled Next with no reason</span>
+                  <span class="ml-auto font-mono text-[10px] text-neutral-400">4 × 5 / S</span>
+                </div>
+                <p class="mt-1.5 text-sm leading-relaxed text-neutral-600">
+                  <span class="font-medium text-neutral-900">Observation:</span>
+                  Next is disabled until an unstated password rule passes.<br />
+                  <span class="font-medium text-neutral-900">Mechanism:</span>
+                  visibility of system status (H1); error recovery (H9).<br />
+                  <span class="font-medium text-neutral-900">Fix:</span> validate on
+                  submit, name the field and the fix. <span class="text-neutral-500">Effort S.</span>
+                </p>
+              </button>
+            </li>
+
+            <li>
+              <button type="button" data-finding="5" class="w-full rounded-xl border border-neutral-200 p-3 text-left transition-colors hover:border-neutral-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="grid size-6 shrink-0 place-items-center rounded-full bg-neutral-900 font-mono text-xs text-white">5</span>
+                  <span class="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-800">Major</span>
+                  <span class="text-sm font-semibold text-neutral-900">Permission asked too early</span>
+                  <span class="ml-auto font-mono text-[10px] text-neutral-400">2 × 4 / M</span>
+                </div>
+                <p class="mt-1.5 text-sm leading-relaxed text-neutral-600">
+                  <span class="font-medium text-neutral-900">Observation:</span>
+                  the notification prompt appears on step 1, before notifications
+                  do anything.<br />
+                  <span class="font-medium text-neutral-900">Mechanism:</span>
+                  context-free permission; predictable denial.<br />
+                  <span class="font-medium text-neutral-900">Fix:</span> ask when the
+                  user first shares an invoice. <span class="text-neutral-500">Effort M.</span>
+                </p>
+              </button>
+            </li>
+
+            <li>
+              <button type="button" data-finding="6" class="w-full rounded-xl border border-neutral-200 p-3 text-left transition-colors hover:border-neutral-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="grid size-6 shrink-0 place-items-center rounded-full bg-neutral-900 font-mono text-xs text-white">6</span>
+                  <span class="rounded-full bg-neutral-200 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-neutral-700">Minor</span>
+                  <span class="text-sm font-semibold text-neutral-900">Success is a dead end</span>
+                  <span class="ml-auto font-mono text-[10px] text-neutral-400">3 × 3 / M</span>
+                </div>
+                <p class="mt-1.5 text-sm leading-relaxed text-neutral-600">
+                  <span class="font-medium text-neutral-900">Observation:</span>
+                  step 9 lands on an empty dashboard with no suggested action.<br />
+                  <span class="font-medium text-neutral-900">Mechanism:</span>
+                  no next step after the reward; the guided path ends abruptly.<br />
+                  <span class="font-medium text-neutral-900">Fix:</span> confirmation
+                  plus “Create your first invoice”. <span class="text-neutral-500">Effort M.</span>
+                </p>
+              </button>
+            </li>
+          </ol>
+        </div>
+
+        <!-- matrix -->
+        <div class="h-fit rounded-2xl border border-neutral-200 bg-white p-4">
+          <h2 class="text-sm font-semibold text-neutral-900">Impact vs effort</h2>
+          <p class="mt-1 text-xs text-neutral-500">Higher and further left ships first.</p>
+
+          <div class="relative mt-4 h-64 rounded-lg border-l border-b border-neutral-300">
+            <span class="absolute -left-6 top-0 text-[10px] text-neutral-400" style="writing-mode: vertical-rl; transform: rotate(180deg)">Impact</span>
+
+            <span class="absolute -translate-x-1/2 translate-y-1/2 rounded-full bg-neutral-900 px-2 py-0.5 text-[10px] font-bold text-white" style="left: 14%; bottom: 84%" title="Finding 1 · 9 steps before value">1</span>
+            <span class="absolute -translate-x-1/2 translate-y-1/2 rounded-full bg-neutral-900 px-2 py-0.5 text-[10px] font-bold text-white" style="left: 14%; bottom: 68%" title="Finding 2 · Back does nothing">2</span>
+            <span class="absolute -translate-x-1/2 translate-y-1/2 rounded-full bg-neutral-900 px-2 py-0.5 text-[10px] font-bold text-white" style="left: 14%; bottom: 52%" title="Finding 3 · Optional marked required">3</span>
+            <span class="absolute -translate-x-1/2 translate-y-1/2 rounded-full bg-neutral-900 px-2 py-0.5 text-[10px] font-bold text-white" style="left: 26%; bottom: 68%" title="Finding 4 · Disabled Next">4</span>
+            <span class="absolute -translate-x-1/2 translate-y-1/2 rounded-full bg-neutral-900 px-2 py-0.5 text-[10px] font-bold text-white" style="left: 58%; bottom: 36%" title="Finding 5 · Permission too early">5</span>
+            <span class="absolute -translate-x-1/2 translate-y-1/2 rounded-full bg-neutral-900 px-2 py-0.5 text-[10px] font-bold text-white" style="left: 58%; bottom: 52%" title="Finding 6 · Success dead end">6</span>
+
+            <div class="absolute inset-x-0 bottom-0 flex justify-between px-1 text-[10px] text-neutral-400">
+              <span>S</span><span>M</span><span>L</span>
+            </div>
+            <span class="absolute -bottom-5 left-1/2 -translate-x-1/2 text-[10px] text-neutral-400">Effort</span>
+          </div>
+
+          <div class="mt-6 rounded-lg bg-neutral-50 p-3 text-xs leading-relaxed text-neutral-600">
+            <span class="font-semibold text-neutral-900">Read it:</span> 1–4 are
+            cheap or high-impact; do them this week. 5–6 need a product decision,
+            so they go in the next cycle with an owner.
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <h2 class="text-sm font-semibold text-neutral-900">Weak vs strong sentences</h2>
+          <ul class="mt-3 space-y-3 text-sm leading-relaxed text-neutral-600">
+            <li>
+              <span class="block text-neutral-400 line-through">“The form feels long.”</span>
+              “Eleven required fields before any value; 4 of 12 participants abandoned here.”
+            </li>
+            <li>
+              <span class="block text-neutral-400 line-through">“Make Next stand out.”</span>
+              “Four equal-weight buttons, so the eye has no entry point.”
+            </li>
+            <li>
+              <span class="block text-neutral-400 line-through">“Users won't get it.”</span>
+              “Participants called ‘tender’ ‘payment method’ in 5 of 6 sessions.”
+            </li>
+          </ul>
+        </div>
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <h2 class="text-sm font-semibold text-neutral-900">The review in one line</h2>
+          <p class="mt-3 text-sm leading-relaxed text-neutral-600">
+            “The screen is readable; the flow asks for everything before it gives
+            anything. We cut four steps, made three fields optional, and moved the
+            permission prompt to first use. We kept the single-column structure and
+            the plain language because they tested well.”
+          </p>
+          <p class="mt-3 text-xs leading-relaxed text-neutral-400">
+            Goal, finding, mechanism, fix, trade-off, and what you kept. That's the
+            whole shape.
+          </p>
+        </div>
+      </div>
+
+      <p
+        class="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900"
+      >
+        <span class="font-semibold">Exercise:</span> pick a chapter you built
+        earlier. Write eight findings as observation → mechanism → evidence, score
+        impact, confidence, and effort, then keep only the top five. Build the top
+        two as the smallest possible diffs.
+      </p>
+    </main>
+
+    <div
+      class="fixed bottom-3 right-3 rounded-full border border-neutral-200 bg-white/90 px-2.5 py-1 font-mono text-[10px] text-neutral-500 shadow-sm backdrop-blur"
+      aria-hidden="true"
+    >
+      <span id="viewport-width">0</span>px
+    </div>
+
+    <script>
+      (function () {
+        const KEY = "uiux-variant-23";
+        const buttons = document.querySelectorAll("[data-variant]");
+        const panels = document.querySelectorAll("[data-panel]");
+
+        function setVariant(variant) {
+          panels.forEach((panel) => {
+            panel.hidden = panel.dataset.panel !== variant;
+          });
+          buttons.forEach((button) => {
+            const active = button.dataset.variant === variant;
+            button.setAttribute("aria-pressed", String(active));
+            button.classList.toggle("bg-white", active);
+            button.classList.toggle("text-neutral-900", active);
+            button.classList.toggle("shadow-sm", active);
+            button.classList.toggle("text-neutral-500", !active);
+          });
+          localStorage.setItem(KEY, variant);
+        }
+
+        buttons.forEach((button) => {
+          button.addEventListener("click", () =>
+            setVariant(button.dataset.variant),
+          );
+        });
+        const requested = new URLSearchParams(location.search).get("variant");
+        setVariant(requested || localStorage.getItem(KEY) || "naive");
+
+        const chip = document.getElementById("viewport-width");
+        function updateWidth() {
+          chip.textContent = window.innerWidth;
+        }
+        updateWidth();
+        window.addEventListener("resize", updateWidth);
+
+        /* click a finding to light up its pin */
+        const pins = document.querySelectorAll("[data-pin]");
+        document.querySelectorAll("[data-finding]").forEach((button) => {
+          button.addEventListener("click", () => {
+            const beforePanel = document.querySelector('[data-panel="naive"]');
+            if (beforePanel && beforePanel.hidden) {
+              document.querySelector('[data-variant="naive"]').click();
+            }
+            pins.forEach((pin) => pin.classList.remove("pin-active"));
+            document
+              .querySelectorAll(`[data-pin="${button.dataset.finding}"]`)
+              .forEach((pin) => pin.classList.add("pin-active"));
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

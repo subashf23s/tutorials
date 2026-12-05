@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>24 · Case study — UI/UX in code</title>
+    <link rel="stylesheet" href="../dist/tailwind.css" />
+  </head>
+
+  <body class="min-h-dvh bg-neutral-100 text-neutral-900 antialiased">
+    <header
+      class="sticky top-0 z-40 border-b border-neutral-200 bg-white/85 backdrop-blur"
+    >
+      <div
+        class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3"
+      >
+        <a
+          href="../index.html"
+          class="text-sm text-neutral-500 transition-colors hover:text-neutral-900"
+          >← Course map</a
+        >
+        <span class="hidden text-neutral-300 sm:inline">/</span>
+        <span class="font-mono text-xs text-neutral-400">24</span>
+        <h1 class="text-sm font-semibold">Case study</h1>
+
+        <div class="ml-auto flex items-center gap-2">
+          <div
+            class="flex rounded-lg bg-neutral-100 p-0.5"
+            role="group"
+            aria-label="Switch between the weak and strong case study"
+          >
+            <button
+              type="button"
+              data-variant="naive"
+              aria-pressed="true"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Weak
+            </button>
+            <button
+              type="button"
+              data-variant="refined"
+              aria-pressed="false"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Strong
+            </button>
+          </div>
+          <a
+            href="README.md"
+            class="hidden rounded-md border border-neutral-200 px-2.5 py-1.5 text-xs text-neutral-500 transition-colors hover:border-neutral-300 hover:text-neutral-900 sm:inline-block"
+            >Notes</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-4 py-8">
+      <p class="max-w-2xl text-sm leading-relaxed text-neutral-500">
+        The same project, written twice. The weak version is a screenshot gallery
+        with adjectives. The strong version is a claim, evidence, constraints,
+        three decisions with costs, honest numbers, and a reflection. One of these
+        gets you an interview.
+      </p>
+
+      <div
+        class="mt-4 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm"
+      >
+        <!-- ================= WEAK ================= -->
+        <section data-panel="naive" aria-label="Weak case study" class="bg-white">
+          <div class="p-4 sm:p-8">
+            <div class="mx-auto max-w-2xl">
+              <div class="rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 p-8 text-white">
+                <p class="text-xs uppercase tracking-widest text-white/70">Case study · 2026</p>
+                <h2 class="mt-2 text-2xl font-bold">Onboarding Redesign</h2>
+                <p class="mt-1 text-sm text-white/80">Product Design · UX · UI · Figma</p>
+              </div>
+
+              <div class="mt-5 space-y-4 text-sm leading-relaxed text-gray-600">
+                <p>
+                  The onboarding was confusing, so I redesigned it to be modern and
+                  clean. I used Figma and created a new design system. The new
+                  version is much better and users loved it.
+                </p>
+                <p>
+                  My process was to research, then ideate, then prototype, then
+                  test, then iterate. I made many iterations and explored several
+                  directions before landing on the final design. I focused on
+                  simplicity and making the experience delightful.
+                </p>
+                <p>
+                  The final design uses a card-based layout with rounded corners
+                  and a modern color palette. It is responsive and works on mobile.
+                  Overall I think it is a big improvement over the old version.
+                </p>
+              </div>
+
+              <div class="mt-5 grid h-48 place-items-center rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 text-sm text-gray-400">
+                Screens coming soon
+              </div>
+
+              <div class="mt-4 rounded-xl border border-gray-200 bg-gray-50 p-4">
+                <p class="text-xs font-semibold uppercase tracking-wider text-gray-400">Results</p>
+                <p class="mt-1 text-sm text-gray-600">
+                  “It's way better now.” No numbers, no source, no caveat.
+                </p>
+              </div>
+
+              <p class="mt-4 text-xs leading-relaxed text-rose-700">
+                No problem statement. No constraint. No alternatives. No decisions.
+                No evidence. No before/after. No reflection. And the actual screens
+                are missing.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= STRONG ================= -->
+        <section data-panel="refined" aria-label="Strong case study" hidden>
+          <div class="bg-surface-muted p-4 sm:p-8">
+            <article class="mx-auto max-w-3xl rounded-card border border-border bg-surface p-5 shadow-card sm:p-8">
+              <p class="text-xs font-semibold uppercase tracking-wider text-brand">Case study · Ledgerly</p>
+              <h2 class="mt-2 text-2xl font-semibold leading-tight text-ink">
+                Cutting invoice setup from nine steps to five
+              </h2>
+              <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">
+                Activation was stuck at 41% because new freelancers had to fill
+                eleven fields before they could send anything. We got them to their
+                first invoice in three steps instead of nine.
+              </p>
+
+              <dl class="mt-4 flex flex-wrap gap-x-8 gap-y-2 border-y border-border py-3 text-xs">
+                <div><dt class="text-ink-subtle">Role</dt><dd class="mt-0.5 font-medium text-ink">Product design + front-end</dd></div>
+                <div><dt class="text-ink-subtle">Timeline</dt><dd class="mt-0.5 font-medium text-ink">6 weeks</dd></div>
+                <div><dt class="text-ink-subtle">Team</dt><dd class="mt-0.5 font-medium text-ink">1 engineer, 1 PM, me</dd></div>
+                <div><dt class="text-ink-subtle">Stack</dt><dd class="mt-0.5 font-medium text-ink">HTML, Tailwind, TypeScript</dd></div>
+              </dl>
+
+              <!-- problem -->
+              <section class="mt-6">
+                <h3 class="text-sm font-semibold uppercase tracking-wider text-ink-subtle">The problem</h3>
+                <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+                  Only 22% of trial accounts sent an invoice within 24 hours, and
+                  step 2 of onboarding lost 38% of the people who reached it. In
+                  eight moderated sessions, four participants named the password
+                  rule as the reason they stopped; three said they didn't know how
+                  many steps were left.
+                </p>
+                <div class="mt-3 grid gap-3 sm:grid-cols-3">
+                  <div class="rounded-control bg-surface-muted p-3">
+                    <p class="text-xs text-ink-muted">Trial → first invoice</p>
+                    <p class="mt-1 text-lg font-semibold tabular-nums text-ink">22%</p>
+                  </div>
+                  <div class="rounded-control bg-surface-muted p-3">
+                    <p class="text-xs text-ink-muted">Drop-off at step 2</p>
+                    <p class="mt-1 text-lg font-semibold tabular-nums text-danger">38%</p>
+                  </div>
+                  <div class="rounded-control bg-surface-muted p-3">
+                    <p class="text-xs text-ink-muted">Steps before value</p>
+                    <p class="mt-1 text-lg font-semibold tabular-nums text-ink">9</p>
+                  </div>
+                </div>
+              </section>
+
+              <!-- constraints -->
+              <section class="mt-6">
+                <h3 class="text-sm font-semibold uppercase tracking-wider text-ink-subtle">Constraints</h3>
+                <ul class="mt-2 flex flex-wrap gap-2 text-xs">
+                  <li class="rounded-full border border-border px-2.5 py-1 text-ink-muted">Six weeks, one engineer</li>
+                  <li class="rounded-full border border-border px-2.5 py-1 text-ink-muted">Auth service couldn't change</li>
+                  <li class="rounded-full border border-border px-2.5 py-1 text-ink-muted">Brand refresh shipping in parallel</li>
+                  <li class="rounded-full border border-border px-2.5 py-1 text-ink-muted">No dedicated researcher</li>
+                </ul>
+              </section>
+
+              <!-- decisions -->
+              <section class="mt-6">
+                <h3 class="text-sm font-semibold uppercase tracking-wider text-ink-subtle">Three decisions</h3>
+                <div class="mt-3 space-y-3">
+                  <div class="rounded-control border border-border bg-surface-muted p-4">
+                    <p class="font-mono text-[10px] text-ink-subtle">01</p>
+                    <h4 class="text-sm font-semibold text-ink">Cut nine steps to five</h4>
+                    <dl class="mt-2 space-y-1.5 text-sm">
+                      <div class="flex gap-2"><dt class="w-24 shrink-0 text-xs font-medium uppercase tracking-wide text-ink-subtle">Alternatives</dt><dd class="text-ink-muted">Keep all nine; progressive disclosure of everything.</dd></div>
+                      <div class="flex gap-2"><dt class="w-24 shrink-0 text-xs font-medium uppercase tracking-wide text-ink-subtle">Why</dt><dd class="text-ink-muted">Four of eight participants quit at step 2, and the job didn't appear until step 9.</dd></div>
+                      <div class="flex gap-2"><dt class="w-24 shrink-0 text-xs font-medium uppercase tracking-wide text-ink-subtle">Cost</dt><dd class="text-ink-muted">Full setup moved to Settings; two paths to maintain.</dd></div>
+                    </dl>
+                  </div>
+
+                  <div class="rounded-control border border-border bg-surface-muted p-4">
+                    <p class="font-mono text-[10px] text-ink-subtle">02</p>
+                    <h4 class="text-sm font-semibold text-ink">One field per screen</h4>
+                    <dl class="mt-2 space-y-1.5 text-sm">
+                      <div class="flex gap-2"><dt class="w-24 shrink-0 text-xs font-medium uppercase tracking-wide text-ink-subtle">Alternatives</dt><dd class="text-ink-muted">One long form; three grouped screens.</dd></div>
+                      <div class="flex gap-2"><dt class="w-24 shrink-0 text-xs font-medium uppercase tracking-wide text-ink-subtle">Why</dt><dd class="text-ink-muted">The password rule caused the step-2 wall; moving it to submit-time halved abandonment in the prototype test.</dd></div>
+                      <div class="flex gap-2"><dt class="w-24 shrink-0 text-xs font-medium uppercase tracking-wide text-ink-subtle">Cost</dt><dd class="text-ink-muted">More screens, more taps, more code.</dd></div>
+                    </dl>
+                  </div>
+
+                  <div class="rounded-control border border-border bg-surface-muted p-4">
+                    <p class="font-mono text-[10px] text-ink-subtle">03</p>
+                    <h4 class="text-sm font-semibold text-ink">Ask for notifications at first share</h4>
+                    <dl class="mt-2 space-y-1.5 text-sm">
+                      <div class="flex gap-2"><dt class="w-24 shrink-0 text-xs font-medium uppercase tracking-wide text-ink-subtle">Alternatives</dt><dd class="text-ink-muted">Ask on step 1; never ask.</dd></div>
+                      <div class="flex gap-2"><dt class="w-24 shrink-0 text-xs font-medium uppercase tracking-wide text-ink-subtle">Why</dt><dd class="text-ink-muted">Context-free prompts were denied in 6 of 8 sessions; the ask makes sense only after an invoice exists.</dd></div>
+                      <div class="flex gap-2"><dt class="w-24 shrink-0 text-xs font-medium uppercase tracking-wide text-ink-subtle">Cost</dt><dd class="text-ink-muted">Fewer early opt-ins; we needed an in-app nudge later.</dd></div>
+                    </dl>
+                  </div>
+                </div>
+              </section>
+
+              <!-- result -->
+              <section class="mt-6">
+                <h3 class="text-sm font-semibold uppercase tracking-wider text-ink-subtle">Result</h3>
+                <div class="mt-3 grid gap-3 sm:grid-cols-2">
+                  <figure>
+                    <div class="rounded-control border border-border bg-surface-muted p-3">
+                      <p class="text-xs font-semibold text-ink-muted">Before · 9 steps</p>
+                      <ol class="mt-2 space-y-1 text-xs text-ink-muted">
+                        <li class="text-danger">1 · 11 fields</li>
+                        <li class="text-danger">2 · verify email — dead end</li>
+                        <li>3 · company profile</li>
+                        <li>4 · role</li>
+                        <li>5 · team size</li>
+                        <li>6 · phone</li>
+                        <li>7 · invite</li>
+                        <li>8 · notifications</li>
+                        <li>9 · tour</li>
+                      </ol>
+                    </div>
+                    <figcaption class="mt-1.5 text-xs text-ink-subtle">Same content, same viewport.</figcaption>
+                  </figure>
+                  <figure>
+                    <div class="rounded-control border border-success/30 bg-success-soft p-3">
+                      <p class="text-xs font-semibold text-success">After · 5 steps</p>
+                      <ol class="mt-2 space-y-1 text-xs text-success">
+                        <li>1 · welcome</li>
+                        <li>2 · name workspace</li>
+                        <li>3 · role — optional, skippable</li>
+                        <li>4 · invite — optional, skippable</li>
+                        <li>5 · first invoice</li>
+                      </ol>
+                    </div>
+                    <figcaption class="mt-1.5 text-xs text-success">First value at step 3.</figcaption>
+                  </figure>
+                </div>
+
+                <div class="mt-3 overflow-x-auto rounded-control border border-border">
+                  <table class="w-full min-w-[26rem] text-left text-sm">
+                    <caption class="sr-only">Before and after metrics for the onboarding redesign</caption>
+                    <thead class="bg-surface-muted text-xs uppercase tracking-wider text-ink-muted">
+                      <tr>
+                        <th scope="col" class="px-3 py-2.5 font-medium">Metric</th>
+                        <th scope="col" class="px-3 py-2.5 text-right font-medium">Before</th>
+                        <th scope="col" class="px-3 py-2.5 text-right font-medium">After</th>
+                        <th scope="col" class="px-3 py-2.5 font-medium">Source</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-border">
+                      <tr>
+                        <td class="px-3 py-2.5 text-ink">Activation (24h)</td>
+                        <td class="px-3 py-2.5 text-right tabular-nums text-ink">41%</td>
+                        <td class="px-3 py-2.5 text-right tabular-nums text-success">58%</td>
+                        <td class="px-3 py-2.5 text-xs text-ink-muted">Analytics, 4 weeks</td>
+                      </tr>
+                      <tr>
+                        <td class="px-3 py-2.5 text-ink">Median time to invoice</td>
+                        <td class="px-3 py-2.5 text-right tabular-nums text-ink">6:20</td>
+                        <td class="px-3 py-2.5 text-right tabular-nums text-success">2:05</td>
+                        <td class="px-3 py-2.5 text-xs text-ink-muted">Instrumented events</td>
+                      </tr>
+                      <tr>
+                        <td class="px-3 py-2.5 text-ink">Drop-off at step 2</td>
+                        <td class="px-3 py-2.5 text-right tabular-nums text-ink">38%</td>
+                        <td class="px-3 py-2.5 text-right tabular-nums text-success">11%</td>
+                        <td class="px-3 py-2.5 text-xs text-ink-muted">Funnel, 4 weeks</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="mt-2 text-xs leading-relaxed text-ink-subtle">
+                  Caveat: a template gallery shipped in the same window, so some of
+                  the lift isn't attributable to onboarding. This was not a
+                  controlled experiment.
+                </p>
+              </section>
+
+              <!-- reflection -->
+              <section class="mt-6 grid gap-3 sm:grid-cols-2">
+                <div class="rounded-control border border-border p-4">
+                  <h3 class="text-sm font-semibold text-ink">What I'd do differently</h3>
+                  <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
+                    Instrument every step before shipping, not after. I also
+                    under-tested the “full setup” path and had to fix it in week
+                    five.
+                  </p>
+                </div>
+                <div class="rounded-control border border-border p-4">
+                  <h3 class="text-sm font-semibold text-ink">What's next</h3>
+                  <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
+                    A two-week holdout to separate the onboarding lift from the
+                    template launch, then the same treatment for the import flow.
+                  </p>
+                </div>
+              </section>
+
+              <div class="mt-5 flex flex-wrap items-center gap-3 border-t border-border pt-4">
+                <a href="../concept19-flows/index.html" class="rounded-control bg-brand px-4 py-2 text-sm font-semibold text-on-brand hover:bg-brand-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">Live demo</a>
+                <a href="../index.html" class="rounded-control border border-border-strong px-4 py-2 text-sm font-semibold text-ink hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">All chapters</a>
+                <span class="text-xs text-ink-subtle">Fictional project, real structure.</span>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= CHECKLIST ================= -->
+      <div class="mt-8 grid gap-4 lg:grid-cols-[minmax(0,1fr)_16rem]">
+        <div class="rounded-2xl border border-neutral-200 bg-white p-4 sm:p-6">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 class="text-base font-semibold text-neutral-900">Your case study checklist</h2>
+            <span id="check-count" class="text-xs tabular-nums text-neutral-500">0 / 8</span>
+          </div>
+
+          <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-neutral-100" aria-hidden="true">
+            <div id="check-bar" class="h-full w-0 rounded-full bg-neutral-900 transition-[width] duration-300"></div>
+          </div>
+
+          <fieldset class="mt-4">
+            <legend class="sr-only">Case study completeness</legend>
+            <div class="grid gap-2 sm:grid-cols-2">
+              <label class="flex cursor-pointer items-start gap-2.5 rounded-xl border border-neutral-200 p-3 text-sm text-neutral-700 transition-colors hover:border-neutral-300">
+                <input type="checkbox" data-check="claim" class="mt-0.5 size-4 shrink-0 rounded accent-neutral-900" />
+                <span>The title is a claim with a number or a concrete change.</span>
+              </label>
+              <label class="flex cursor-pointer items-start gap-2.5 rounded-xl border border-neutral-200 p-3 text-sm text-neutral-700 transition-colors hover:border-neutral-300">
+                <input type="checkbox" data-check="context" class="mt-0.5 size-4 shrink-0 rounded accent-neutral-900" />
+                <span>User, goal, and constraint fit in three sentences.</span>
+              </label>
+              <label class="flex cursor-pointer items-start gap-2.5 rounded-xl border border-neutral-200 p-3 text-sm text-neutral-700 transition-colors hover:border-neutral-300">
+                <input type="checkbox" data-check="evidence" class="mt-0.5 size-4 shrink-0 rounded accent-neutral-900" />
+                <span>The problem is evidenced or labeled a hypothesis.</span>
+              </label>
+              <label class="flex cursor-pointer items-start gap-2.5 rounded-xl border border-neutral-200 p-3 text-sm text-neutral-700 transition-colors hover:border-neutral-300">
+                <input type="checkbox" data-check="decisions" class="mt-0.5 size-4 shrink-0 rounded accent-neutral-900" />
+                <span>Two or three decisions show alternatives and a cost.</span>
+              </label>
+              <label class="flex cursor-pointer items-start gap-2.5 rounded-xl border border-neutral-200 p-3 text-sm text-neutral-700 transition-colors hover:border-neutral-300">
+                <input type="checkbox" data-check="failure" class="mt-0.5 size-4 shrink-0 rounded accent-neutral-900" />
+                <span>One rejected direction appears, with the reason.</span>
+              </label>
+              <label class="flex cursor-pointer items-start gap-2.5 rounded-xl border border-neutral-200 p-3 text-sm text-neutral-700 transition-colors hover:border-neutral-300">
+                <input type="checkbox" data-check="diff" class="mt-0.5 size-4 shrink-0 rounded accent-neutral-900" />
+                <span>Before/after are identical in size and content.</span>
+              </label>
+              <label class="flex cursor-pointer items-start gap-2.5 rounded-xl border border-neutral-200 p-3 text-sm text-neutral-700 transition-colors hover:border-neutral-300">
+                <input type="checkbox" data-check="metrics" class="mt-0.5 size-4 shrink-0 rounded accent-neutral-900" />
+                <span>Metrics have a source and an honest caveat.</span>
+              </label>
+              <label class="flex cursor-pointer items-start gap-2.5 rounded-xl border border-neutral-200 p-3 text-sm text-neutral-700 transition-colors hover:border-neutral-300">
+                <input type="checkbox" data-check="next" class="mt-0.5 size-4 shrink-0 rounded accent-neutral-900" />
+                <span>There's a reflection, a live link, and a next step.</span>
+              </label>
+            </div>
+          </fieldset>
+          <p id="check-status" role="status" class="mt-3 text-xs text-neutral-500">
+            Tick items as you write. Progress is saved in this browser.
+          </p>
+        </div>
+
+        <div class="h-fit rounded-2xl border border-neutral-200 bg-white p-4">
+          <h2 class="text-sm font-semibold text-neutral-900">Sentence upgrades</h2>
+          <ul class="mt-3 space-y-3 text-xs leading-relaxed text-neutral-600">
+            <li>
+              <span class="block text-neutral-400 line-through">“I redesigned onboarding.”</span>
+              “Cut invoice setup from nine steps to five; activation moved 41% → 58%.”
+            </li>
+            <li>
+              <span class="block text-neutral-400 line-through">“It's much cleaner now.”</span>
+              “Removed six fields and moved the password rule to submit-time; step-2 drop-off fell from 38% to 11%.”
+            </li>
+            <li>
+              <span class="block text-neutral-400 line-through">“Users loved it.”</span>
+              “Four of eight participants completed the task unprompted; two still hesitated at the invite step.”
+            </li>
+          </ul>
+          <p class="mt-3 text-[11px] leading-relaxed text-neutral-400">
+            Claim, mechanism, evidence. Same three ingredients as a critique.
+          </p>
+        </div>
+      </div>
+
+      <p
+        class="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900"
+      >
+        <span class="font-semibold">Final exercise:</span> pick one flow from this
+        course, rebuild it to production quality, then write the one-pager in the
+        strong shape. Cut it by a third. That page is your portfolio entry — and
+        the proof you finished the course.
+      </p>
+    </main>
+
+    <div
+      class="fixed bottom-3 right-3 rounded-full border border-neutral-200 bg-white/90 px-2.5 py-1 font-mono text-[10px] text-neutral-500 shadow-sm backdrop-blur"
+      aria-hidden="true"
+    >
+      <span id="viewport-width">0</span>px
+    </div>
+
+    <script>
+      (function () {
+        const KEY = "uiux-variant-24";
+        const buttons = document.querySelectorAll("[data-variant]");
+        const panels = document.querySelectorAll("[data-panel]");
+
+        function setVariant(variant) {
+          panels.forEach((panel) => {
+            panel.hidden = panel.dataset.panel !== variant;
+          });
+          buttons.forEach((button) => {
+            const active = button.dataset.variant === variant;
+            button.setAttribute("aria-pressed", String(active));
+            button.classList.toggle("bg-white", active);
+            button.classList.toggle("text-neutral-900", active);
+            button.classList.toggle("shadow-sm", active);
+            button.classList.toggle("text-neutral-500", !active);
+          });
+          localStorage.setItem(KEY, variant);
+        }
+
+        buttons.forEach((button) => {
+          button.addEventListener("click", () =>
+            setVariant(button.dataset.variant),
+          );
+        });
+        const requested = new URLSearchParams(location.search).get("variant");
+        setVariant(requested || localStorage.getItem(KEY) || "naive");
+
+        const chip = document.getElementById("viewport-width");
+        function updateWidth() {
+          chip.textContent = window.innerWidth;
+        }
+        updateWidth();
+        window.addEventListener("resize", updateWidth);
+      })();
+
+      /* ---------- checklist ---------- */
+      (function () {
+        const KEY = "uiux-case-checklist-24";
+        const boxes = Array.from(document.querySelectorAll("[data-check]"));
+        const count = document.getElementById("check-count");
+        const bar = document.getElementById("check-bar");
+        const status = document.getElementById("check-status");
+        if (!boxes.length) return;
+
+        let saved = {};
+        try {
+          saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+        } catch (error) {
+          saved = {};
+        }
+
+        function render() {
+          const done = boxes.filter((box) => box.checked).length;
+          count.textContent = `${done} / ${boxes.length}`;
+          bar.style.width = `${(done / boxes.length) * 100}%`;
+
+          const remaining = boxes.length - done;
+          status.textContent =
+            remaining === 0
+              ? "Complete. Publish it, then ask someone to disagree with one decision."
+              : `${remaining} item${remaining === 1 ? "" : "s"} left. Progress is saved in this browser.`;
+        }
+
+        boxes.forEach((box) => {
+          box.checked = Boolean(saved[box.dataset.check]);
+          box.addEventListener("change", () => {
+            saved[box.dataset.check] = box.checked;
+            localStorage.setItem(KEY, JSON.stringify(saved));
+            render();
+          });
+        });
+
+        render();
+      })();
+    </script>
+  </body>
+</html>

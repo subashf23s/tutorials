@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>14 · Design tokens — UI/UX in code</title>
+    <link rel="stylesheet" href="../dist/tailwind.css" />
+  </head>
+
+  <body class="min-h-dvh bg-neutral-100 text-neutral-900 antialiased">
+    <header
+      class="sticky top-0 z-40 border-b border-neutral-200 bg-white/85 backdrop-blur"
+    >
+      <div
+        class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3"
+      >
+        <a
+          href="../index.html"
+          class="text-sm text-neutral-500 transition-colors hover:text-neutral-900"
+          >← Course map</a
+        >
+        <span class="hidden text-neutral-300 sm:inline">/</span>
+        <span class="font-mono text-xs text-neutral-400">14</span>
+        <h1 class="text-sm font-semibold">Design tokens</h1>
+
+        <div class="ml-auto flex items-center gap-2">
+          <div
+            class="flex rounded-lg bg-neutral-100 p-0.5"
+            role="group"
+            aria-label="Switch between the naive and refined version"
+          >
+            <button
+              type="button"
+              data-variant="naive"
+              aria-pressed="true"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Naive
+            </button>
+            <button
+              type="button"
+              data-variant="refined"
+              aria-pressed="false"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Refined
+            </button>
+          </div>
+          <a
+            href="README.md"
+            class="hidden rounded-md border border-neutral-200 px-2.5 py-1.5 text-xs text-neutral-500 transition-colors hover:border-neutral-300 hover:text-neutral-900 sm:inline-block"
+            >Notes</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-4 py-8">
+      <p class="max-w-2xl text-sm leading-relaxed text-neutral-500">
+        The same billing card, built twice. Naive picks a new blue, radius, and
+        font size at every decision. Refined points at one semantic layer —
+        <code class="rounded bg-neutral-200/60 px-1 font-mono text-xs">surface</code>,
+        <code class="rounded bg-neutral-200/60 px-1 font-mono text-xs">ink</code>,
+        <code class="rounded bg-neutral-200/60 px-1 font-mono text-xs">brand</code>
+        — so a theme change is one block of CSS.
+      </p>
+
+      <div
+        class="mt-4 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm"
+      >
+        <!-- ================= NAIVE ================= -->
+        <section data-panel="naive" aria-label="Naive version" class="bg-white p-4 sm:p-8">
+          <div class="mx-auto max-w-2xl">
+            <div class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <p class="text-[13px] font-bold text-gray-900">Billing</p>
+                  <p class="text-[15px] text-gray-500">Workspace · Ledgerly Design</p>
+                </div>
+                <span class="rounded-full bg-green-100 px-2 py-0.5 text-[11px] font-semibold text-green-700">
+                  Active
+                </span>
+              </div>
+
+              <div class="mt-4 border-t border-gray-300 pt-3">
+                <p class="text-[13px] font-semibold text-gray-800">Payment method</p>
+                <div class="mt-2 flex gap-[6px]">
+                  <div class="flex-1 rounded border border-gray-400 px-2 py-[7px] text-[13px] text-gray-600">
+                    Visa •••• 4242
+                  </div>
+                  <button
+                    type="button"
+                    class="rounded bg-indigo-600 px-3 py-1 text-[13px] font-semibold text-white"
+                  >
+                    Update
+                  </button>
+                </div>
+                <p class="mt-1 text-[11px] text-gray-400">Expires 09/28</p>
+              </div>
+
+              <div class="mt-4 flex flex-wrap gap-[10px]">
+                <button
+                  type="button"
+                  class="rounded-full bg-blue-600 px-3 py-1.5 text-xs font-medium text-white"
+                >
+                  Download invoices
+                </button>
+                <button
+                  type="button"
+                  class="rounded-md bg-violet-600 px-4 py-2 text-sm font-semibold text-white"
+                >
+                  Change plan
+                </button>
+                <button
+                  type="button"
+                  class="rounded border border-gray-300 px-2 py-1 text-[11px] text-red-500"
+                >
+                  Cancel plan
+                </button>
+              </div>
+            </div>
+
+            <!-- the value inventory -->
+            <div class="mt-4 rounded-lg border border-dashed border-gray-300 p-4">
+              <p class="text-[13px] font-semibold text-gray-900">
+                What got hard-coded into one card
+              </p>
+              <dl class="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-[12px] sm:grid-cols-3">
+                <div>
+                  <dt class="text-gray-500">Blues</dt>
+                  <dd class="font-mono text-gray-800">indigo-600 · blue-600 · violet-600</dd>
+                </div>
+                <div>
+                  <dt class="text-gray-500">Radii</dt>
+                  <dd class="font-mono text-gray-800">rounded · md · lg · full</dd>
+                </div>
+                <div>
+                  <dt class="text-gray-500">Type sizes</dt>
+                  <dd class="font-mono text-gray-800">11 · 12 · 13 · 15px</dd>
+                </div>
+                <div>
+                  <dt class="text-gray-500">Grays</dt>
+                  <dd class="font-mono text-gray-800">gray-200 · 300 · 400 · 500</dd>
+                </div>
+                <div>
+                  <dt class="text-gray-500">Green</dt>
+                  <dd class="font-mono text-gray-800">green-100 / 700</dd>
+                </div>
+                <div>
+                  <dt class="text-gray-500">Paddings</dt>
+                  <dd class="font-mono text-gray-800">px-2 · 3 · 4 · py-1 · 1.5 · 2</dd>
+                </div>
+              </dl>
+              <p class="mt-3 text-xs leading-relaxed text-gray-500">
+                Change “the brand blue” and you edit three buttons and hope the
+                fourth one elsewhere isn't <code class="font-mono">#6366f1</code>.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= REFINED ================= -->
+        <section data-panel="refined" aria-label="Refined version" hidden>
+          <div class="bg-surface-muted p-4 sm:p-8">
+            <div class="mx-auto max-w-2xl space-y-4">
+              <div class="rounded-card border border-border bg-surface p-5 shadow-card">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <p class="text-sm font-semibold text-ink">Billing</p>
+                    <p class="text-sm text-ink-muted">Workspace · Ledgerly Design</p>
+                  </div>
+                  <span class="rounded-full bg-success-soft px-2.5 py-1 text-xs font-semibold text-success">
+                    Active
+                  </span>
+                </div>
+
+                <div class="mt-4 border-t border-border pt-4">
+                  <p class="text-sm font-medium text-ink">Payment method</p>
+                  <div class="mt-2 flex flex-wrap gap-2">
+                    <div class="min-w-0 flex-1 rounded-control border border-border-strong bg-surface px-3 py-2 text-sm text-ink">
+                      Visa •••• 4242
+                    </div>
+                    <button
+                      type="button"
+                      class="rounded-control bg-brand px-4 py-2 text-sm font-semibold text-on-brand transition-colors hover:bg-brand-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                    >
+                      Update
+                    </button>
+                  </div>
+                  <p class="mt-1.5 text-xs text-ink-subtle">Expires 09/28</p>
+                </div>
+
+                <div class="mt-5 flex flex-wrap items-center gap-2 border-t border-border pt-4">
+                  <button
+                    type="button"
+                    class="rounded-control border border-border-strong bg-surface px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                  >
+                    Download invoices
+                  </button>
+                  <button
+                    type="button"
+                    class="rounded-control bg-brand px-4 py-2 text-sm font-semibold text-on-brand transition-colors hover:bg-brand-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                  >
+                    Change plan
+                  </button>
+                  <button
+                    type="button"
+                    class="ml-auto rounded-control bg-danger-soft px-4 py-2 text-sm font-semibold text-danger transition-colors hover:bg-danger hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-danger"
+                  >
+                    Cancel plan
+                  </button>
+                </div>
+              </div>
+
+              <!-- the token tiers, resolved at runtime -->
+              <div class="rounded-card border border-border bg-surface p-5 shadow-card">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h2 class="text-sm font-semibold text-ink">Three tiers, one source</h2>
+                  <span class="font-mono text-[11px] text-ink-subtle">from src/input.css</span>
+                </div>
+
+                <div class="mt-3 overflow-x-auto">
+                  <table class="w-full min-w-[34rem] text-left text-sm">
+                    <thead class="text-xs uppercase tracking-wider text-ink-subtle">
+                      <tr>
+                        <th class="pb-2 font-medium">Tier</th>
+                        <th class="pb-2 font-medium">Utility</th>
+                        <th class="pb-2 font-medium">Variable</th>
+                        <th class="pb-2 font-medium">Resolves to</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-border">
+                      <tr>
+                        <td class="py-2.5 text-ink-muted">Primitive</td>
+                        <td class="py-2.5">
+                          <span class="inline-flex items-center gap-2 font-mono text-xs text-ink">
+                            <span class="size-3.5 rounded-sm bg-brand-600"></span>
+                            brand-600
+                          </span>
+                        </td>
+                        <td class="py-2.5 font-mono text-xs text-ink-muted">--color-brand-600</td>
+                        <td class="py-2.5 font-mono text-xs text-ink-subtle" id="resolved-brand">…</td>
+                      </tr>
+                      <tr>
+                        <td class="py-2.5 text-ink-muted">Semantic</td>
+                        <td class="py-2.5">
+                          <span class="inline-flex items-center gap-2 font-mono text-xs text-ink">
+                            <span class="size-3.5 rounded-sm border border-border bg-surface"></span>
+                            surface
+                          </span>
+                        </td>
+                        <td class="py-2.5 font-mono text-xs text-ink-muted">--color-surface</td>
+                        <td class="py-2.5 font-mono text-xs text-ink-subtle" id="resolved-surface">…</td>
+                      </tr>
+                      <tr>
+                        <td class="py-2.5 text-ink-muted">Semantic</td>
+                        <td class="py-2.5">
+                          <span class="inline-flex items-center gap-2 font-mono text-xs text-ink">
+                            <span class="size-3.5 rounded-sm bg-ink"></span>
+                            ink
+                          </span>
+                        </td>
+                        <td class="py-2.5 font-mono text-xs text-ink-muted">--color-ink</td>
+                        <td class="py-2.5 font-mono text-xs text-ink-subtle" id="resolved-ink">…</td>
+                      </tr>
+                      <tr>
+                        <td class="py-2.5 text-ink-muted">Component</td>
+                        <td class="py-2.5">
+                          <span class="inline-flex items-center gap-2 font-mono text-xs text-ink">
+                            <span class="h-3.5 w-6 rounded-card border border-border-strong bg-surface"></span>
+                            radius-card
+                          </span>
+                        </td>
+                        <td class="py-2.5 font-mono text-xs text-ink-muted">--radius-card</td>
+                        <td class="py-2.5 font-mono text-xs text-ink-subtle" id="resolved-radius">…</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <p class="mt-3 text-xs leading-relaxed text-ink-subtle">
+                  Switch to dark mode in chapter 16: only the semantic tier is
+                  reassigned. These rows keep their names.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= ANNOTATIONS ================= -->
+      <div class="mt-8 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <h2 class="text-sm font-semibold text-neutral-900">Naive failures</h2>
+          <ul class="mt-3 space-y-2 text-sm leading-relaxed text-neutral-600">
+            <li>Three different “primary” blues in one card.</li>
+            <li>Four radii; four type sizes; six paddings.</li>
+            <li>Green hard-coded twice, so feedback colors can drift apart.</li>
+            <li>Every decision is local — nothing to audit.</li>
+            <li>No role names, so dark mode has nothing to remap.</li>
+          </ul>
+        </div>
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <h2 class="text-sm font-semibold text-neutral-900">Refined moves</h2>
+          <ul class="mt-3 space-y-2 text-sm leading-relaxed text-neutral-600">
+            <li>One primitive ramp behind one <code class="font-mono text-xs">brand</code> token.</li>
+            <li>Roles, not values: <code class="font-mono text-xs">surface</code>, <code class="font-mono text-xs">ink</code>, <code class="font-mono text-xs">border</code>.</li>
+            <li>Shape tokens: <code class="font-mono text-xs">radius-control</code>, <code class="font-mono text-xs">radius-card</code>.</li>
+            <li><code class="font-mono text-xs">on-brand</code> makes contrast a decision.</li>
+            <li>Variables resolve at runtime — readable from JS, themeable in one block.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p
+        class="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900"
+      >
+        <span class="font-semibold">Exercise:</span> inventory the naive card's raw
+        values, then rebuild it with semantic utilities only. When you're done,
+        change <code class="font-mono text-xs">--color-brand</code> once and watch
+        every button follow.
+      </p>
+    </main>
+
+    <div
+      class="fixed bottom-3 right-3 rounded-full border border-neutral-200 bg-white/90 px-2.5 py-1 font-mono text-[10px] text-neutral-500 shadow-sm backdrop-blur"
+      aria-hidden="true"
+    >
+      <span id="viewport-width">0</span>px
+    </div>
+
+    <script>
+      (function () {
+        const KEY = "uiux-variant-14";
+        const buttons = document.querySelectorAll("[data-variant]");
+        const panels = document.querySelectorAll("[data-panel]");
+
+        function setVariant(variant) {
+          panels.forEach((panel) => {
+            panel.hidden = panel.dataset.panel !== variant;
+          });
+          buttons.forEach((button) => {
+            const active = button.dataset.variant === variant;
+            button.setAttribute("aria-pressed", String(active));
+            button.classList.toggle("bg-white", active);
+            button.classList.toggle("text-neutral-900", active);
+            button.classList.toggle("shadow-sm", active);
+            button.classList.toggle("text-neutral-500", !active);
+          });
+          localStorage.setItem(KEY, variant);
+          if (variant === "refined") resolveTokens();
+        }
+
+        buttons.forEach((button) => {
+          button.addEventListener("click", () =>
+            setVariant(button.dataset.variant),
+          );
+        });
+        const requested = new URLSearchParams(location.search).get("variant");
+        setVariant(requested || localStorage.getItem(KEY) || "naive");
+
+        const chip = document.getElementById("viewport-width");
+        function updateWidth() {
+          chip.textContent = window.innerWidth;
+        }
+        updateWidth();
+        window.addEventListener("resize", updateWidth);
+      })();
+
+      /* ---------- show the resolved values of the tokens ---------- */
+      function resolveTokens() {
+        const styles = getComputedStyle(document.documentElement);
+        const pairs = [
+          ["resolved-brand", "--color-brand-600"],
+          ["resolved-surface", "--color-surface"],
+          ["resolved-ink", "--color-ink"],
+          ["resolved-radius", "--radius-card"],
+        ];
+        pairs.forEach(([id, variable]) => {
+          const target = document.getElementById(id);
+          if (!target) return;
+          const value = styles.getPropertyValue(variable).trim();
+          target.textContent = value || "—";
+        });
+      }
+
+      resolveTokens();
+    </script>
+  </body>
+</html>

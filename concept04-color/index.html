@@ -311,7 +311,7 @@
           <ul class="mt-3 space-y-2 text-sm leading-relaxed text-neutral-600">
             <li>Six unrelated hues, so nothing reads as "the brand."</li>
             <li>Gradient headline is unreadable at small sizes and unthemeable.</li>
-            <li>White on yellow: ~1.6:1. White on red text: ~3.9:1.</li>
+            <li>White on yellow: ~1.3:1. White on red text: ~3.8:1.</li>
             <li>Red used for a <em>positive</em> message ("save 20%").</li>
             <li>Status conveyed by color alone.</li>
           </ul>
@@ -324,7 +324,7 @@
             <li><span class="font-medium text-neutral-900">Neutral</span> → page, surface, border, body, heading.</li>
             <li><span class="font-medium text-neutral-900">Indigo</span> → identity, action, focus ring, icon tint.</li>
             <li><span class="font-medium text-neutral-900">Emerald</span> → success only, with an icon.</li>
-            <li>Body text moved to neutral-600: <span class="tabular-nums">7.0:1</span> on white.</li>
+            <li>Body text moved to neutral-600: <span class="tabular-nums">7.8:1</span> on white.</li>
             <li>One accent means the CTA is unmistakable.</li>
           </ul>
         </div>
@@ -374,7 +374,8 @@
             setVariant(button.dataset.variant),
           );
         });
-        setVariant(localStorage.getItem(KEY) || "naive");
+        const requested = new URLSearchParams(location.search).get("variant");
+        setVariant(requested || localStorage.getItem(KEY) || "naive");
 
         const chip = document.getElementById("viewport-width");
         function updateWidth() {

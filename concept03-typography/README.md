@@ -152,7 +152,7 @@ tighter leading.
 
 1. **Too many sizes.** Five steps within 2px of each other reads as a mistake.
 2. **Measure over 80ch.** The most common readability bug on the web.
-3. **Light gray body text.** `text-neutral-400` on white is ~2.8:1 — below AA.
+3. **Light gray body text.** `text-neutral-400` on white is ~2.5:1 — below AA.
 4. **Tight leading at body size.** Lines collide visually.
 5. **Centered paragraphs.** Fine for a two-line hero deck, wrong for prose.
 6. **Justified text without hyphenation.** Rivers everywhere.

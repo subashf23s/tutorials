@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>07 · Grid — UI/UX in code</title>
+    <link rel="stylesheet" href="../dist/tailwind.css" />
+  </head>
+
+  <body class="min-h-dvh bg-neutral-100 text-neutral-900 antialiased">
+    <header
+      class="sticky top-0 z-40 border-b border-neutral-200 bg-white/85 backdrop-blur"
+    >
+      <div
+        class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3"
+      >
+        <a
+          href="../index.html"
+          class="text-sm text-neutral-500 transition-colors hover:text-neutral-900"
+          >← Course map</a
+        >
+        <span class="hidden text-neutral-300 sm:inline">/</span>
+        <span class="font-mono text-xs text-neutral-400">07</span>
+        <h1 class="text-sm font-semibold">Grid</h1>
+
+        <div class="ml-auto flex items-center gap-2">
+          <div
+            class="flex rounded-lg bg-neutral-100 p-0.5"
+            role="group"
+            aria-label="Switch between the naive and refined version"
+          >
+            <button
+              type="button"
+              data-variant="naive"
+              aria-pressed="true"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Naive
+            </button>
+            <button
+              type="button"
+              data-variant="refined"
+              aria-pressed="false"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Refined
+            </button>
+          </div>
+          <a
+            href="README.md"
+            class="hidden rounded-md border border-neutral-200 px-2.5 py-1.5 text-xs text-neutral-500 transition-colors hover:border-neutral-300 hover:text-neutral-900 sm:inline-block"
+            >Notes</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-4 py-8">
+      <p class="max-w-2xl text-sm leading-relaxed text-neutral-500">
+        A dashboard shell in two versions. In the refined one, drag the
+        <span class="font-medium text-neutral-700">container width</span> slider —
+        the widget grid reflows by the width of its <em>container</em>, not the
+        width of the window.
+      </p>
+
+      <div
+        class="mt-4 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm"
+      >
+        <!-- ================= NAIVE ================= -->
+        <section data-panel="naive" aria-label="Naive version">
+          <div class="flex min-h-[30rem]">
+            <aside
+              class="w-56 shrink-0 border-r border-gray-300 bg-gray-100 p-2 text-xs"
+            >
+              <p class="font-bold">Ledgerly</p>
+              <p class="mt-2">Overview</p>
+              <p>Invoices</p>
+              <p>Clients</p>
+              <p>Reports</p>
+              <p>Taxes</p>
+              <p>Settings</p>
+            </aside>
+
+            <div class="flex-1 p-2">
+              <h2 class="text-sm font-bold">Overview</h2>
+
+              <!-- arbitrary 1fr tracks: long content blows them out -->
+              <div class="mt-2 grid grid-cols-[1fr_1fr_1fr] gap-1">
+                <div class="border border-gray-300 p-2">
+                  <p class="text-xs text-gray-500">Outstanding</p>
+                  <p class="text-lg font-bold">$12,480</p>
+                </div>
+                <div class="border border-gray-300 p-2">
+                  <p class="text-xs text-gray-500">Paid this month</p>
+                  <p class="text-lg font-bold">$28,900</p>
+                </div>
+                <div class="border border-gray-300 p-2">
+                  <p class="text-xs text-gray-500">Overdue</p>
+                  <p class="text-lg font-bold">$2,150</p>
+                </div>
+
+                <div class="col-span-3 border border-gray-300 p-2">
+                  <p class="text-xs text-gray-500">Reference</p>
+                  <p class="text-xs whitespace-nowrap">
+                    INV-2026-0042-ABCDEFGHIJKLMNOPQRSTUVWXYZ-0099
+                  </p>
+                </div>
+
+                <div class="col-span-3 border border-gray-300 p-2">
+                  <p class="text-xs font-bold">Cash collected</p>
+                  <div class="mt-1 flex h-20 items-end gap-1">
+                    <div class="w-10 bg-blue-500" style="height: 40%"></div>
+                    <div class="w-10 bg-blue-500" style="height: 65%"></div>
+                    <div class="w-10 bg-blue-500" style="height: 50%"></div>
+                    <div class="w-10 bg-blue-500" style="height: 80%"></div>
+                    <div class="w-10 bg-blue-500" style="height: 70%"></div>
+                    <div class="w-10 bg-blue-500" style="height: 95%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= REFINED ================= -->
+        <section data-panel="refined" aria-label="Refined version" hidden>
+          <div class="grid grid-cols-1 lg:grid-cols-[12rem_minmax(0,1fr)]">
+            <aside
+              class="border-b border-neutral-200 bg-neutral-50 p-4 lg:border-b-0 lg:border-r"
+            >
+              <p class="flex items-center gap-2 text-sm font-semibold">
+                <span class="size-5 rounded bg-neutral-900"></span>
+                Ledgerly
+              </p>
+              <nav class="mt-6 space-y-1 text-sm" aria-label="Dashboard">
+                <a
+                  href="#"
+                  class="block rounded-md bg-white px-3 py-1.5 font-medium text-neutral-900 shadow-sm ring-1 ring-neutral-200"
+                  >Overview</a
+                >
+                <a
+                  href="#"
+                  class="block rounded-md px-3 py-1.5 text-neutral-600 hover:bg-neutral-100"
+                  >Invoices</a
+                >
+                <a
+                  href="#"
+                  class="block rounded-md px-3 py-1.5 text-neutral-600 hover:bg-neutral-100"
+                  >Clients</a
+                >
+                <a
+                  href="#"
+                  class="block rounded-md px-3 py-1.5 text-neutral-600 hover:bg-neutral-100"
+                  >Reports</a
+                >
+                <a
+                  href="#"
+                  class="block rounded-md px-3 py-1.5 text-neutral-600 hover:bg-neutral-100"
+                  >Taxes</a
+                >
+                <a
+                  href="#"
+                  class="block rounded-md px-3 py-1.5 text-neutral-600 hover:bg-neutral-100"
+                  >Settings</a
+                >
+              </nav>
+            </aside>
+
+            <div class="min-w-0 p-4 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 class="text-base font-semibold">Overview</h2>
+                  <p class="text-sm text-neutral-500">Last 6 months</p>
+                </div>
+
+                <label
+                  class="flex items-center gap-2 rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-1.5 text-xs text-neutral-600"
+                >
+                  Container width
+                  <input
+                    id="cq-range"
+                    type="range"
+                    min="280"
+                    max="1000"
+                    value="1000"
+                    class="h-1 w-28 cursor-pointer accent-neutral-900"
+                  />
+                  <span id="cq-width" class="w-14 text-right font-mono tabular-nums text-neutral-900"
+                    >—</span
+                  >
+                </label>
+              </div>
+
+              <!-- @container measures THIS box, not the viewport -->
+              <div
+                id="cq-box"
+                class="@container mx-auto mt-5"
+                style="max-width: 1000px"
+              >
+                <div
+                  id="cq-grid"
+                  class="grid grid-cols-1 gap-3 @md:grid-cols-2 @2xl:grid-cols-3"
+                >
+                  <article class="rounded-xl border border-neutral-200 p-4">
+                    <p class="text-xs font-medium text-neutral-500">Outstanding</p>
+                    <p class="mt-1 text-2xl font-semibold tracking-tight tabular-nums">
+                      $12,480
+                    </p>
+                    <p class="mt-1 text-xs text-neutral-500">
+                      <span class="font-medium text-emerald-700">+8.2%</span> vs last month
+                    </p>
+                  </article>
+
+                  <article class="rounded-xl border border-neutral-200 p-4">
+                    <p class="text-xs font-medium text-neutral-500">Paid this month</p>
+                    <p class="mt-1 text-2xl font-semibold tracking-tight tabular-nums">
+                      $28,900
+                    </p>
+                    <p class="mt-1 text-xs text-neutral-500">
+                      <span class="font-medium text-emerald-700">+12.4%</span> vs last month
+                    </p>
+                  </article>
+
+                  <article class="rounded-xl border border-neutral-200 p-4">
+                    <p class="text-xs font-medium text-neutral-500">Overdue</p>
+                    <p class="mt-1 text-2xl font-semibold tracking-tight tabular-nums text-red-600">
+                      $2,150
+                    </p>
+                    <p class="mt-1 text-xs text-neutral-500">2 invoices</p>
+                  </article>
+
+                  <article
+                    class="rounded-xl border border-neutral-200 p-4 @md:col-span-2 @2xl:col-span-3"
+                  >
+                    <div class="flex items-baseline justify-between">
+                      <p class="text-xs font-medium text-neutral-500">Cash collected</p>
+                      <p class="text-xs text-neutral-400">6 months</p>
+                    </div>
+
+                    <div class="mt-4 flex h-28 items-end gap-2" aria-hidden="true">
+                      <div class="h-[38%] flex-1 rounded-t bg-indigo-200"></div>
+                      <div class="h-[62%] flex-1 rounded-t bg-indigo-300"></div>
+                      <div class="h-[48%] flex-1 rounded-t bg-indigo-300"></div>
+                      <div class="h-[76%] flex-1 rounded-t bg-indigo-400"></div>
+                      <div class="h-[68%] flex-1 rounded-t bg-indigo-500"></div>
+                      <div class="h-[92%] flex-1 rounded-t bg-indigo-600"></div>
+                    </div>
+
+                    <div
+                      class="mt-2 flex justify-between text-[10px] uppercase tracking-wider text-neutral-400"
+                    >
+                      <span>Jul</span><span>Aug</span><span>Sep</span>
+                      <span>Oct</span><span>Nov</span><span>Dec</span>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <p id="cq-columns" class="mt-3 text-xs text-neutral-500">
+                Columns: <span class="font-mono text-neutral-900">—</span>
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= ANNOTATIONS ================= -->
+      <div class="mt-8 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <h2 class="text-sm font-semibold text-neutral-900">The 1fr trap</h2>
+          <p class="mt-2 text-sm leading-relaxed text-neutral-600">
+            The naive grid uses
+            <code class="rounded bg-neutral-100 px-1 font-mono text-xs">grid-cols-[1fr_1fr_1fr]</code>.
+            Those tracks have an implicit <code class="font-mono">min-content</code>
+            floor, so the long invoice reference widens the whole grid and clips
+            the sidebar. <code class="font-mono">grid-cols-3</code> compiles to
+            <code class="font-mono">minmax(0,1fr)</code> and avoids it.
+          </p>
+        </div>
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <h2 class="text-sm font-semibold text-neutral-900">
+            Container, not viewport
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-neutral-600">
+            The slider keeps the window at full width and shrinks only the
+            widget box. At <code class="font-mono">@md</code> (28rem) it goes to
+            two columns; at <code class="font-mono">@2xl</code> (42rem), three.
+            The sidebar and header never move because they're outside the
+            container.
+          </p>
+        </div>
+      </div>
+
+      <p
+        class="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900"
+      >
+        <span class="font-semibold">Exercise:</span> note the three widths where the
+        widget grid reflows. Then rebuild the naive shell as
+        <code class="font-mono text-xs">grid-cols-[12rem_minmax(0,1fr)]</code> and
+        move the widgets into a container query.
+      </p>
+    </main>
+
+    <div
+      class="fixed bottom-3 right-3 rounded-full border border-neutral-200 bg-white/90 px-2.5 py-1 font-mono text-[10px] text-neutral-500 shadow-sm backdrop-blur"
+      aria-hidden="true"
+    >
+      <span id="viewport-width">0</span>px
+    </div>
+
+    <script>
+      (function () {
+        const KEY = "uiux-variant-07";
+        const buttons = document.querySelectorAll("[data-variant]");
+        const panels = document.querySelectorAll("[data-panel]");
+
+        function setVariant(variant) {
+          panels.forEach((panel) => {
+            panel.hidden = panel.dataset.panel !== variant;
+          });
+          buttons.forEach((button) => {
+            const active = button.dataset.variant === variant;
+            button.setAttribute("aria-pressed", String(active));
+            button.classList.toggle("bg-white", active);
+            button.classList.toggle("text-neutral-900", active);
+            button.classList.toggle("shadow-sm", active);
+            button.classList.toggle("text-neutral-500", !active);
+          });
+          localStorage.setItem(KEY, variant);
+        }
+
+        buttons.forEach((button) => {
+          button.addEventListener("click", () =>
+            setVariant(button.dataset.variant),
+          );
+        });
+        const requested = new URLSearchParams(location.search).get("variant");
+        setVariant(requested || localStorage.getItem(KEY) || "naive");
+
+        const chip = document.getElementById("viewport-width");
+        function updateWidth() {
+          chip.textContent = window.innerWidth;
+        }
+        updateWidth();
+        window.addEventListener("resize", updateWidth);
+      })();
+
+      /* ---------- container query demo ---------- */
+      (function () {
+        const box = document.getElementById("cq-box");
+        const grid = document.getElementById("cq-grid");
+        const range = document.getElementById("cq-range");
+        const widthOut = document.getElementById("cq-width");
+        const columnsOut = document.querySelector("#cq-columns span");
+
+        if (!box || !grid || !range) return;
+
+        function report() {
+          const width = Math.round(box.getBoundingClientRect().width);
+          const columns = getComputedStyle(grid)
+            .gridTemplateColumns.split(" ")
+            .filter(Boolean).length;
+          widthOut.textContent = width + "px";
+          columnsOut.textContent = String(columns);
+        }
+
+        range.addEventListener("input", () => {
+          box.style.maxWidth = range.value + "px";
+          report();
+        });
+
+        new ResizeObserver(report).observe(box);
+        report();
+      })();
+    </script>
+  </body>
+</html>

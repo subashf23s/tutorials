@@ -82,7 +82,7 @@ WCAG 2.2 AA thresholds:
 
 Two practical consequences:
 
-- `text-neutral-400` on white is roughly **2.9:1**. It is not "subtle." It's
+- `text-neutral-400` on white is roughly **2.5:1**. It is not "subtle." It's
   unreadable for many people.
 - White text on a saturated yellow is usually **< 2:1**. Yellow needs dark text.
 
@@ -145,7 +145,7 @@ Semantic status, with shape as well as color:
 | --- | --- | --- |
 | Palette | Six unrelated hues for icons | One brand hue + neutral ramp |
 | Heading | Gradient text | Solid near-black |
-| Body text | `text-gray-400` on white (2.9:1) | `text-neutral-600` (7:1+) |
+| Body text | `text-gray-400` on white (2.5:1) | `text-neutral-600` (7:1+) |
 | Primary CTA | Yellow with white text (~1.5:1) | Indigo-600 with white (4.5:1+) |
 | Status | Red text for "saved" | Emerald badge + icon + label |
 | Backgrounds | Pure white everywhere | Neutral-50 page, white cards |

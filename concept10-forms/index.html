@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>10 · Forms — UI/UX in code</title>
+    <link rel="stylesheet" href="../dist/tailwind.css" />
+  </head>
+
+  <body class="min-h-dvh bg-neutral-100 text-neutral-900 antialiased">
+    <header
+      class="sticky top-0 z-40 border-b border-neutral-200 bg-white/85 backdrop-blur"
+    >
+      <div
+        class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3"
+      >
+        <a
+          href="../index.html"
+          class="text-sm text-neutral-500 transition-colors hover:text-neutral-900"
+          >← Course map</a
+        >
+        <span class="hidden text-neutral-300 sm:inline">/</span>
+        <span class="font-mono text-xs text-neutral-400">10</span>
+        <h1 class="text-sm font-semibold">Forms</h1>
+
+        <div class="ml-auto flex items-center gap-2">
+          <div
+            class="flex rounded-lg bg-neutral-100 p-0.5"
+            role="group"
+            aria-label="Switch between the naive and refined version"
+          >
+            <button
+              type="button"
+              data-variant="naive"
+              aria-pressed="true"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Naive
+            </button>
+            <button
+              type="button"
+              data-variant="refined"
+              aria-pressed="false"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Refined
+            </button>
+          </div>
+          <a
+            href="README.md"
+            class="hidden rounded-md border border-neutral-200 px-2.5 py-1.5 text-xs text-neutral-500 transition-colors hover:border-neutral-300 hover:text-neutral-900 sm:inline-block"
+            >Notes</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-4 py-8">
+      <p class="max-w-2xl text-sm leading-relaxed text-neutral-500">
+        A signup form in two versions. Naive hides labels in placeholders, stacks
+        eight fields into three columns, and validates with “Invalid input.”
+        Refined asks for four things and validates on blur with copy that names
+        the fix.
+      </p>
+
+      <div
+        class="mt-4 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm"
+      >
+        <!-- ================= NAIVE ================= -->
+        <section data-panel="naive" aria-label="Naive version" class="bg-white p-4">
+          <h2 class="text-lg font-bold">Create your account</h2>
+          <p class="mt-1 text-xs text-gray-500">
+            Join thousands of freelancers already using Ledgerly.
+          </p>
+
+          <div class="mt-3 grid grid-cols-3 gap-1">
+            <input class="border border-gray-400 px-1 py-0.5 text-xs" placeholder="First name" />
+            <input class="border border-gray-400 px-1 py-0.5 text-xs" placeholder="Last name" />
+            <input class="border border-gray-400 px-1 py-0.5 text-xs" placeholder="Email" />
+            <input class="border border-gray-400 px-1 py-0.5 text-xs" placeholder="Phone number" />
+            <input class="border border-gray-400 px-1 py-0.5 text-xs" placeholder="Company" />
+            <input class="border border-gray-400 px-1 py-0.5 text-xs" placeholder="Job title" />
+            <input class="border border-gray-400 px-1 py-0.5 text-xs" type="password" placeholder="Password" />
+            <input class="border border-gray-400 px-1 py-0.5 text-xs" type="password" placeholder="Confirm password" />
+            <button type="button" class="bg-blue-600 px-1 py-0.5 text-xs text-white">
+              Sign up
+            </button>
+          </div>
+
+          <p class="mt-1 text-xs text-red-500">Invalid input</p>
+
+          <div class="mt-2">
+            <button
+              type="button"
+              disabled
+              class="cursor-not-allowed bg-gray-300 px-2 py-1 text-xs text-gray-500"
+            >
+              Continue
+            </button>
+          </div>
+
+          <p class="mt-3 text-xs text-gray-400">
+            Every field is required. Every input is <code>type="text"</code>. The
+            submit button is disabled with no explanation.
+          </p>
+        </section>
+
+        <!-- ================= REFINED ================= -->
+        <section data-panel="refined" aria-label="Refined version" hidden>
+          <div class="bg-white px-4 py-10 sm:px-8 sm:py-14">
+            <div class="mx-auto max-w-md">
+              <h2 class="text-2xl font-semibold tracking-tight text-neutral-900">
+                Create your account
+              </h2>
+              <p class="mt-1.5 text-sm text-neutral-600">
+                Two minutes, no card required.
+              </p>
+
+              <form id="signup-form" class="mt-8 space-y-5" novalidate>
+                <div>
+                  <label for="name" class="block text-sm font-medium text-neutral-900">
+                    Full name
+                  </label>
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    autocomplete="name"
+                    placeholder="Ada Lovelace"
+                    class="mt-1.5 block w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm text-neutral-900 shadow-sm outline-none transition-colors placeholder:text-neutral-400 focus:border-neutral-900 focus:ring-2 focus:ring-neutral-900/10"
+                  />
+                </div>
+
+                <div>
+                  <label for="email" class="block text-sm font-medium text-neutral-900">
+                    Work email
+                  </label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    aria-describedby="email-help email-error"
+                    aria-invalid="false"
+                    placeholder="you@company.com"
+                    class="mt-1.5 block w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm text-neutral-900 shadow-sm outline-none transition-colors placeholder:text-neutral-400 focus:border-neutral-900 focus:ring-2 focus:ring-neutral-900/10 aria-[invalid=true]:border-red-300 aria-[invalid=true]:focus:border-red-500 aria-[invalid=true]:focus:ring-red-500/10"
+                  />
+                  <p id="email-help" class="mt-1.5 text-sm text-neutral-500">
+                    We'll send the invoice here.
+                  </p>
+                  <p
+                    id="email-error"
+                    role="alert"
+                    class="mt-1.5 hidden text-sm font-medium text-red-600"
+                  ></p>
+                </div>
+
+                <div>
+                  <label for="password" class="block text-sm font-medium text-neutral-900">
+                    Password
+                  </label>
+                  <div class="relative mt-1.5">
+                    <input
+                      id="password"
+                      name="password"
+                      type="password"
+                      autocomplete="new-password"
+                      aria-describedby="password-help"
+                      class="block w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 pr-16 text-sm text-neutral-900 shadow-sm outline-none transition-colors focus:border-neutral-900 focus:ring-2 focus:ring-neutral-900/10"
+                    />
+                    <button
+                      type="button"
+                      id="toggle-password"
+                      aria-label="Show password"
+                      class="absolute inset-y-0 right-0 rounded-r-lg px-3 text-xs font-medium text-neutral-500 hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
+                    >
+                      Show
+                    </button>
+                  </div>
+                  <p id="password-help" class="mt-1.5 text-sm text-neutral-500">
+                    At least 8 characters. Don't reuse a work password.
+                  </p>
+                </div>
+
+                <div>
+                  <label for="company" class="block text-sm font-medium text-neutral-900">
+                    Company <span class="font-normal text-neutral-500">(optional)</span>
+                  </label>
+                  <input
+                    id="company"
+                    name="company"
+                    type="text"
+                    autocomplete="organization"
+                    class="mt-1.5 block w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm text-neutral-900 shadow-sm outline-none transition-colors focus:border-neutral-900 focus:ring-2 focus:ring-neutral-900/10"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  class="w-full rounded-lg bg-neutral-900 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
+                >
+                  Create account
+                </button>
+
+                <p class="text-center text-xs text-neutral-500">
+                  By continuing you agree to the terms and privacy policy.
+                </p>
+              </form>
+
+              <div
+                id="signup-success"
+                role="status"
+                class="mt-6 hidden rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800"
+              >
+                <span class="font-semibold">Account created.</span> Check your inbox
+                for the confirmation link.
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= ANNOTATIONS ================= -->
+      <div class="mt-8 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <h2 class="text-sm font-semibold text-neutral-900">Naive failures</h2>
+          <ul class="mt-3 space-y-2 text-sm leading-relaxed text-neutral-600">
+            <li>Placeholders are the only labels — gone on focus, absent for screen readers.</li>
+            <li>Eight fields, three of which can be inferred or deferred.</li>
+            <li>Three columns encourage skipping and misreading.</li>
+            <li>“Invalid input” says nothing actionable.</li>
+            <li>Submit is disabled with no reason given.</li>
+            <li>Everything is <code class="font-mono text-xs">type="text"</code>: no email keyboard, no autofill.</li>
+          </ul>
+        </div>
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <h2 class="text-sm font-semibold text-neutral-900">Refined moves</h2>
+          <ul class="mt-3 space-y-2 text-sm leading-relaxed text-neutral-600">
+            <li>Visible labels linked with <code class="font-mono text-xs">for</code>/<code class="font-mono text-xs">id</code>.</li>
+            <li>Four fields; company is explicitly optional.</li>
+            <li>Email validates on blur, not while typing.</li>
+            <li>Error copy + <code class="font-mono text-xs">aria-invalid</code> + <code class="font-mono text-xs">role="alert"</code>.</li>
+            <li>Password requirements shown before typing; show/hide toggle.</li>
+            <li>Submit stays enabled and focuses the first invalid field.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p
+        class="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900"
+      >
+        <span class="font-semibold">Exercise:</span> cut the naive form from eight
+        fields to four without losing required information. Then validate the email
+        on blur and write an error that names the fix.
+      </p>
+    </main>
+
+    <div
+      class="fixed bottom-3 right-3 rounded-full border border-neutral-200 bg-white/90 px-2.5 py-1 font-mono text-[10px] text-neutral-500 shadow-sm backdrop-blur"
+      aria-hidden="true"
+    >
+      <span id="viewport-width">0</span>px
+    </div>
+
+    <script>
+      (function () {
+        const KEY = "uiux-variant-10";
+        const buttons = document.querySelectorAll("[data-variant]");
+        const panels = document.querySelectorAll("[data-panel]");
+
+        function setVariant(variant) {
+          panels.forEach((panel) => {
+            panel.hidden = panel.dataset.panel !== variant;
+          });
+          buttons.forEach((button) => {
+            const active = button.dataset.variant === variant;
+            button.setAttribute("aria-pressed", String(active));
+            button.classList.toggle("bg-white", active);
+            button.classList.toggle("text-neutral-900", active);
+            button.classList.toggle("shadow-sm", active);
+            button.classList.toggle("text-neutral-500", !active);
+          });
+          localStorage.setItem(KEY, variant);
+        }
+
+        buttons.forEach((button) => {
+          button.addEventListener("click", () =>
+            setVariant(button.dataset.variant),
+          );
+        });
+        const requested = new URLSearchParams(location.search).get("variant");
+        setVariant(requested || localStorage.getItem(KEY) || "naive");
+
+        const chip = document.getElementById("viewport-width");
+        function updateWidth() {
+          chip.textContent = window.innerWidth;
+        }
+        updateWidth();
+        window.addEventListener("resize", updateWidth);
+      })();
+
+      /* ---------- form behavior ---------- */
+      (function () {
+        const form = document.getElementById("signup-form");
+        if (!form) return;
+
+        const email = document.getElementById("email");
+        const emailError = document.getElementById("email-error");
+        const success = document.getElementById("signup-success");
+        const password = document.getElementById("password");
+        const toggle = document.getElementById("toggle-password");
+
+        function showEmailError(message) {
+          emailError.textContent = message;
+          emailError.classList.remove("hidden");
+          email.setAttribute("aria-invalid", "true");
+        }
+
+        function clearEmailError() {
+          emailError.textContent = "";
+          emailError.classList.add("hidden");
+          email.setAttribute("aria-invalid", "false");
+        }
+
+        function validEmail(value) {
+          return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+        }
+
+        email.addEventListener("blur", () => {
+          const value = email.value.trim();
+          if (!value) {
+            showEmailError("Enter your work email.");
+          } else if (!validEmail(value)) {
+            showEmailError("That address needs an @ and a domain — try you@company.com.");
+          } else {
+            clearEmailError();
+          }
+        });
+
+        email.addEventListener("input", () => {
+          if (email.getAttribute("aria-invalid") === "true") clearEmailError();
+        });
+
+        toggle.addEventListener("click", () => {
+          const showing = password.type === "text";
+          password.type = showing ? "password" : "text";
+          toggle.textContent = showing ? "Show" : "Hide";
+          toggle.setAttribute("aria-label", showing ? "Show password" : "Hide password");
+        });
+
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          success.classList.add("hidden");
+
+          const value = email.value.trim();
+          if (!value) {
+            showEmailError("Enter your work email.");
+            email.focus();
+            return;
+          }
+          if (!validEmail(value)) {
+            showEmailError("That address needs an @ and a domain — try you@company.com.");
+            email.focus();
+            return;
+          }
+
+          clearEmailError();
+          success.classList.remove("hidden");
+        });
+      })();
+    </script>
+  </body>
+</html>

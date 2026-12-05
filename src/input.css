@@ -8,27 +8,143 @@
 @source "../concept*/**/*.html";
 
 /*
+  Dark mode is class-driven so chapter 16 can scope it to a demo surface and
+  still offer a "system" option that reads prefers-color-scheme in JS.
+*/
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
   ---------------------------------------------------------------------------
-  DESIGN TOKENS
+  DESIGN TOKENS — introduced in chapter 14
   ---------------------------------------------------------------------------
-  Chapters 01–13 deliberately use Tailwind's default palette and raw values.
-  That is not laziness — it is the setup for chapter 14, where you will feel
-  the pain of unmanaged values and replace them with a token system here.
+  Chapters 01–13 deliberately used Tailwind's default palette and raw values.
+  From chapter 14 on, these are the single source of truth.
 
-  When you get to concept14-tokens, this block becomes something like:
-
-  @theme {
-    --color-brand-50:  oklch(0.97 0.02 265);
-    --color-brand-500: oklch(0.58 0.18 265);
-    --color-brand-900: oklch(0.30 0.10 265);
-
-    --color-surface:        oklch(1 0 0);
-    --color-surface-raised: oklch(0.98 0 0);
-    --color-ink:            oklch(0.20 0.01 265);
-    --color-ink-muted:      oklch(0.50 0.01 265);
-
-    --spacing: 0.25rem;
-    --radius-card: 0.75rem;
-  }
+  Three tiers:
+    1. primitive  — raw values, named by hue/step. Never used directly in UI.
+    2. semantic   — named by role (surface, ink, border, brand). Used in UI.
+    3. component  — shape decisions shared across a component family.
   ---------------------------------------------------------------------------
 */
+@theme static {
+  /* ---- tier 1: primitives ---- */
+  --color-brand-50: oklch(0.97 0.015 264);
+  --color-brand-100: oklch(0.94 0.035 264);
+  --color-brand-200: oklch(0.88 0.07 264);
+  --color-brand-300: oklch(0.8 0.11 264);
+  --color-brand-500: oklch(0.58 0.18 264);
+  --color-brand-600: oklch(0.51 0.19 264);
+  --color-brand-700: oklch(0.44 0.17 264);
+  --color-brand-900: oklch(0.3 0.1 264);
+
+  /* ---- tier 2: semantic (light defaults) ---- */
+  --color-surface: oklch(1 0 0);
+  --color-surface-muted: oklch(0.98 0 0);
+  --color-surface-raised: oklch(1 0 0);
+  --color-border: oklch(0.92 0 0);
+  --color-border-strong: oklch(0.82 0 0);
+  --color-ink: oklch(0.2 0 0);
+  --color-ink-muted: oklch(0.48 0 0);
+  --color-ink-subtle: oklch(0.62 0 0);
+
+  --color-brand: var(--color-brand-600);
+  --color-brand-strong: var(--color-brand-700);
+  --color-brand-soft: var(--color-brand-50);
+  --color-on-brand: oklch(1 0 0);
+
+  --color-danger: oklch(0.58 0.21 25);
+  --color-danger-soft: oklch(0.96 0.03 25);
+  --color-success: oklch(0.52 0.13 155);
+  --color-success-soft: oklch(0.96 0.04 155);
+  --color-warning: oklch(0.62 0.14 75);
+  --color-warning-soft: oklch(0.97 0.05 85);
+
+  /* ---- tier 3: component shape ---- */
+  --radius-card: 0.875rem;
+  --radius-control: 0.5rem;
+  --shadow-card: 0 1px 2px oklch(0 0 0 / 0.04), 0 1px 3px oklch(0 0 0 / 0.06);
+  --shadow-pop: 0 12px 32px oklch(0 0 0 / 0.12), 0 2px 8px oklch(0 0 0 / 0.06);
+
+  /* ---- motion tokens (chapter 17) ---- */
+  --animate-rise: rise 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-fade: fade 150ms ease-out both;
+  --animate-sheet: sheet 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-pop: pop 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/*
+  A theme is a remap of the semantic tier — nothing else.
+  Utilities compile to var(--color-*), so scoping this class to any wrapper
+  re-themes everything inside it.
+*/
+@layer base {
+  .dark {
+    --color-surface: oklch(0.17 0.005 264);
+    --color-surface-muted: oklch(0.14 0.005 264);
+    --color-surface-raised: oklch(0.22 0.006 264);
+    --color-border: oklch(0.29 0.006 264);
+    --color-border-strong: oklch(0.4 0.008 264);
+    --color-ink: oklch(0.96 0.002 264);
+    --color-ink-muted: oklch(0.73 0.005 264);
+    --color-ink-subtle: oklch(0.59 0.005 264);
+
+    --color-brand: oklch(0.72 0.14 264);
+    --color-brand-strong: oklch(0.82 0.11 264);
+    --color-brand-soft: oklch(0.26 0.05 264);
+    --color-on-brand: oklch(0.16 0.01 264);
+
+    --color-danger: oklch(0.72 0.16 25);
+    --color-danger-soft: oklch(0.26 0.06 25);
+    --color-success: oklch(0.74 0.13 155);
+    --color-success-soft: oklch(0.24 0.05 155);
+    --color-warning: oklch(0.8 0.13 80);
+    --color-warning-soft: oklch(0.28 0.05 80);
+
+    --shadow-card: 0 1px 2px oklch(0 0 0 / 0.4), 0 1px 3px oklch(0 0 0 / 0.3);
+    --shadow-pop: 0 12px 32px oklch(0 0 0 / 0.5);
+
+    color-scheme: dark;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sheet {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

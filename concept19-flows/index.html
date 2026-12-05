@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>19 · Flows — UI/UX in code</title>
+    <link rel="stylesheet" href="../dist/tailwind.css" />
+  </head>
+
+  <body class="min-h-dvh bg-neutral-100 text-neutral-900 antialiased">
+    <header
+      class="sticky top-0 z-40 border-b border-neutral-200 bg-white/85 backdrop-blur"
+    >
+      <div
+        class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3"
+      >
+        <a
+          href="../index.html"
+          class="text-sm text-neutral-500 transition-colors hover:text-neutral-900"
+          >← Course map</a
+        >
+        <span class="hidden text-neutral-300 sm:inline">/</span>
+        <span class="font-mono text-xs text-neutral-400">19</span>
+        <h1 class="text-sm font-semibold">Flows</h1>
+
+        <div class="ml-auto flex items-center gap-2">
+          <div
+            class="flex rounded-lg bg-neutral-100 p-0.5"
+            role="group"
+            aria-label="Switch between the naive and refined version"
+          >
+            <button
+              type="button"
+              data-variant="naive"
+              aria-pressed="true"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Naive
+            </button>
+            <button
+              type="button"
+              data-variant="refined"
+              aria-pressed="false"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Refined
+            </button>
+          </div>
+          <a
+            href="README.md"
+            class="hidden rounded-md border border-neutral-200 px-2.5 py-1.5 text-xs text-neutral-500 transition-colors hover:border-neutral-300 hover:text-neutral-900 sm:inline-block"
+            >Notes</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-4 py-8">
+      <p class="max-w-2xl text-sm leading-relaxed text-neutral-500">
+        Onboarding, as a flow rather than a screen. Naive asks for everything up
+        front in nine required steps. Refined gets to the first win in five, with a
+        back button and a skip on every optional step. Try it — it's a real
+        clickable wireframe.
+      </p>
+
+      <div
+        class="mt-4 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm"
+      >
+        <!-- ================= NAIVE ================= -->
+        <section data-panel="naive" aria-label="Naive version" class="bg-white p-4 sm:p-8">
+          <div class="mx-auto grid max-w-3xl gap-6 md:grid-cols-2">
+            <div>
+              <h2 class="text-base font-bold text-gray-900">The flow we shipped</h2>
+              <p class="mt-1 text-xs text-gray-500">
+                Nine steps before the user can do anything useful.
+              </p>
+
+              <ol class="mt-3 space-y-1.5">
+                <li class="flex items-center gap-2 rounded border border-gray-300 px-2 py-1 text-xs">
+                  <span class="font-mono text-gray-400">1</span>
+                  Account details <span class="ml-auto rounded bg-red-100 px-1.5 text-[10px] text-red-700">11 fields</span>
+                </li>
+                <li class="flex items-center gap-2 rounded border border-red-300 bg-red-50 px-2 py-1 text-xs">
+                  <span class="font-mono text-gray-400">2</span>
+                  Verify email <span class="ml-auto text-[10px] font-medium text-red-700">dead end · no resend</span>
+                </li>
+                <li class="flex items-center gap-2 rounded border border-gray-300 px-2 py-1 text-xs">
+                  <span class="font-mono text-gray-400">3</span>
+                  Company profile <span class="ml-auto rounded bg-red-100 px-1.5 text-[10px] text-red-700">38% leave</span>
+                </li>
+                <li class="flex items-center gap-2 rounded border border-gray-300 px-2 py-1 text-xs">
+                  <span class="font-mono text-gray-400">4</span>
+                  Your role
+                </li>
+                <li class="flex items-center gap-2 rounded border border-gray-300 px-2 py-1 text-xs">
+                  <span class="font-mono text-gray-400">5</span>
+                  Team size
+                </li>
+                <li class="flex items-center gap-2 rounded border border-gray-300 px-2 py-1 text-xs">
+                  <span class="font-mono text-gray-400">6</span>
+                  Phone number
+                </li>
+                <li class="flex items-center gap-2 rounded border border-gray-300 px-2 py-1 text-xs">
+                  <span class="font-mono text-gray-400">7</span>
+                  Invite team <span class="ml-auto rounded bg-amber-100 px-1.5 text-[10px] text-amber-800">blocks</span>
+                </li>
+                <li class="flex items-center gap-2 rounded border border-gray-300 px-2 py-1 text-xs">
+                  <span class="font-mono text-gray-400">8</span>
+                  Notifications <span class="ml-auto text-[10px] text-gray-400">OS prompt</span>
+                </li>
+                <li class="flex items-center gap-2 rounded border border-gray-300 px-2 py-1 text-xs">
+                  <span class="font-mono text-gray-400">9</span>
+                  Product tour <span class="ml-auto text-[10px] text-gray-400">12 slides</span>
+                </li>
+              </ol>
+
+              <p class="mt-3 text-xs leading-relaxed text-gray-500">
+                The job — “send my first invoice” — is not in this flow at all.
+              </p>
+            </div>
+
+            <div>
+              <div class="mx-auto w-full max-w-[19rem] rounded-[2rem] border-4 border-neutral-800 bg-white p-3">
+                <div class="flex items-center justify-between text-[10px] text-gray-400">
+                  <span>Step 1 of 9</span>
+                  <span>No skip</span>
+                </div>
+
+                <p class="mt-3 text-sm font-bold">Create your account</p>
+                <p class="text-[11px] text-gray-500">All fields are required.</p>
+
+                <div class="mt-2 grid grid-cols-2 gap-1">
+                  <input placeholder="First name" class="border border-gray-400 px-1.5 py-1 text-[11px]" />
+                  <input placeholder="Last name" class="border border-gray-400 px-1.5 py-1 text-[11px]" />
+                  <input placeholder="Work email" class="col-span-2 border border-gray-400 px-1.5 py-1 text-[11px]" />
+                  <input placeholder="Company" class="border border-gray-400 px-1.5 py-1 text-[11px]" />
+                  <input placeholder="Team size" class="border border-gray-400 px-1.5 py-1 text-[11px]" />
+                  <input placeholder="Phone" class="border border-gray-400 px-1.5 py-1 text-[11px]" />
+                  <input placeholder="Role" class="border border-gray-400 px-1.5 py-1 text-[11px]" />
+                  <input type="password" placeholder="Password" class="col-span-2 border border-gray-400 px-1.5 py-1 text-[11px]" />
+                  <input type="password" placeholder="Confirm password" class="col-span-2 border border-gray-400 px-1.5 py-1 text-[11px]" />
+                </div>
+
+                <p class="mt-1 text-[10px] leading-tight text-red-600">
+                  Password needs 14 characters, a symbol, and no dictionary words.
+                </p>
+
+                <div class="mt-2 flex items-center gap-1">
+                  <button type="button" disabled class="cursor-not-allowed bg-blue-300 px-2 py-1 text-[10px] text-white">
+                    Next
+                  </button>
+                  <button type="button" class="border border-gray-300 px-2 py-1 text-[10px] text-gray-400">
+                    Back
+                  </button>
+                </div>
+                <p class="mt-2 text-[10px] text-gray-400">
+                  Next is disabled until every rule passes. No reason shown.
+                </p>
+                <p class="mt-1 text-[10px] text-gray-400">
+                  Permission prompt: notifications, immediately.
+                </p>
+
+                <div class="mt-3 h-16 rounded border border-dashed border-gray-300"></div>
+                <p class="mt-1 text-center text-[10px] text-gray-400">
+                  Step 1 of 9 · tour starts after step 9
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= REFINED ================= -->
+        <section data-panel="refined" aria-label="Refined version" hidden>
+          <div class="bg-surface-muted p-4 sm:p-8">
+            <div class="mx-auto max-w-3xl">
+              <!-- flow map -->
+              <h2 class="text-base font-semibold text-ink">Job: set up a workspace and send the first invoice</h2>
+              <div class="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
+                <span class="rounded-control border border-border bg-surface px-2 py-1 text-ink">1 · Welcome</span>
+                <span aria-hidden="true" class="text-ink-subtle">→</span>
+                <span class="rounded-control border border-border bg-surface px-2 py-1 text-ink">2 · Name workspace</span>
+                <span aria-hidden="true" class="text-ink-subtle">→</span>
+                <span class="rounded-control border border-dashed border-border-strong bg-surface px-2 py-1 text-ink-muted">
+                  3 · Role <span class="text-[10px]">skip</span>
+                </span>
+                <span aria-hidden="true" class="text-ink-subtle">→</span>
+                <span class="rounded-control border border-dashed border-border-strong bg-surface px-2 py-1 text-ink-muted">
+                  4 · Invite <span class="text-[10px]">skip</span>
+                </span>
+                <span aria-hidden="true" class="text-ink-subtle">→</span>
+                <span class="rounded-control border border-success/30 bg-success-soft px-2 py-1 text-success">5 · First invoice</span>
+              </div>
+              <p class="mt-2 text-xs text-ink-subtle">
+                Solid = required · dashed = optional · every step has a back and an
+                exit.
+              </p>
+
+              <!-- clickable wireframe -->
+              <div class="mt-5 grid gap-6 md:grid-cols-[minmax(0,1fr)_20rem]">
+                <div class="order-2 md:order-1">
+                  <h3 class="text-sm font-semibold text-ink">What the steps are actually for</h3>
+                  <ul class="mt-2 space-y-2 text-sm text-ink-muted">
+                    <li><span class="font-medium text-ink">1 · Welcome</span> — confirm the promise; offer the returning-user path.</li>
+                    <li><span class="font-medium text-ink">2 · Name workspace</span> — one field, pre-filled, renameable later.</li>
+                    <li><span class="font-medium text-ink">3 · Role</span> — optional; personalizes the first screen.</li>
+                    <li><span class="font-medium text-ink">4 · Invite</span> — optional; never blocks value.</li>
+                    <li><span class="font-medium text-ink">5 · First invoice</span> — the win, with the next action named.</li>
+                  </ul>
+
+                  <p class="mt-4 rounded-control border border-border bg-surface p-3 text-xs leading-relaxed text-ink-muted">
+                    <span class="font-semibold text-ink">Try it:</span> use Skip on
+                    step 3, go Back from step 2, and finish. Focus moves to the new
+                    step heading and the change is announced to screen readers.
+                  </p>
+                </div>
+
+                <div class="order-1 md:order-2">
+                  <div class="mx-auto flex min-h-[30rem] w-full max-w-[20rem] flex-col overflow-hidden rounded-[2rem] border border-border bg-surface shadow-pop">
+                    <div class="flex items-center justify-between border-b border-border px-3 py-2">
+                      <button
+                        type="button"
+                        id="flow-back"
+                        aria-label="Back"
+                        class="rounded-control px-2 py-1 text-sm text-ink-muted hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-30"
+                      >
+                        ←
+                      </button>
+                      <div id="flow-progress" class="flex gap-1" aria-hidden="true"></div>
+                      <span id="flow-count" class="text-xs tabular-nums text-ink-muted">1 / 5</span>
+                    </div>
+
+                    <p id="flow-status" class="sr-only" aria-live="polite"></p>
+
+                    <div class="flex-1 p-5">
+                      <!-- step 1 -->
+                      <section data-flow-step="0" tabindex="-1" aria-labelledby="flow-h0" class="focus:outline-none">
+                        <div class="grid size-10 place-items-center rounded-control bg-neutral-900 text-sm font-bold text-white" aria-hidden="true">L</div>
+                        <h2 id="flow-h0" class="mt-4 text-lg font-semibold text-ink">Set up your workspace</h2>
+                        <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+                          Three short steps, then your first invoice. You can change
+                          everything later.
+                        </p>
+                        <div class="mt-5 space-y-2">
+                          <button type="button" data-flow-next class="w-full rounded-control bg-neutral-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900">
+                            Get started
+                          </button>
+                          <button type="button" data-flow-next class="w-full rounded-control px-4 py-2.5 text-sm font-semibold text-ink-muted hover:bg-surface-muted hover:text-ink">
+                            Skip for now
+                          </button>
+                        </div>
+                      </section>
+
+                      <!-- step 2 -->
+                      <section data-flow-step="1" tabindex="-1" aria-labelledby="flow-h1" class="hidden focus:outline-none">
+                        <p class="text-xs uppercase tracking-wider text-ink-subtle">Step 2 of 5</p>
+                        <h2 id="flow-h1" class="mt-1 text-lg font-semibold text-ink">Name your workspace</h2>
+                        <p class="mt-1 text-sm text-ink-muted">This is what your team will see.</p>
+
+                        <label for="flow-workspace" class="mt-5 block text-sm font-medium text-ink">Workspace name</label>
+                        <input
+                          id="flow-workspace"
+                          type="text"
+                          value="Ledgerly Design"
+                          class="mt-1.5 block w-full rounded-control border border-border-strong bg-surface px-3 py-2.5 text-sm text-ink focus:border-brand focus:outline-2 focus:outline-brand/30"
+                        />
+                        <p class="mt-1 text-xs text-ink-subtle">You can rename it later in Settings.</p>
+
+                        <div class="mt-6 flex items-center justify-between gap-2">
+                          <button type="button" data-flow-next class="text-sm font-semibold text-ink-muted hover:text-ink">Skip</button>
+                          <button type="button" data-flow-next class="rounded-control bg-neutral-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900">
+                            Continue
+                          </button>
+                        </div>
+                      </section>
+
+                      <!-- step 3 -->
+                      <section data-flow-step="2" tabindex="-1" aria-labelledby="flow-h2" class="hidden focus:outline-none">
+                        <p class="text-xs uppercase tracking-wider text-ink-subtle">Step 3 of 5 · optional</p>
+                        <h2 id="flow-h2" class="mt-1 text-lg font-semibold text-ink">What do you mostly do?</h2>
+                        <p class="mt-1 text-sm text-ink-muted">We'll pick sensible defaults for your first screen.</p>
+
+                        <div class="mt-4 space-y-2">
+                          <label class="flex cursor-pointer items-center gap-3 rounded-control border border-border-strong bg-surface px-3 py-3 text-sm text-ink">
+                            <input type="radio" name="flow-role" value="Design" checked class="size-4 accent-brand" />
+                            Design
+                          </label>
+                          <label class="flex cursor-pointer items-center gap-3 rounded-control border border-border bg-surface px-3 py-3 text-sm text-ink">
+                            <input type="radio" name="flow-role" value="Engineering" class="size-4 accent-brand" />
+                            Engineering
+                          </label>
+                          <label class="flex cursor-pointer items-center gap-3 rounded-control border border-border bg-surface px-3 py-3 text-sm text-ink">
+                            <input type="radio" name="flow-role" value="Operations" class="size-4 accent-brand" />
+                            Operations
+                          </label>
+                        </div>
+
+                        <div class="mt-5 flex items-center justify-between gap-2">
+                          <button type="button" data-flow-next class="text-sm font-semibold text-ink-muted hover:text-ink">Skip</button>
+                          <button type="button" data-flow-next class="rounded-control bg-neutral-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900">
+                            Continue
+                          </button>
+                        </div>
+                      </section>
+
+                      <!-- step 4 -->
+                      <section data-flow-step="3" tabindex="-1" aria-labelledby="flow-h3" class="hidden focus:outline-none">
+                        <p class="text-xs uppercase tracking-wider text-ink-subtle">Step 4 of 5 · optional</p>
+                        <h2 id="flow-h3" class="mt-1 text-lg font-semibold text-ink">Invite your team</h2>
+                        <p class="mt-1 text-sm text-ink-muted">You can send one now, or do it later.</p>
+
+                        <label for="flow-invite" class="mt-5 block text-sm font-medium text-ink">Email</label>
+                        <input
+                          id="flow-invite"
+                          type="email"
+                          placeholder="teammate@company.com"
+                          class="mt-1.5 block w-full rounded-control border border-border-strong bg-surface px-3 py-2.5 text-sm text-ink placeholder:text-ink-subtle focus:border-brand focus:outline-2 focus:outline-brand/30"
+                        />
+
+                        <div class="mt-5 flex items-center justify-between gap-2">
+                          <button type="button" data-flow-next class="text-sm font-semibold text-ink-muted hover:text-ink">Skip for now</button>
+                          <button type="button" data-flow-next class="rounded-control bg-neutral-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900">
+                            Send invite
+                          </button>
+                        </div>
+                      </section>
+
+                      <!-- step 5 -->
+                      <section data-flow-step="4" tabindex="-1" aria-labelledby="flow-h4" class="hidden focus:outline-none">
+                        <div class="grid size-10 place-items-center rounded-full bg-success-soft text-success" aria-hidden="true">
+                          <svg viewBox="0 0 20 20" fill="currentColor" class="size-5">
+                            <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-7.5 7.5a1 1 0 0 1-1.4 0L3.3 10.7a1 1 0 1 1 1.4-1.4l3.8 3.8 6.8-6.8a1 1 0 0 1 1.4 0Z" clip-rule="evenodd" />
+                          </svg>
+                        </div>
+                        <h2 id="flow-h4" class="mt-4 text-lg font-semibold text-ink">You're set up</h2>
+                        <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+                          Next: create your first invoice. It takes about a minute.
+                        </p>
+
+                        <dl class="mt-4 space-y-1 rounded-control border border-border bg-surface-muted p-3 text-sm" id="flow-summary">
+                          <div class="flex justify-between gap-3">
+                            <dt class="text-ink-muted">Workspace</dt>
+                            <dd class="font-medium text-ink" data-summary-workspace>Ledgerly Design</dd>
+                          </div>
+                          <div class="flex justify-between gap-3">
+                            <dt class="text-ink-muted">Role</dt>
+                            <dd class="font-medium text-ink" data-summary-role>Design</dd>
+                          </div>
+                        </dl>
+
+                        <button type="button" data-flow-finish class="mt-5 w-full rounded-control bg-neutral-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900">
+                          Create first invoice
+                        </button>
+                        <p id="flow-finish-note" class="mt-2 hidden text-xs leading-relaxed text-success" role="status">
+                          In the real flow, this opens the invoice editor with a
+                          draft already addressed to your first client.
+                        </p>
+                        <button type="button" data-flow-restart class="mt-2 w-full rounded-control px-4 py-2 text-xs font-semibold text-ink-muted hover:bg-surface-muted hover:text-ink">
+                          Restart the demo
+                        </button>
+                      </section>
+                    </div>
+
+                    <div class="border-t border-border bg-surface-muted px-3 py-2 text-center text-[10px] text-ink-subtle">
+                      Wireframe · grayscale first, pixels later
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= ANNOTATIONS ================= -->
+      <div class="mt-8 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <h2 class="text-sm font-semibold text-neutral-900">Naive failures</h2>
+          <ul class="mt-3 space-y-2 text-sm leading-relaxed text-neutral-600">
+            <li>Nine required steps before the user can do anything.</li>
+            <li>Verify-email is a dead end with no resend or change-email.</li>
+            <li>Back is present but does nothing; Next is disabled with no reason.</li>
+            <li>Optional steps (invite, role) block progress anyway.</li>
+            <li>Notifications permission is requested before it's useful.</li>
+            <li>Success would dump the user on an empty dashboard.</li>
+          </ul>
+        </div>
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <h2 class="text-sm font-semibold text-neutral-900">Refined moves</h2>
+          <ul class="mt-3 space-y-2 text-sm leading-relaxed text-neutral-600">
+            <li>Five steps; three to the first value.</li>
+            <li>One job and one primary action per screen.</li>
+            <li>Back works from step 2 and preserves input.</li>
+            <li>Every optional step has a visible skip.</li>
+            <li>Progress is visible and focus is announced on change.</li>
+            <li>Success names the next action: create the first invoice.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p
+        class="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900"
+      >
+        <span class="font-semibold">Exercise:</span> write the job statement, cut
+        the naive flow to five steps, and rebuild it as a grayscale HTML wireframe
+        with Back, Skip, and an <code class="font-mono text-xs">aria-live</code>
+        step announcement. Test it at 320px.
+      </p>
+    </main>
+
+    <div
+      class="fixed bottom-3 right-3 rounded-full border border-neutral-200 bg-white/90 px-2.5 py-1 font-mono text-[10px] text-neutral-500 shadow-sm backdrop-blur"
+      aria-hidden="true"
+    >
+      <span id="viewport-width">0</span>px
+    </div>
+
+    <script>
+      (function () {
+        const KEY = "uiux-variant-19";
+        const buttons = document.querySelectorAll("[data-variant]");
+        const panels = document.querySelectorAll("[data-panel]");
+
+        function setVariant(variant) {
+          panels.forEach((panel) => {
+            panel.hidden = panel.dataset.panel !== variant;
+          });
+          buttons.forEach((button) => {
+            const active = button.dataset.variant === variant;
+            button.setAttribute("aria-pressed", String(active));
+            button.classList.toggle("bg-white", active);
+            button.classList.toggle("text-neutral-900", active);
+            button.classList.toggle("shadow-sm", active);
+            button.classList.toggle("text-neutral-500", !active);
+          });
+          localStorage.setItem(KEY, variant);
+          if (variant === "refined") window.__flowRender?.();
+        }
+
+        buttons.forEach((button) => {
+          button.addEventListener("click", () =>
+            setVariant(button.dataset.variant),
+          );
+        });
+        const requested = new URLSearchParams(location.search).get("variant");
+        setVariant(requested || localStorage.getItem(KEY) || "naive");
+
+        const chip = document.getElementById("viewport-width");
+        function updateWidth() {
+          chip.textContent = window.innerWidth;
+        }
+        updateWidth();
+        window.addEventListener("resize", updateWidth);
+      })();
+
+      /* ---------- the five-step wireframe flow ---------- */
+      (function () {
+        const back = document.getElementById("flow-back");
+        const progress = document.getElementById("flow-progress");
+        const count = document.getElementById("flow-count");
+        const status = document.getElementById("flow-status");
+        const workspace = document.getElementById("flow-workspace");
+        const sections = Array.from(document.querySelectorAll("[data-flow-step]"));
+        if (!back || !sections.length) return;
+
+        const titles = [
+          "Welcome",
+          "Name your workspace",
+          "What do you mostly do",
+          "Invite your team",
+          "You're set up",
+        ];
+        let step = 0;
+
+        // build the progress segments
+        sections.forEach(() => {
+          const segment = document.createElement("span");
+          segment.className = "h-1 w-6 rounded-full bg-border";
+          progress.appendChild(segment);
+        });
+        const segments = Array.from(progress.children);
+
+        function render(moveFocus = true) {
+          sections.forEach((section, index) => {
+            section.hidden = index !== step;
+          });
+
+          segments.forEach((segment, index) => {
+            segment.className =
+              "h-1 w-6 rounded-full " +
+              (index === step
+                ? "bg-neutral-900"
+                : index < step
+                  ? "bg-neutral-400"
+                  : "bg-border");
+          });
+
+          back.disabled = step === 0;
+          count.textContent = `${step + 1} / 5`;
+          status.textContent = `Step ${step + 1} of 5: ${titles[step]}`;
+
+          if (step === 4) {
+            const role =
+              document.querySelector('input[name="flow-role"]:checked')?.value ||
+              "Design";
+            document.querySelector("[data-summary-workspace]").textContent =
+              workspace.value.trim() || "Untitled workspace";
+            document.querySelector("[data-summary-role]").textContent = role;
+          }
+
+          if (moveFocus) sections[step].focus({ preventScroll: true });
+        }
+
+        document.querySelectorAll("[data-flow-next]").forEach((button) => {
+          button.addEventListener("click", () => {
+            if (step < 4) {
+              step += 1;
+              render();
+            }
+          });
+        });
+
+        document.querySelectorAll("[data-flow-restart]").forEach((button) => {
+          button.addEventListener("click", () => {
+            step = 0;
+            render();
+          });
+        });
+
+        back.addEventListener("click", () => {
+          if (step > 0) {
+            step -= 1;
+            render();
+          }
+        });
+
+        document.querySelectorAll("[data-flow-finish]").forEach((button) => {
+          button.addEventListener("click", () => {
+            document.getElementById("flow-finish-note").classList.remove("hidden");
+            button.textContent = "Invoice editor opened";
+            button.disabled = true;
+            button.classList.add("opacity-60", "cursor-not-allowed");
+          });
+        });
+
+        window.__flowRender = () => render(false);
+        render(false);
+      })();
+    </script>
+  </body>
+</html>

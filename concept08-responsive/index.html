@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>08 · Responsive — UI/UX in code</title>
+    <link rel="stylesheet" href="../dist/tailwind.css" />
+  </head>
+
+  <body class="min-h-dvh bg-neutral-100 text-neutral-900 antialiased">
+    <header
+      class="sticky top-0 z-40 border-b border-neutral-200 bg-white/85 backdrop-blur"
+    >
+      <div
+        class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3"
+      >
+        <a
+          href="../index.html"
+          class="text-sm text-neutral-500 transition-colors hover:text-neutral-900"
+          >← Course map</a
+        >
+        <span class="hidden text-neutral-300 sm:inline">/</span>
+        <span class="font-mono text-xs text-neutral-400">08</span>
+        <h1 class="text-sm font-semibold">Responsive</h1>
+
+        <div class="ml-auto flex items-center gap-2">
+          <div
+            class="flex rounded-lg bg-neutral-100 p-0.5"
+            role="group"
+            aria-label="Switch between the naive and refined version"
+          >
+            <button
+              type="button"
+              data-variant="naive"
+              aria-pressed="true"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Naive
+            </button>
+            <button
+              type="button"
+              data-variant="refined"
+              aria-pressed="false"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Refined
+            </button>
+          </div>
+          <a
+            href="README.md"
+            class="hidden rounded-md border border-neutral-200 px-2.5 py-1.5 text-xs text-neutral-500 transition-colors hover:border-neutral-300 hover:text-neutral-900 sm:inline-block"
+            >Notes</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-4 py-8">
+      <p class="max-w-2xl text-sm leading-relaxed text-neutral-500">
+        A landing page at two levels of maturity. Naive is a fixed 1100px canvas
+        with 24px buttons and three permanent columns. Refined is mobile-first:
+        fluid headline, stacked actions, 1 → 2 → 3 cards. Watch the breakpoint
+        chip as you resize.
+      </p>
+
+      <div
+        class="mt-4 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm"
+      >
+        <!-- ================= NAIVE ================= -->
+        <section data-panel="naive" aria-label="Naive version" class="bg-white">
+          <div class="w-[1100px] p-2">
+            <div class="flex items-center justify-between bg-gray-100 p-1">
+              <span class="text-sm font-bold">Ledgerly</span>
+              <div class="flex gap-4 text-xs text-gray-600">
+                <a href="#">Product</a>
+                <a href="#">Pricing</a>
+                <a href="#">Docs</a>
+                <a href="#">Blog</a>
+                <a href="#">Login</a>
+              </div>
+              <button
+                type="button"
+                class="h-6 bg-blue-600 px-2 text-xs text-white"
+              >
+                Start free
+              </button>
+            </div>
+
+            <div class="mt-2 flex gap-2">
+              <div class="w-1/2">
+                <p class="text-xs text-purple-500">FREELANCE FINANCE</p>
+                <h2 class="mt-1 text-5xl font-bold leading-none">
+                  Know exactly what you earned this month.
+                </h2>
+                <p class="mt-2 text-xs text-gray-500">
+                  Ledgerly turns scattered invoices and receipts into one clear
+                  number. Stop guessing. Start planning. Built for freelancers
+                  who would rather be working than reconciling.
+                </p>
+                <div class="mt-2 flex gap-1">
+                  <button
+                    type="button"
+                    class="h-6 bg-neutral-900 px-2 text-xs text-white"
+                  >
+                    Start free
+                  </button>
+                  <button type="button" class="h-6 border border-gray-400 px-2 text-xs">
+                    See how it works
+                  </button>
+                </div>
+              </div>
+
+              <div class="h-64 w-1/2 bg-gray-200 p-2 text-xs text-gray-500">
+                product screenshot (fixed 550 × 256)
+              </div>
+            </div>
+
+            <div class="mt-2 grid grid-cols-3 gap-1">
+              <div class="border border-gray-300 p-2">
+                <p class="text-xs font-bold">Invoices</p>
+                <p class="mt-1 text-xs text-gray-500">
+                  Send, track, and chase payment without leaving the app.
+                </p>
+              </div>
+              <div class="border border-gray-300 p-2">
+                <p class="text-xs font-bold">Reports</p>
+                <p class="mt-1 text-xs text-gray-500">
+                  A quarterly view you can actually read.
+                </p>
+              </div>
+              <div class="border border-gray-300 p-2">
+                <p class="text-xs font-bold">Taxes</p>
+                <p class="mt-1 text-xs text-gray-500">
+                  Estimates that update as you invoice.
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-2">
+              <p class="text-xs font-bold">Compare plans</p>
+              <table class="mt-1 min-w-[60rem] border-collapse border border-gray-300 text-xs">
+                <thead class="bg-gray-100">
+                  <tr>
+                    <th class="border border-gray-300 p-1 text-left">Feature</th>
+                    <th class="border border-gray-300 p-1 text-left">Starter</th>
+                    <th class="border border-gray-300 p-1 text-left">Studio</th>
+                    <th class="border border-gray-300 p-1 text-left">Agency</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="border border-gray-300 p-1">Invoices per month</td>
+                    <td class="border border-gray-300 p-1">3</td>
+                    <td class="border border-gray-300 p-1">Unlimited</td>
+                    <td class="border border-gray-300 p-1">Unlimited</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= REFINED ================= -->
+        <section data-panel="refined" aria-label="Refined version" hidden>
+          <div class="bg-white">
+            <header class="border-b border-neutral-200 px-4 sm:px-6">
+              <div class="mx-auto flex max-w-4xl items-center gap-4 py-3">
+                <a href="#" class="flex shrink-0 items-center gap-2 text-sm font-semibold">
+                  <span class="size-5 rounded bg-neutral-900"></span>
+                  Ledgerly
+                </a>
+
+                <nav class="hidden items-center gap-1 md:flex" aria-label="Main">
+                  <a href="#" class="rounded-md px-2.5 py-1.5 text-sm text-neutral-600 hover:bg-neutral-100">Product</a>
+                  <a href="#" class="rounded-md px-2.5 py-1.5 text-sm text-neutral-600 hover:bg-neutral-100">Pricing</a>
+                  <a href="#" class="rounded-md px-2.5 py-1.5 text-sm text-neutral-600 hover:bg-neutral-100">Docs</a>
+                </nav>
+
+                <div class="ml-auto flex items-center gap-2">
+                  <span
+                    id="bp-chip"
+                    class="inline-block rounded-full border border-neutral-200 bg-neutral-50 px-2.5 py-1 font-mono text-[10px] text-neutral-500"
+                    >base</span
+                  >
+                  <a
+                    href="#"
+                    class="rounded-lg bg-neutral-900 px-3.5 py-2 text-sm font-semibold text-white"
+                    >Start free</a
+                  >
+                </div>
+              </div>
+            </header>
+
+            <div class="px-4 sm:px-6">
+              <div class="mx-auto max-w-4xl py-[clamp(2.5rem,7vw,5rem)]">
+                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-600">
+                  Freelance finance
+                </p>
+
+                <h2
+                  class="mt-3 text-balance text-[clamp(2rem,6vw,3.75rem)] font-semibold leading-[1.05] tracking-tight text-neutral-900"
+                >
+                  Know exactly what you earned this month.
+                </h2>
+
+                <p class="mt-4 max-w-xl text-lg leading-relaxed text-neutral-600">
+                  Ledgerly turns scattered invoices and receipts into one clear
+                  number — so you can stop guessing and start planning.
+                </p>
+
+                <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+                  <a
+                    href="#"
+                    class="rounded-lg bg-neutral-900 px-6 py-3 text-center text-sm font-semibold text-white"
+                    >Start free</a
+                  >
+                  <a
+                    href="#"
+                    class="rounded-lg border border-neutral-300 px-6 py-3 text-center text-sm font-semibold text-neutral-800"
+                    >See how it works</a
+                  >
+                </div>
+
+                <div
+                  class="mt-10 flex aspect-video items-center justify-center rounded-xl bg-gradient-to-br from-indigo-50 to-neutral-100 text-xs text-neutral-400"
+                >
+                  product screenshot · 16:9 · fluid
+                </div>
+              </div>
+
+              <div class="mx-auto grid max-w-4xl grid-cols-1 gap-4 pb-12 sm:grid-cols-2 lg:grid-cols-3">
+                <article class="rounded-xl border border-neutral-200 p-5">
+                  <h3 class="text-sm font-semibold text-neutral-900">Invoices</h3>
+                  <p class="mt-1 text-sm leading-relaxed text-neutral-600">
+                    Send, track, and chase payment without leaving the app.
+                  </p>
+                </article>
+                <article class="rounded-xl border border-neutral-200 p-5">
+                  <h3 class="text-sm font-semibold text-neutral-900">Reports</h3>
+                  <p class="mt-1 text-sm leading-relaxed text-neutral-600">
+                    A quarterly view you can actually read.
+                  </p>
+                </article>
+                <article class="rounded-xl border border-neutral-200 p-5">
+                  <h3 class="text-sm font-semibold text-neutral-900">Taxes</h3>
+                  <p class="mt-1 text-sm leading-relaxed text-neutral-600">
+                    Estimates that update as you invoice.
+                  </p>
+                </article>
+              </div>
+
+              <div class="mx-auto max-w-4xl pb-12">
+                <h3 class="text-sm font-semibold text-neutral-900">Compare plans</h3>
+                <div class="mt-3 overflow-x-auto rounded-xl border border-neutral-200">
+                  <table class="w-full min-w-[36rem] text-left text-sm">
+                    <thead class="bg-neutral-50 text-xs uppercase tracking-wider text-neutral-500">
+                      <tr>
+                        <th class="px-4 py-2.5 font-medium">Feature</th>
+                        <th class="px-4 py-2.5 font-medium">Starter</th>
+                        <th class="px-4 py-2.5 font-medium">Studio</th>
+                        <th class="px-4 py-2.5 font-medium">Agency</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-neutral-200">
+                      <tr>
+                        <td class="px-4 py-2.5 text-neutral-700">Invoices per month</td>
+                        <td class="px-4 py-2.5 text-neutral-700">3</td>
+                        <td class="px-4 py-2.5 font-medium text-neutral-900">Unlimited</td>
+                        <td class="px-4 py-2.5 text-neutral-700">Unlimited</td>
+                      </tr>
+                      <tr>
+                        <td class="px-4 py-2.5 text-neutral-700">Clients</td>
+                        <td class="px-4 py-2.5 text-neutral-700">1</td>
+                        <td class="px-4 py-2.5 font-medium text-neutral-900">Unlimited</td>
+                        <td class="px-4 py-2.5 text-neutral-700">Unlimited</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="mt-2 text-xs text-neutral-400">
+                  Scrolls horizontally on narrow screens — comparison stays intact.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= ANNOTATIONS ================= -->
+      <div class="mt-8 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <h2 class="text-sm font-semibold text-neutral-900">Naive failures</h2>
+          <ul class="mt-3 space-y-2 text-sm leading-relaxed text-neutral-600">
+            <li><code class="font-mono text-xs">w-[1100px]</code> guarantees horizontal scroll below 1100px.</li>
+            <li>Three columns at every width; cards become unreadable slivers.</li>
+            <li>24px-tall buttons fail touch target minimums.</li>
+            <li>Fixed <code class="font-mono text-xs">text-5xl</code> headline overflows small screens.</li>
+            <li>A 60rem table with no scroll wrapper is clipped.</li>
+            <li>No base/mobile styles at all — desktop is the default.</li>
+          </ul>
+        </div>
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <h2 class="text-sm font-semibold text-neutral-900">Refined moves</h2>
+          <ul class="mt-3 space-y-2 text-sm leading-relaxed text-neutral-600">
+            <li>Base styles are mobile; <code class="font-mono text-xs">sm:</code>/<code class="font-mono text-xs">md:</code> only add.</li>
+            <li>Headline: <code class="font-mono text-xs">clamp(2rem, 6vw, 3.75rem)</code>.</li>
+            <li>Cards: 1 → 2 → 3, driven by available width.</li>
+            <li>CTAs stack full-width, then go inline at <code class="font-mono text-xs">sm</code>.</li>
+            <li>Table scrolls inside a bordered container.</li>
+            <li>Section padding is fluid but bounded (2.5rem–5rem).</li>
+          </ul>
+        </div>
+      </div>
+
+      <p
+        class="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900"
+      >
+        <span class="font-semibold">Exercise:</span> resize to 320px and list every
+        naive failure. Rebuild so it works at 320, 768, and 1440 with no horizontal
+        scroll. Then test at 200% zoom.
+      </p>
+    </main>
+
+    <div
+      class="fixed bottom-3 right-3 rounded-full border border-neutral-200 bg-white/90 px-2.5 py-1 font-mono text-[10px] text-neutral-500 shadow-sm backdrop-blur"
+      aria-hidden="true"
+    >
+      <span id="viewport-width">0</span>px
+    </div>
+
+    <script>
+      (function () {
+        const KEY = "uiux-variant-08";
+        const buttons = document.querySelectorAll("[data-variant]");
+        const panels = document.querySelectorAll("[data-panel]");
+
+        function setVariant(variant) {
+          panels.forEach((panel) => {
+            panel.hidden = panel.dataset.panel !== variant;
+          });
+          buttons.forEach((button) => {
+            const active = button.dataset.variant === variant;
+            button.setAttribute("aria-pressed", String(active));
+            button.classList.toggle("bg-white", active);
+            button.classList.toggle("text-neutral-900", active);
+            button.classList.toggle("shadow-sm", active);
+            button.classList.toggle("text-neutral-500", !active);
+          });
+          localStorage.setItem(KEY, variant);
+        }
+
+        buttons.forEach((button) => {
+          button.addEventListener("click", () =>
+            setVariant(button.dataset.variant),
+          );
+        });
+        const requested = new URLSearchParams(location.search).get("variant");
+        setVariant(requested || localStorage.getItem(KEY) || "naive");
+
+        const chip = document.getElementById("viewport-width");
+        const bpChip = document.getElementById("bp-chip");
+
+        function breakpoint(width) {
+          if (width >= 1536) return "2xl";
+          if (width >= 1280) return "xl";
+          if (width >= 1024) return "lg";
+          if (width >= 768) return "md";
+          if (width >= 640) return "sm";
+          return "base";
+        }
+
+        function updateWidth() {
+          chip.textContent = window.innerWidth;
+          if (bpChip) {
+            bpChip.textContent = breakpoint(window.innerWidth) + " · " + window.innerWidth + "px";
+          }
+        }
+        updateWidth();
+        window.addEventListener("resize", updateWidth);
+      })();
+    </script>
+  </body>
+</html>

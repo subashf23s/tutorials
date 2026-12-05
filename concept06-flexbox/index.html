@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>06 · Flexbox — UI/UX in code</title>
+    <link rel="stylesheet" href="../dist/tailwind.css" />
+  </head>
+
+  <body class="min-h-dvh bg-neutral-100 text-neutral-900 antialiased">
+    <header
+      class="sticky top-0 z-40 border-b border-neutral-200 bg-white/85 backdrop-blur"
+    >
+      <div
+        class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3"
+      >
+        <a
+          href="../index.html"
+          class="text-sm text-neutral-500 transition-colors hover:text-neutral-900"
+          >← Course map</a
+        >
+        <span class="hidden text-neutral-300 sm:inline">/</span>
+        <span class="font-mono text-xs text-neutral-400">06</span>
+        <h1 class="text-sm font-semibold">Flexbox</h1>
+
+        <div class="ml-auto flex items-center gap-2">
+          <div
+            class="flex rounded-lg bg-neutral-100 p-0.5"
+            role="group"
+            aria-label="Switch between the naive and refined version"
+          >
+            <button
+              type="button"
+              data-variant="naive"
+              aria-pressed="true"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Naive
+            </button>
+            <button
+              type="button"
+              data-variant="refined"
+              aria-pressed="false"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Refined
+            </button>
+          </div>
+          <a
+            href="README.md"
+            class="hidden rounded-md border border-neutral-200 px-2.5 py-1.5 text-xs text-neutral-500 transition-colors hover:border-neutral-300 hover:text-neutral-900 sm:inline-block"
+            >Notes</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-4 py-8">
+      <p class="max-w-2xl text-sm leading-relaxed text-neutral-500">
+        Same top bar, same inbox rows. Naive uses one
+        <code class="rounded bg-neutral-200/60 px-1 font-mono text-xs">justify-between</code>
+        across three groups and lets long text push everything sideways. Refined
+        uses explicit groups, <code class="rounded bg-neutral-200/60 px-1 font-mono text-xs">min-w-0</code>,
+        and <code class="rounded bg-neutral-200/60 px-1 font-mono text-xs">shrink-0</code>.
+        Narrow the window to 320px.
+      </p>
+
+      <div
+        class="mt-4 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm"
+      >
+        <!-- ================= NAIVE ================= -->
+        <section data-panel="naive" aria-label="Naive version" class="bg-white">
+          <div
+            class="flex items-center justify-between gap-1 border-b border-gray-300 px-2 py-1"
+          >
+            <span class="shrink-0 text-sm font-bold">Ledgerly</span>
+
+            <div class="flex gap-1 text-xs text-gray-600">
+              <a href="#" class="whitespace-nowrap">Invoices</a>
+              <a href="#" class="whitespace-nowrap">Clients</a>
+              <a href="#" class="whitespace-nowrap">Reports</a>
+              <a href="#" class="whitespace-nowrap">Taxes</a>
+              <a href="#" class="whitespace-nowrap">Settings</a>
+            </div>
+
+            <div class="flex gap-1">
+              <input
+                class="w-44 border border-gray-400 px-1 text-xs"
+                placeholder="Search invoices and clients"
+              />
+              <div class="size-6 rounded-full bg-gray-400"></div>
+            </div>
+          </div>
+
+          <div class="px-1">
+            <div class="flex items-center gap-1 border-b border-gray-200 py-1">
+              <div class="size-6 rounded-full bg-gray-300"></div>
+              <p class="whitespace-nowrap text-xs">
+                Invoice #1042 — Northwind Trading Company, quarterly retainer
+                agreement and additional scope
+              </p>
+              <span class="text-xs text-gray-400">2d</span>
+            </div>
+
+            <div class="flex items-center gap-1 border-b border-gray-200 py-1">
+              <div class="size-6 rounded-full bg-gray-300"></div>
+              <p class="whitespace-nowrap text-xs">
+                Payment received — Aurora Creative, brand refresh phase two
+              </p>
+              <span class="text-xs text-gray-400">5d</span>
+            </div>
+
+            <div class="flex items-center gap-1 py-1">
+              <div class="size-6 rounded-full bg-gray-300"></div>
+              <p class="whitespace-nowrap text-xs">
+                Overdue — Meridian Labs, invoice #1031, second reminder sent
+              </p>
+              <span class="text-xs text-gray-400">2w</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= REFINED ================= -->
+        <section data-panel="refined" aria-label="Refined version" hidden>
+          <div class="bg-white">
+            <!-- top bar -->
+            <div
+              class="flex items-center gap-4 border-b border-neutral-200 px-4 py-3"
+            >
+              <a href="#" class="flex shrink-0 items-center gap-2 font-semibold">
+                <span class="size-6 rounded bg-neutral-900"></span>
+                Ledgerly
+              </a>
+
+              <!-- shrinks, then scrolls; never pushes actions off-screen -->
+              <nav
+                class="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto"
+                aria-label="Main"
+              >
+                <a
+                  href="#"
+                  class="shrink-0 rounded-md bg-neutral-100 px-2.5 py-1.5 text-sm font-medium whitespace-nowrap text-neutral-900"
+                  >Invoices</a
+                >
+                <a
+                  href="#"
+                  class="shrink-0 rounded-md px-2.5 py-1.5 text-sm whitespace-nowrap text-neutral-600 hover:bg-neutral-100"
+                  >Clients</a
+                >
+                <a
+                  href="#"
+                  class="shrink-0 rounded-md px-2.5 py-1.5 text-sm whitespace-nowrap text-neutral-600 hover:bg-neutral-100"
+                  >Reports</a
+                >
+                <a
+                  href="#"
+                  class="shrink-0 rounded-md px-2.5 py-1.5 text-sm whitespace-nowrap text-neutral-600 hover:bg-neutral-100"
+                  >Taxes</a
+                >
+                <a
+                  href="#"
+                  class="shrink-0 rounded-md px-2.5 py-1.5 text-sm whitespace-nowrap text-neutral-600 hover:bg-neutral-100"
+                  >Settings</a
+                >
+              </nav>
+
+              <div class="flex shrink-0 items-center gap-2">
+                <button
+                  type="button"
+                  aria-label="Search"
+                  class="flex size-9 items-center justify-center rounded-md border border-neutral-300 text-neutral-600 transition-colors hover:bg-neutral-100"
+                >
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    class="size-4"
+                  >
+                    <circle cx="11" cy="11" r="6" />
+                    <path d="m16 16 4 4" stroke-linecap="round" />
+                  </svg>
+                </button>
+                <div
+                  class="grid size-8 shrink-0 place-items-center rounded-full bg-neutral-900 text-xs font-semibold text-white"
+                  aria-hidden="true"
+                >
+                  S
+                </div>
+              </div>
+            </div>
+
+            <!-- list toolbar: two explicit groups -->
+            <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-4">
+              <div class="flex items-center gap-2">
+                <h2 class="text-base font-semibold">Invoices</h2>
+                <span
+                  class="rounded-full bg-neutral-100 px-2 py-0.5 text-xs font-medium text-neutral-600"
+                  >12 open</span
+                >
+              </div>
+              <button
+                type="button"
+                class="shrink-0 rounded-lg bg-neutral-900 px-3 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-neutral-700"
+              >
+                New invoice
+              </button>
+            </div>
+
+            <!-- media objects -->
+            <ul class="divide-y divide-neutral-100 border-t border-neutral-200">
+              <li>
+                <a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-50">
+                  <div
+                    class="grid size-9 shrink-0 place-items-center rounded-full bg-indigo-100 text-xs font-semibold text-indigo-700"
+                    aria-hidden="true"
+                  >
+                    NW
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <p class="truncate text-sm font-medium text-neutral-900">
+                      Northwind Trading Company
+                    </p>
+                    <p class="truncate text-sm text-neutral-500">
+                      Invoice #1042 · quarterly retainer agreement and additional
+                      scope
+                    </p>
+                  </div>
+                  <div class="shrink-0 text-right">
+                    <p class="text-sm font-medium tabular-nums text-neutral-900">$4,200</p>
+                    <p class="text-xs text-neutral-400">2d ago</p>
+                  </div>
+                </a>
+              </li>
+
+              <li>
+                <a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-50">
+                  <div
+                    class="grid size-9 shrink-0 place-items-center rounded-full bg-emerald-100 text-xs font-semibold text-emerald-700"
+                    aria-hidden="true"
+                  >
+                    AC
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <p class="truncate text-sm font-medium text-neutral-900">
+                      Aurora Creative
+                    </p>
+                    <p class="truncate text-sm text-neutral-500">
+                      Payment received · thank you
+                    </p>
+                  </div>
+                  <div class="shrink-0 text-right">
+                    <p class="text-sm font-medium tabular-nums text-neutral-900">$980</p>
+                    <p class="text-xs text-neutral-400">5d ago</p>
+                  </div>
+                </a>
+              </li>
+
+              <li>
+                <a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-50">
+                  <div
+                    class="grid size-9 shrink-0 place-items-center rounded-full bg-neutral-200 text-xs font-semibold text-neutral-700"
+                    aria-hidden="true"
+                  >
+                    KS
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <p class="truncate text-sm font-medium text-neutral-900">
+                      Kestrel Studio
+                    </p>
+                    <p class="truncate text-sm text-neutral-500">
+                      Invoice #1039 · brand refresh, phase two
+                    </p>
+                  </div>
+                  <div class="shrink-0 text-right">
+                    <p class="text-sm font-medium tabular-nums text-neutral-900">$7,500</p>
+                    <p class="text-xs text-neutral-400">1w ago</p>
+                  </div>
+                </a>
+              </li>
+
+              <li>
+                <a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-neutral-50">
+                  <div
+                    class="grid size-9 shrink-0 place-items-center rounded-full bg-red-100 text-xs font-semibold text-red-700"
+                    aria-hidden="true"
+                  >
+                    ML
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <p class="truncate text-sm font-medium text-neutral-900">
+                      Meridian Labs
+                    </p>
+                    <p class="truncate text-sm text-neutral-500">
+                      Overdue · invoice #1031, second reminder sent
+                    </p>
+                  </div>
+                  <div class="shrink-0 text-right">
+                    <p class="text-sm font-medium tabular-nums text-red-600">$2,150</p>
+                    <p class="text-xs text-neutral-400">2w ago</p>
+                  </div>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= ANNOTATIONS ================= -->
+      <div class="mt-8 grid gap-4 sm:grid-cols-3">
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <p class="font-mono text-xs text-neutral-500">min-w-0</p>
+          <p class="mt-1 text-sm font-medium text-neutral-900">Makes truncate work</p>
+          <p class="mt-1 text-xs leading-relaxed text-neutral-500">
+            Flex children default to <code class="font-mono">min-width:auto</code>,
+            so long words refuse to shrink. Remove the floor and the text can
+            ellipsize.
+          </p>
+        </div>
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <p class="font-mono text-xs text-neutral-500">shrink-0</p>
+          <p class="mt-1 text-sm font-medium text-neutral-900">Protects fixed content</p>
+          <p class="mt-1 text-xs leading-relaxed text-neutral-500">
+            Avatars, icons, timestamps, and brand marks should never squash.
+            Everything else is allowed to give.
+          </p>
+        </div>
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <p class="font-mono text-xs text-neutral-500">gap</p>
+          <p class="mt-1 text-sm font-medium text-neutral-900">One value per row</p>
+          <p class="mt-1 text-xs leading-relaxed text-neutral-500">
+            Margins on children need exceptions and break on wrap. A single gap
+            on the parent is the whole spacing system.
+          </p>
+        </div>
+      </div>
+
+      <p
+        class="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900"
+      >
+        <span class="font-semibold">Exercise:</span> make the naive top bar work at
+        320px without a hamburger — brand visible, all five items reachable, search
+        and avatar on screen. Then rebuild one row so the subject truncates but the
+        timestamp never moves.
+      </p>
+    </main>
+
+    <div
+      class="fixed bottom-3 right-3 rounded-full border border-neutral-200 bg-white/90 px-2.5 py-1 font-mono text-[10px] text-neutral-500 shadow-sm backdrop-blur"
+      aria-hidden="true"
+    >
+      <span id="viewport-width">0</span>px
+    </div>
+
+    <script>
+      (function () {
+        const KEY = "uiux-variant-06";
+        const buttons = document.querySelectorAll("[data-variant]");
+        const panels = document.querySelectorAll("[data-panel]");
+
+        function setVariant(variant) {
+          panels.forEach((panel) => {
+            panel.hidden = panel.dataset.panel !== variant;
+          });
+          buttons.forEach((button) => {
+            const active = button.dataset.variant === variant;
+            button.setAttribute("aria-pressed", String(active));
+            button.classList.toggle("bg-white", active);
+            button.classList.toggle("text-neutral-900", active);
+            button.classList.toggle("shadow-sm", active);
+            button.classList.toggle("text-neutral-500", !active);
+          });
+          localStorage.setItem(KEY, variant);
+        }
+
+        buttons.forEach((button) => {
+          button.addEventListener("click", () =>
+            setVariant(button.dataset.variant),
+          );
+        });
+        const requested = new URLSearchParams(location.search).get("variant");
+        setVariant(requested || localStorage.getItem(KEY) || "naive");
+
+        const chip = document.getElementById("viewport-width");
+        function updateWidth() {
+          chip.textContent = window.innerWidth;
+        }
+        updateWidth();
+        window.addEventListener("resize", updateWidth);
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>15 · Component variants — UI/UX in code</title>
+    <link rel="stylesheet" href="../dist/tailwind.css" />
+  </head>
+
+  <body class="min-h-dvh bg-neutral-100 text-neutral-900 antialiased">
+    <header
+      class="sticky top-0 z-40 border-b border-neutral-200 bg-white/85 backdrop-blur"
+    >
+      <div
+        class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3"
+      >
+        <a
+          href="../index.html"
+          class="text-sm text-neutral-500 transition-colors hover:text-neutral-900"
+          >← Course map</a
+        >
+        <span class="hidden text-neutral-300 sm:inline">/</span>
+        <span class="font-mono text-xs text-neutral-400">15</span>
+        <h1 class="text-sm font-semibold">Component variants</h1>
+
+        <div class="ml-auto flex items-center gap-2">
+          <div
+            class="flex rounded-lg bg-neutral-100 p-0.5"
+            role="group"
+            aria-label="Switch between the naive and refined version"
+          >
+            <button
+              type="button"
+              data-variant="naive"
+              aria-pressed="true"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Naive
+            </button>
+            <button
+              type="button"
+              data-variant="refined"
+              aria-pressed="false"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Refined
+            </button>
+          </div>
+          <a
+            href="README.md"
+            class="hidden rounded-md border border-neutral-200 px-2.5 py-1.5 text-xs text-neutral-500 transition-colors hover:border-neutral-300 hover:text-neutral-900 sm:inline-block"
+            >Notes</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-4 py-8">
+      <p class="max-w-2xl text-sm leading-relaxed text-neutral-500">
+        Twelve actions pulled from “the app.” Naive hand-built each one, so every
+        height, radius, and blue drifted. Refined defines three axes — intent,
+        size, and icon — and renders the whole gallery from one map.
+      </p>
+
+      <div
+        class="mt-4 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm"
+      >
+        <!-- ================= NAIVE ================= -->
+        <section data-panel="naive" aria-label="Naive version" class="bg-white p-4 sm:p-8">
+          <div class="mx-auto max-w-2xl">
+            <h2 class="text-base font-bold text-gray-900">Actions used across the app</h2>
+            <p class="mt-1 text-xs text-gray-500">
+              Every one was built on a different screen, by a different person, on
+              a different day.
+            </p>
+
+            <div class="mt-4 flex flex-wrap items-center gap-2">
+              <button type="button" class="rounded bg-blue-600 px-2 py-0.5 text-xs text-white">
+                Save
+              </button>
+              <button type="button" class="rounded-md bg-blue-500 px-3 py-1 text-sm text-white">
+                Save draft
+              </button>
+              <button type="button" class="rounded-full border border-gray-400 px-4 py-1.5 text-sm text-gray-700">
+                Cancel
+              </button>
+              <button type="button" class="rounded bg-red-500 px-3 py-2 text-base text-white">
+                Delete
+              </button>
+              <button type="button" class="rounded-lg bg-indigo-600 px-5 py-1 text-xs text-white">
+                Export
+              </button>
+              <button type="button" class="bg-blue-700 px-2 py-1 text-[11px] text-white">
+                Invite
+              </button>
+              <button type="button" class="rounded-xl border-2 border-blue-600 px-4 py-2 text-blue-600">
+                Retry
+              </button>
+              <button type="button" class="rounded-full bg-gradient-to-r from-violet-600 to-indigo-500 px-6 py-3 text-sm font-bold text-white">
+                Upgrade
+              </button>
+              <button type="button" class="rounded bg-green-600 px-4 py-2 text-sm text-white">
+                Done
+              </button>
+              <button type="button" class="text-lg leading-none text-gray-700" aria-label="More actions">
+                ⋯
+              </button>
+              <button type="button" class="size-6 rounded bg-gray-200 text-xs" aria-label="Close">
+                ×
+              </button>
+              <button type="button" class="p-0.5 text-xs text-gray-500" aria-label="Settings">
+                ⚙
+              </button>
+            </div>
+
+            <div class="mt-5 rounded-lg border border-dashed border-gray-300 p-4">
+              <p class="text-xs font-semibold text-gray-900">Inventory</p>
+              <ul class="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-gray-600 sm:grid-cols-3">
+                <li><span class="font-mono">6</span> heights</li>
+                <li><span class="font-mono">5</span> radii</li>
+                <li><span class="font-mono">4</span> blues</li>
+                <li><span class="font-mono">5</span> type sizes</li>
+                <li><span class="font-mono">2</span> destructive reds</li>
+                <li><span class="font-mono">3</span> targets under 24px</li>
+              </ul>
+              <p class="mt-2 text-xs leading-relaxed text-gray-500">
+                Add a “danger small” button and someone has to invent it again.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= REFINED ================= -->
+        <section data-panel="refined" aria-label="Refined version" hidden>
+          <div class="bg-white p-4 sm:p-8">
+            <div class="mx-auto max-w-2xl">
+              <h2 class="text-base font-semibold text-neutral-900">One button, three axes</h2>
+              <p class="mt-1 text-sm text-neutral-500">
+                Intent × size × icon. Everything below is composed from the same
+                base and maps.
+              </p>
+
+              <!-- playground controls -->
+              <div class="mt-5 space-y-3 rounded-xl border border-neutral-200 p-4">
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <span class="w-14 shrink-0 text-xs font-medium uppercase tracking-wider text-neutral-400">Intent</span>
+                  <div class="flex flex-wrap gap-1" role="group" aria-label="Intent">
+                    <button type="button" data-pg-intent="primary" aria-pressed="true" class="rounded-md bg-neutral-900 px-2.5 py-1 text-xs font-medium text-white">Primary</button>
+                    <button type="button" data-pg-intent="secondary" aria-pressed="false" class="rounded-md px-2.5 py-1 text-xs font-medium text-neutral-500 hover:bg-neutral-100">Secondary</button>
+                    <button type="button" data-pg-intent="ghost" aria-pressed="false" class="rounded-md px-2.5 py-1 text-xs font-medium text-neutral-500 hover:bg-neutral-100">Ghost</button>
+                    <button type="button" data-pg-intent="danger" aria-pressed="false" class="rounded-md px-2.5 py-1 text-xs font-medium text-neutral-500 hover:bg-neutral-100">Danger</button>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <span class="w-14 shrink-0 text-xs font-medium uppercase tracking-wider text-neutral-400">Size</span>
+                  <div class="flex gap-1" role="group" aria-label="Size">
+                    <button type="button" data-pg-size="sm" aria-pressed="false" class="rounded-md px-2.5 py-1 text-xs font-medium text-neutral-500 hover:bg-neutral-100">SM</button>
+                    <button type="button" data-pg-size="md" aria-pressed="true" class="rounded-md bg-neutral-900 px-2.5 py-1 text-xs font-medium text-white">MD</button>
+                    <button type="button" data-pg-size="lg" aria-pressed="false" class="rounded-md px-2.5 py-1 text-xs font-medium text-neutral-500 hover:bg-neutral-100">LG</button>
+                  </div>
+                  <button type="button" id="pg-icon-toggle" aria-pressed="false" class="ml-auto rounded-md border border-neutral-300 px-2.5 py-1 text-xs font-medium text-neutral-600 hover:bg-neutral-50">
+                    Icon: off
+                  </button>
+                </div>
+              </div>
+
+              <!-- live preview -->
+              <div class="mt-3 grid place-items-center rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-10">
+                <button type="button" id="pg-button" class="inline-flex items-center justify-center gap-2 font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed">
+                  <svg id="pg-icon" class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" hidden>
+                    <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-7.5 7.5a1 1 0 0 1-1.4 0L3.3 10.7a1 1 0 1 1 1.4-1.4l3.8 3.8 6.8-6.8a1 1 0 0 1 1.4 0Z" clip-rule="evenodd" />
+                  </svg>
+                  <span>Save changes</span>
+                </button>
+              </div>
+
+              <p class="mt-3 font-mono text-[11px] leading-relaxed text-neutral-500">
+                &lt;button <span id="pg-code" class="text-neutral-900">data-intent="primary" data-size="md"</span>&gt;
+              </p>
+
+              <!-- states: real attributes, not variants -->
+              <h3 class="mt-8 text-sm font-semibold text-neutral-900">States, not variants</h3>
+              <p class="mt-1 text-sm text-neutral-500">
+                Hover and focus come from CSS. Disabled and busy come from real
+                attributes.
+              </p>
+              <div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-5">
+                <div class="rounded-lg border border-neutral-200 p-2.5">
+                  <p class="mb-2 text-[10px] uppercase tracking-wider text-neutral-400">Default</p>
+                  <button type="button" class="rounded-control bg-brand px-3 py-2 text-xs font-semibold text-on-brand">Save</button>
+                </div>
+                <div class="rounded-lg border border-neutral-200 p-2.5">
+                  <p class="mb-2 text-[10px] uppercase tracking-wider text-neutral-400">Hover</p>
+                  <button type="button" class="rounded-control bg-brand-strong px-3 py-2 text-xs font-semibold text-on-brand">Save</button>
+                </div>
+                <div class="rounded-lg border border-neutral-200 p-2.5">
+                  <p class="mb-2 text-[10px] uppercase tracking-wider text-neutral-400">Focus</p>
+                  <button type="button" class="rounded-control bg-brand px-3 py-2 text-xs font-semibold text-on-brand outline-2 outline-offset-2 outline-brand">Save</button>
+                </div>
+                <div class="rounded-lg border border-neutral-200 p-2.5">
+                  <p class="mb-2 text-[10px] uppercase tracking-wider text-neutral-400">Busy</p>
+                  <button type="button" disabled aria-busy="true" class="inline-flex items-center gap-1.5 rounded-control bg-brand px-3 py-2 text-xs font-semibold text-on-brand">
+                    <svg class="size-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="3" class="opacity-25" />
+                      <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                    </svg>
+                    Save
+                  </button>
+                </div>
+                <div class="rounded-lg border border-neutral-200 p-2.5">
+                  <p class="mb-2 text-[10px] uppercase tracking-wider text-neutral-400">Disabled</p>
+                  <button type="button" disabled class="cursor-not-allowed rounded-control bg-brand px-3 py-2 text-xs font-semibold text-on-brand opacity-40">Save</button>
+                </div>
+              </div>
+
+              <!-- generated gallery -->
+              <div class="mt-8 flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="text-sm font-semibold text-neutral-900">The gallery</h3>
+                <span class="text-xs text-neutral-400">4 intents × 3 sizes, one map</span>
+              </div>
+              <div class="mt-3 overflow-x-auto">
+                <div id="pg-matrix" class="min-w-[30rem] space-y-2"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= ANNOTATIONS ================= -->
+      <div class="mt-8 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <h2 class="text-sm font-semibold text-neutral-900">Naive failures</h2>
+          <ul class="mt-3 space-y-2 text-sm leading-relaxed text-neutral-600">
+            <li>Six heights and five radii in twelve buttons.</li>
+            <li>Four blues; two reds — and a gradient nobody else has.</li>
+            <li>Icon targets down to ~18px, two without names.</li>
+            <li>Worst case: hover only, focus invisible, no disabled or busy.</li>
+            <li>Every new intent means inventing another button.</li>
+          </ul>
+        </div>
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <h2 class="text-sm font-semibold text-neutral-900">Refined moves</h2>
+          <ul class="mt-3 space-y-2 text-sm leading-relaxed text-neutral-600">
+            <li>Base owns layout, focus ring, and transition once.</li>
+            <li>Intent and size are orthogonal maps.</li>
+            <li>States use <code class="font-mono text-xs">:hover</code>, <code class="font-mono text-xs">:focus-visible</code>, <code class="font-mono text-xs">disabled</code>, <code class="font-mono text-xs">aria-busy</code>.</li>
+            <li>One default per axis; most call sites pass nothing.</li>
+            <li>The gallery is generated — it can't drift from production.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p
+        class="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900"
+      >
+        <span class="font-semibold">Exercise:</span> rebuild the naive twelve from
+        three axes. Then add a fourth intent without touching the size or icon
+        maps — if you can't, the abstraction is wrong.
+      </p>
+    </main>
+
+    <div
+      class="fixed bottom-3 right-3 rounded-full border border-neutral-200 bg-white/90 px-2.5 py-1 font-mono text-[10px] text-neutral-500 shadow-sm backdrop-blur"
+      aria-hidden="true"
+    >
+      <span id="viewport-width">0</span>px
+    </div>
+
+    <script>
+      (function () {
+        const KEY = "uiux-variant-15";
+        const buttons = document.querySelectorAll("[data-variant]");
+        const panels = document.querySelectorAll("[data-panel]");
+
+        function setVariant(variant) {
+          panels.forEach((panel) => {
+            panel.hidden = panel.dataset.panel !== variant;
+          });
+          buttons.forEach((button) => {
+            const active = button.dataset.variant === variant;
+            button.setAttribute("aria-pressed", String(active));
+            button.classList.toggle("bg-white", active);
+            button.classList.toggle("text-neutral-900", active);
+            button.classList.toggle("shadow-sm", active);
+            button.classList.toggle("text-neutral-500", !active);
+          });
+          localStorage.setItem(KEY, variant);
+        }
+
+        buttons.forEach((button) => {
+          button.addEventListener("click", () =>
+            setVariant(button.dataset.variant),
+          );
+        });
+        const requested = new URLSearchParams(location.search).get("variant");
+        setVariant(requested || localStorage.getItem(KEY) || "naive");
+
+        const chip = document.getElementById("viewport-width");
+        function updateWidth() {
+          chip.textContent = window.innerWidth;
+        }
+        updateWidth();
+        window.addEventListener("resize", updateWidth);
+      })();
+
+      /* ---------- the variant system ---------- */
+      (function () {
+        const preview = document.getElementById("pg-button");
+        if (!preview) return;
+
+        const base =
+          "inline-flex items-center justify-center gap-2 font-semibold transition-colors " +
+          "focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed";
+
+        const intents = {
+          primary:
+            "bg-brand text-on-brand hover:bg-brand-strong focus-visible:outline-brand",
+          secondary:
+            "border border-border-strong bg-surface text-ink hover:bg-surface-muted focus-visible:outline-brand",
+          ghost:
+            "text-ink-muted hover:bg-surface-muted hover:text-ink focus-visible:outline-brand",
+          danger:
+            "bg-danger-soft text-danger hover:bg-danger hover:text-white focus-visible:outline-danger",
+        };
+
+        const sizes = {
+          sm: "h-8 rounded-control px-3 text-xs",
+          md: "h-10 rounded-control px-4 text-sm",
+          lg: "h-12 rounded-control px-5 text-base",
+        };
+
+        const labels = {
+          primary: "Primary",
+          secondary: "Secondary",
+          ghost: "Ghost",
+          danger: "Danger",
+        };
+
+        function classesFor(intent, size) {
+          return [base, intents[intent], sizes[size]].join(" ");
+        }
+
+        let currentIntent = "primary";
+        let currentSize = "md";
+        let iconOn = false;
+
+        function renderPreview() {
+          preview.className = classesFor(currentIntent, currentSize);
+          document.getElementById("pg-icon").hidden = !iconOn;
+          document.getElementById("pg-code").textContent =
+            `data-intent="${currentIntent}" data-size="${currentSize}"`;
+        }
+
+        document.querySelectorAll("[data-pg-intent]").forEach((button) => {
+          button.addEventListener("click", () => {
+            currentIntent = button.dataset.pgIntent;
+            document.querySelectorAll("[data-pg-intent]").forEach((other) => {
+              const active = other === button;
+              other.setAttribute("aria-pressed", String(active));
+              other.classList.toggle("bg-neutral-900", active);
+              other.classList.toggle("text-white", active);
+              other.classList.toggle("text-neutral-500", !active);
+            });
+            renderPreview();
+          });
+        });
+
+        document.querySelectorAll("[data-pg-size]").forEach((button) => {
+          button.addEventListener("click", () => {
+            currentSize = button.dataset.pgSize;
+            document.querySelectorAll("[data-pg-size]").forEach((other) => {
+              const active = other === button;
+              other.setAttribute("aria-pressed", String(active));
+              other.classList.toggle("bg-neutral-900", active);
+              other.classList.toggle("text-white", active);
+              other.classList.toggle("text-neutral-500", !active);
+            });
+            renderPreview();
+          });
+        });
+
+        const iconToggle = document.getElementById("pg-icon-toggle");
+        iconToggle.addEventListener("click", () => {
+          iconOn = !iconOn;
+          iconToggle.setAttribute("aria-pressed", String(iconOn));
+          iconToggle.textContent = iconOn ? "Icon: on" : "Icon: off";
+          iconToggle.classList.toggle("border-neutral-900", iconOn);
+          iconToggle.classList.toggle("text-neutral-900", iconOn);
+          renderPreview();
+        });
+
+        /* the gallery — generated from the same maps */
+        const matrix = document.getElementById("pg-matrix");
+        matrix.innerHTML = Object.keys(intents)
+          .map((intent) => {
+            const cells = Object.keys(sizes)
+              .map(
+                (size) =>
+                  `<button type="button" class="${classesFor(intent, size)}">${labels[intent]} · ${size.toUpperCase()}</button>`,
+              )
+              .join("");
+            return `<div class="grid grid-cols-[6rem_repeat(3,minmax(0,1fr))] items-center gap-2">
+              <span class="text-xs font-medium text-neutral-500">${labels[intent]}</span>
+              ${cells}
+            </div>`;
+          })
+          .join("");
+
+        renderPreview();
+      })();
+    </script>
+  </body>
+</html>

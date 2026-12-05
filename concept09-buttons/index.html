@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>09 · Buttons — UI/UX in code</title>
+    <link rel="stylesheet" href="../dist/tailwind.css" />
+  </head>
+
+  <body class="min-h-dvh bg-neutral-100 text-neutral-900 antialiased">
+    <header
+      class="sticky top-0 z-40 border-b border-neutral-200 bg-white/85 backdrop-blur"
+    >
+      <div
+        class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3"
+      >
+        <a
+          href="../index.html"
+          class="text-sm text-neutral-500 transition-colors hover:text-neutral-900"
+          >← Course map</a
+        >
+        <span class="hidden text-neutral-300 sm:inline">/</span>
+        <span class="font-mono text-xs text-neutral-400">09</span>
+        <h1 class="text-sm font-semibold">Buttons</h1>
+
+        <div class="ml-auto flex items-center gap-2">
+          <div
+            class="flex rounded-lg bg-neutral-100 p-0.5"
+            role="group"
+            aria-label="Switch between the naive and refined version"
+          >
+            <button
+              type="button"
+              data-variant="naive"
+              aria-pressed="true"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Naive
+            </button>
+            <button
+              type="button"
+              data-variant="refined"
+              aria-pressed="false"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Refined
+            </button>
+          </div>
+          <a
+            href="README.md"
+            class="hidden rounded-md border border-neutral-200 px-2.5 py-1.5 text-xs text-neutral-500 transition-colors hover:border-neutral-300 hover:text-neutral-900 sm:inline-block"
+            >Notes</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-4 py-8">
+      <p class="max-w-2xl text-sm leading-relaxed text-neutral-500">
+        An invoice action bar. Naive gives four actions the same weight and strips
+        the focus ring. Refined ranks them, separates the destructive one, and
+        designs all seven states.
+      </p>
+
+      <div
+        class="mt-4 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm"
+      >
+        <!-- ================= NAIVE ================= -->
+        <section data-panel="naive" aria-label="Naive version" class="bg-white p-4">
+          <h2 class="text-base font-bold">Invoice #1042</h2>
+          <p class="mt-1 text-xs text-gray-500">
+            Northwind Trading Company · due 14 Dec
+          </p>
+          <p class="mt-2 text-2xl font-bold">$4,200.00</p>
+
+          <div class="mt-4 flex flex-wrap gap-1">
+            <button
+              type="button"
+              class="outline-none bg-blue-600 px-2 py-1 text-xs text-white"
+            >
+              Submit
+            </button>
+            <button type="button" class="bg-blue-600 px-2 py-1 text-xs text-white">
+              Cancel
+            </button>
+            <button type="button" class="bg-blue-600 px-2 py-1 text-xs text-white">
+              Save draft
+            </button>
+            <button type="button" class="bg-blue-600 px-2 py-1 text-xs text-white">
+              Delete
+            </button>
+          </div>
+
+          <div class="mt-2 flex flex-wrap gap-1">
+            <button
+              type="button"
+              disabled
+              class="cursor-not-allowed bg-blue-300 px-2 py-1 text-xs text-white"
+            >
+              Send to client
+            </button>
+            <button
+              type="button"
+              disabled
+              class="cursor-not-allowed bg-blue-600 px-2 py-1 text-xs text-white opacity-60"
+            >
+              Sending…
+            </button>
+          </div>
+
+          <p class="mt-3 text-xs text-gray-400">
+            Note: the first button has <code>outline-none</code>. Tab to it and you
+            will not see where you are.
+          </p>
+        </section>
+
+        <!-- ================= REFINED ================= -->
+        <section data-panel="refined" aria-label="Refined version" hidden>
+          <div class="bg-white p-4 sm:p-8">
+            <div class="mx-auto max-w-2xl">
+              <div class="rounded-xl border border-neutral-200 p-5">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <p class="text-xs font-medium uppercase tracking-wider text-neutral-400">
+                      Invoice #1042
+                    </p>
+                    <p class="mt-1 text-sm font-medium text-neutral-900">
+                      Northwind Trading Company
+                    </p>
+                  </div>
+                  <p class="text-2xl font-semibold tracking-tight tabular-nums">
+                    $4,200.00
+                  </p>
+                </div>
+                <p class="mt-3 text-sm text-neutral-500">Due 14 Dec · 9 days left</p>
+              </div>
+
+              <!-- action bar: one primary, one secondary, one ghost, destructive separated -->
+              <div class="mt-6 flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  id="send-btn"
+                  class="min-w-[9rem] rounded-lg bg-neutral-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-neutral-700 active:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 disabled:cursor-wait"
+                >
+                  Send invoice
+                </button>
+
+                <button
+                  type="button"
+                  class="rounded-lg border border-neutral-300 bg-white px-4 py-2.5 text-sm font-semibold text-neutral-800 transition-colors hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
+                >
+                  Save draft
+                </button>
+
+                <button
+                  type="button"
+                  class="rounded-lg px-4 py-2.5 text-sm font-semibold text-neutral-600 transition-colors hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
+                >
+                  Cancel
+                </button>
+
+                <div class="ml-auto">
+                  <button
+                    type="button"
+                    class="rounded-lg border border-red-200 px-4 py-2.5 text-sm font-semibold text-red-700 transition-colors hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
+                  >
+                    Delete
+                  </button>
+                </div>
+              </div>
+
+              <p class="mt-3 text-xs text-neutral-500">
+                Click “Send invoice” to see the loading state. Its width is locked,
+                so nothing shifts.
+              </p>
+
+              <!-- state gallery -->
+              <h3 class="mt-10 text-sm font-semibold text-neutral-900">
+                The seven states
+              </h3>
+              <div class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                <div class="rounded-lg border border-neutral-200 p-3">
+                  <p class="mb-2 text-[11px] uppercase tracking-wider text-neutral-400">
+                    Default
+                  </p>
+                  <span
+                    class="block rounded-lg bg-neutral-900 px-3 py-2 text-center text-sm font-semibold text-white"
+                    >Send</span
+                  >
+                </div>
+
+                <div class="rounded-lg border border-neutral-200 p-3">
+                  <p class="mb-2 text-[11px] uppercase tracking-wider text-neutral-400">
+                    Hover
+                  </p>
+                  <span
+                    class="block rounded-lg bg-neutral-700 px-3 py-2 text-center text-sm font-semibold text-white"
+                    >Send</span
+                  >
+                </div>
+
+                <div class="rounded-lg border border-neutral-200 p-3">
+                  <p class="mb-2 text-[11px] uppercase tracking-wider text-neutral-400">
+                    Active
+                  </p>
+                  <span
+                    class="block rounded-lg bg-neutral-950 px-3 py-2 text-center text-sm font-semibold text-white"
+                    >Send</span
+                  >
+                </div>
+
+                <div class="rounded-lg border border-neutral-200 p-3">
+                  <p class="mb-2 text-[11px] uppercase tracking-wider text-neutral-400">
+                    Focus
+                  </p>
+                  <span
+                    class="block rounded-lg bg-neutral-900 px-3 py-2 text-center text-sm font-semibold text-white outline-2 outline-offset-2 outline-neutral-900"
+                    >Send</span
+                  >
+                </div>
+
+                <div class="rounded-lg border border-neutral-200 p-3">
+                  <p class="mb-2 text-[11px] uppercase tracking-wider text-neutral-400">
+                    Disabled
+                  </p>
+                  <span
+                    class="block cursor-not-allowed rounded-lg bg-neutral-100 px-3 py-2 text-center text-sm font-semibold text-neutral-400"
+                    >Send</span
+                  >
+                </div>
+
+                <div class="rounded-lg border border-neutral-200 p-3">
+                  <p class="mb-2 text-[11px] uppercase tracking-wider text-neutral-400">
+                    Loading
+                  </p>
+                  <span
+                    class="flex items-center justify-center gap-2 rounded-lg bg-neutral-900 px-3 py-2 text-sm font-semibold text-white"
+                  >
+                    <svg
+                      class="size-3.5 animate-spin"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="9"
+                        stroke="currentColor"
+                        stroke-width="3"
+                        class="opacity-25"
+                      />
+                      <path
+                        d="M21 12a9 9 0 0 0-9-9"
+                        stroke="currentColor"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                    Sending…
+                  </span>
+                </div>
+
+                <div class="rounded-lg border border-neutral-200 p-3">
+                  <p class="mb-2 text-[11px] uppercase tracking-wider text-neutral-400">
+                    Selected
+                  </p>
+                  <span
+                    class="flex items-center justify-center gap-1.5 rounded-lg bg-neutral-900 px-3 py-2 text-sm font-semibold text-white"
+                  >
+                    <svg
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                      class="size-3.5"
+                      aria-hidden="true"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M16.7 5.3a1 1 0 0 1 0 1.4l-7.5 7.5a1 1 0 0 1-1.4 0L3.3 10.7a1 1 0 1 1 1.4-1.4l3.8 3.8 6.8-6.8a1 1 0 0 1 1.4 0Z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    Auto-send
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= ANNOTATIONS ================= -->
+      <div class="mt-8 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <h2 class="text-sm font-semibold text-neutral-900">Naive failures</h2>
+          <ul class="mt-3 space-y-2 text-sm leading-relaxed text-neutral-600">
+            <li>Four actions, four identical blue fills: no ranking.</li>
+            <li>~24px tall: fails the 44px touch target guidance.</li>
+            <li>Destructive sits beside primary, same styling.</li>
+            <li>Focus ring removed on the first button.</li>
+            <li>Width changes between “Send” and “Sending…”.</li>
+            <li>“Submit” names no object.</li>
+          </ul>
+        </div>
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <h2 class="text-sm font-semibold text-neutral-900">Refined moves</h2>
+          <ul class="mt-3 space-y-2 text-sm leading-relaxed text-neutral-600">
+            <li>One solid primary; secondary and ghost step down.</li>
+            <li>Destructive is pushed right, tinted red, explicit verb.</li>
+            <li>Every button is ≥44px tall with a visible focus ring.</li>
+            <li>Loading keeps its width with <code class="font-mono text-xs">min-w</code> + spinner.</li>
+            <li>Disabled is readable but clearly not actionable.</li>
+            <li>Selected uses <code class="font-mono text-xs">aria-pressed</code> + an icon, not color alone.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p
+        class="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900"
+      >
+        <span class="font-semibold">Exercise:</span> assign a level to each naive
+        button, rebuild the bar, and design all seven states. Then tab through — if
+        you can't see the ring, it's broken.
+      </p>
+    </main>
+
+    <div
+      class="fixed bottom-3 right-3 rounded-full border border-neutral-200 bg-white/90 px-2.5 py-1 font-mono text-[10px] text-neutral-500 shadow-sm backdrop-blur"
+      aria-hidden="true"
+    >
+      <span id="viewport-width">0</span>px
+    </div>
+
+    <script>
+      (function () {
+        const KEY = "uiux-variant-09";
+        const buttons = document.querySelectorAll("[data-variant]");
+        const panels = document.querySelectorAll("[data-panel]");
+
+        function setVariant(variant) {
+          panels.forEach((panel) => {
+            panel.hidden = panel.dataset.panel !== variant;
+          });
+          buttons.forEach((button) => {
+            const active = button.dataset.variant === variant;
+            button.setAttribute("aria-pressed", String(active));
+            button.classList.toggle("bg-white", active);
+            button.classList.toggle("text-neutral-900", active);
+            button.classList.toggle("shadow-sm", active);
+            button.classList.toggle("text-neutral-500", !active);
+          });
+          localStorage.setItem(KEY, variant);
+        }
+
+        buttons.forEach((button) => {
+          button.addEventListener("click", () =>
+            setVariant(button.dataset.variant),
+          );
+        });
+        const requested = new URLSearchParams(location.search).get("variant");
+        setVariant(requested || localStorage.getItem(KEY) || "naive");
+
+        const chip = document.getElementById("viewport-width");
+        function updateWidth() {
+          chip.textContent = window.innerWidth;
+        }
+        updateWidth();
+        window.addEventListener("resize", updateWidth);
+      })();
+
+      /* ---------- loading demo ---------- */
+      (function () {
+        const button = document.getElementById("send-btn");
+        if (!button) return;
+
+        button.addEventListener("click", () => {
+          if (button.disabled) return;
+          const original = button.innerHTML;
+
+          button.disabled = true;
+          button.setAttribute("aria-busy", "true");
+          button.innerHTML = `
+            <span class="inline-flex items-center justify-center gap-2">
+              <svg class="size-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="3" class="opacity-25" />
+                <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+              </svg>
+              Sending…
+            </span>`;
+
+          setTimeout(() => {
+            button.disabled = false;
+            button.removeAttribute("aria-busy");
+            button.innerHTML = original;
+          }, 1600);
+        });
+      })();
+    </script>
+  </body>
+</html>

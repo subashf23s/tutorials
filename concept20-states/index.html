@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>20 · States — UI/UX in code</title>
+    <link rel="stylesheet" href="../dist/tailwind.css" />
+  </head>
+
+  <body class="min-h-dvh bg-neutral-100 text-neutral-900 antialiased">
+    <header
+      class="sticky top-0 z-40 border-b border-neutral-200 bg-white/85 backdrop-blur"
+    >
+      <div
+        class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3"
+      >
+        <a
+          href="../index.html"
+          class="text-sm text-neutral-500 transition-colors hover:text-neutral-900"
+          >← Course map</a
+        >
+        <span class="hidden text-neutral-300 sm:inline">/</span>
+        <span class="font-mono text-xs text-neutral-400">20</span>
+        <h1 class="text-sm font-semibold">States</h1>
+
+        <div class="ml-auto flex items-center gap-2">
+          <div
+            class="flex rounded-lg bg-neutral-100 p-0.5"
+            role="group"
+            aria-label="Switch between the naive and refined version"
+          >
+            <button
+              type="button"
+              data-variant="naive"
+              aria-pressed="true"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Naive
+            </button>
+            <button
+              type="button"
+              data-variant="refined"
+              aria-pressed="false"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Refined
+            </button>
+          </div>
+          <a
+            href="README.md"
+            class="hidden rounded-md border border-neutral-200 px-2.5 py-1.5 text-xs text-neutral-500 transition-colors hover:border-neutral-300 hover:text-neutral-900 sm:inline-block"
+            >Notes</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-4 py-8">
+      <p class="max-w-2xl text-sm leading-relaxed text-neutral-500">
+        One revenue widget, six states. Naive has a happy path and two ways to
+        look broken. Refined designs empty, loading, partial, error, offline, and
+        success — each with a recovery path and a stable frame.
+      </p>
+
+      <div
+        class="mt-4 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm"
+      >
+        <!-- ================= NAIVE ================= -->
+        <section data-panel="naive" aria-label="Naive version" class="bg-white p-4 sm:p-8">
+          <div class="mx-auto max-w-2xl">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-base font-bold text-gray-900">Revenue</h2>
+              <div class="flex gap-1" role="group" aria-label="Naive widget states">
+                <button type="button" data-state="success" data-scope="naive" class="rounded border border-gray-300 px-2 py-1 text-xs">Success</button>
+                <button type="button" data-state="loading" data-scope="naive" class="rounded border border-gray-300 px-2 py-1 text-xs">Loading</button>
+                <button type="button" data-state="error" data-scope="naive" class="rounded border border-gray-300 px-2 py-1 text-xs">Error</button>
+              </div>
+            </div>
+
+            <div class="mt-4 rounded border border-gray-300">
+              <!-- success -->
+              <div data-state-panel="success" data-scope="naive" class="p-4">
+                <p class="text-xs text-gray-500">December</p>
+                <p class="mt-1 text-2xl font-bold">$24,800</p>
+                <p class="text-xs text-green-600">+12.4% vs last month</p>
+
+                <div class="mt-3 flex h-24 items-end gap-1">
+                  <div class="h-10 flex-1 bg-blue-500"></div>
+                  <div class="h-14 flex-1 bg-blue-500"></div>
+                  <div class="h-9 flex-1 bg-blue-500"></div>
+                  <div class="h-20 flex-1 bg-blue-500"></div>
+                  <div class="h-16 flex-1 bg-blue-500"></div>
+                  <div class="h-24 flex-1 bg-blue-500"></div>
+                </div>
+
+                <table class="mt-3 w-full text-left text-[11px]">
+                  <thead class="bg-gray-100 text-gray-500">
+                    <tr>
+                      <th class="p-1">Client</th>
+                      <th class="p-1 text-right">Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="border-t border-gray-200"><td class="p-1">Northwind</td><td class="p-1 text-right">$4,200</td></tr>
+                    <tr class="border-t border-gray-200"><td class="p-1">Kestrel</td><td class="p-1 text-right">$7,500</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- loading: the whole widget becomes a spinner -->
+              <div data-state-panel="loading" data-scope="naive" class="place-items-center py-10 text-center" hidden>
+                <svg class="mx-auto size-6 animate-spin text-blue-600" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="3" class="opacity-25" />
+                  <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                </svg>
+                <p class="mt-2 text-xs text-gray-500">Loading…</p>
+                <p class="mt-1 text-[10px] text-gray-400">Everything else is gone.</p>
+              </div>
+
+              <!-- error: no context, no recovery -->
+              <div data-state-panel="error" data-scope="naive" class="py-10 text-center" hidden>
+                <p class="text-sm font-bold text-red-600">Error 500</p>
+                <p class="mt-1 text-xs text-gray-500">Something went wrong.</p>
+                <button type="button" class="mt-2 text-xs text-blue-600 underline">Reload</button>
+                <p class="mt-2 text-[10px] text-gray-400">(The button does nothing.)</p>
+              </div>
+            </div>
+
+            <p class="mt-2 text-xs text-gray-400">
+              Missing: empty, partial, offline, a real retry, and any announcement
+              for assistive tech.
+            </p>
+          </div>
+        </section>
+
+        <!-- ================= REFINED ================= -->
+        <section data-panel="refined" aria-label="Refined version" hidden>
+          <div class="bg-surface-muted p-4 sm:p-8">
+            <div class="mx-auto max-w-2xl">
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h2 class="text-base font-semibold text-ink">Revenue</h2>
+                  <p class="text-xs text-ink-subtle">
+                    <span id="refined-updated" data-updated>Last updated 09:12</span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-3 flex flex-wrap gap-1" role="group" aria-label="Widget state">
+                <button type="button" data-state="success" data-scope="refined" class="rounded-control px-2.5 py-1 text-xs font-medium">Success</button>
+                <button type="button" data-state="loading" data-scope="refined" class="rounded-control px-2.5 py-1 text-xs font-medium">Loading</button>
+                <button type="button" data-state="empty" data-scope="refined" class="rounded-control px-2.5 py-1 text-xs font-medium">Empty</button>
+                <button type="button" data-state="partial" data-scope="refined" class="rounded-control px-2.5 py-1 text-xs font-medium">Partial</button>
+                <button type="button" data-state="error" data-scope="refined" class="rounded-control px-2.5 py-1 text-xs font-medium">Error</button>
+                <button type="button" data-state="offline" data-scope="refined" class="rounded-control px-2.5 py-1 text-xs font-medium">Offline</button>
+              </div>
+
+              <p id="state-status" role="status" class="sr-only"></p>
+
+              <div class="mt-3 min-h-[26rem] rounded-card border border-border bg-surface p-4 shadow-card sm:p-5">
+                <!-- ---------- success ---------- -->
+                <div data-state-panel="success" data-scope="refined">
+                  <div class="grid gap-3 sm:grid-cols-3">
+                    <div class="rounded-control bg-surface-muted p-3">
+                      <p class="text-xs text-ink-muted">Revenue</p>
+                      <p class="mt-1 text-xl font-semibold tabular-nums text-ink">$24,800</p>
+                      <p class="text-xs text-success">+12.4% vs last month</p>
+                    </div>
+                    <div class="rounded-control bg-surface-muted p-3">
+                      <p class="text-xs text-ink-muted">Outstanding</p>
+                      <p class="mt-1 text-xl font-semibold tabular-nums text-ink">$4,200</p>
+                      <p class="text-xs text-ink-subtle">1 invoice</p>
+                    </div>
+                    <div class="rounded-control bg-surface-muted p-3">
+                      <p class="text-xs text-ink-muted">Overdue</p>
+                      <p class="mt-1 text-xl font-semibold tabular-nums text-danger">$2,150</p>
+                      <p class="text-xs text-ink-subtle">29 days late</p>
+                    </div>
+                  </div>
+
+                  <div class="mt-5">
+                    <div class="flex items-baseline justify-between">
+                      <p class="text-sm font-medium text-ink">Last 6 weeks</p>
+                      <button type="button" class="text-xs font-medium text-brand hover:underline">View report</button>
+                    </div>
+                    <div class="mt-2 flex h-28 items-end gap-2" aria-hidden="true">
+                      <div class="h-10 flex-1 rounded-t bg-brand/70"></div>
+                      <div class="h-14 flex-1 rounded-t bg-brand/70"></div>
+                      <div class="h-9 flex-1 rounded-t bg-brand/70"></div>
+                      <div class="h-20 flex-1 rounded-t bg-brand/70"></div>
+                      <div class="h-16 flex-1 rounded-t bg-brand/70"></div>
+                      <div class="h-24 flex-1 rounded-t bg-brand"></div>
+                    </div>
+                    <div class="mt-1 flex gap-2 text-center text-[10px] text-ink-subtle" aria-hidden="true">
+                      <span class="flex-1">W1</span><span class="flex-1">W2</span><span class="flex-1">W3</span><span class="flex-1">W4</span><span class="flex-1">W5</span><span class="flex-1">W6</span>
+                    </div>
+                  </div>
+
+                  <ul class="mt-4 divide-y divide-border border-t border-border">
+                    <li class="flex items-center gap-3 py-2.5">
+                      <span class="grid size-8 place-items-center rounded-full bg-brand-soft text-[10px] font-semibold text-brand" aria-hidden="true">NW</span>
+                      <span class="min-w-0 flex-1 truncate text-sm text-ink">Northwind Trading</span>
+                      <span class="text-sm tabular-nums text-ink">$4,200.00</span>
+                      <span class="rounded-full bg-success-soft px-2 py-0.5 text-xs font-medium text-success">Paid</span>
+                    </li>
+                    <li class="flex items-center gap-3 py-2.5">
+                      <span class="grid size-8 place-items-center rounded-full bg-brand-soft text-[10px] font-semibold text-brand" aria-hidden="true">KS</span>
+                      <span class="min-w-0 flex-1 truncate text-sm text-ink">Kestrel Studio</span>
+                      <span class="text-sm tabular-nums text-ink">$7,500.00</span>
+                      <span class="rounded-full bg-danger-soft px-2 py-0.5 text-xs font-medium text-danger">Overdue</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- ---------- loading ---------- -->
+                <div data-state-panel="loading" data-scope="refined" aria-busy="true">
+                  <div class="grid gap-3 sm:grid-cols-3">
+                    <div class="rounded-control bg-surface-muted p-3">
+                      <div class="h-3 w-16 motion-safe:animate-pulse rounded bg-border"></div>
+                      <div class="mt-2 h-6 w-24 motion-safe:animate-pulse rounded bg-border"></div>
+                      <div class="mt-2 h-3 w-20 motion-safe:animate-pulse rounded bg-border"></div>
+                    </div>
+                    <div class="rounded-control bg-surface-muted p-3">
+                      <div class="h-3 w-20 motion-safe:animate-pulse rounded bg-border"></div>
+                      <div class="mt-2 h-6 w-20 motion-safe:animate-pulse rounded bg-border"></div>
+                      <div class="mt-2 h-3 w-16 motion-safe:animate-pulse rounded bg-border"></div>
+                    </div>
+                    <div class="rounded-control bg-surface-muted p-3">
+                      <div class="h-3 w-16 motion-safe:animate-pulse rounded bg-border"></div>
+                      <div class="mt-2 h-6 w-16 motion-safe:animate-pulse rounded bg-border"></div>
+                      <div class="mt-2 h-3 w-24 motion-safe:animate-pulse rounded bg-border"></div>
+                    </div>
+                  </div>
+
+                  <div class="mt-5 flex h-28 items-end gap-2" aria-hidden="true">
+                    <div class="h-10 flex-1 rounded-t bg-surface-muted motion-safe:animate-pulse"></div>
+                    <div class="h-14 flex-1 rounded-t bg-surface-muted motion-safe:animate-pulse"></div>
+                    <div class="h-9 flex-1 rounded-t bg-surface-muted motion-safe:animate-pulse"></div>
+                    <div class="h-20 flex-1 rounded-t bg-surface-muted motion-safe:animate-pulse"></div>
+                    <div class="h-16 flex-1 rounded-t bg-surface-muted motion-safe:animate-pulse"></div>
+                    <div class="h-24 flex-1 rounded-t bg-surface-muted motion-safe:animate-pulse"></div>
+                  </div>
+
+                  <div class="mt-4 space-y-3 border-t border-border pt-4">
+                    <div class="flex items-center gap-3">
+                      <div class="size-8 shrink-0 rounded-full bg-surface-muted motion-safe:animate-pulse"></div>
+                      <div class="h-3 flex-1 motion-safe:animate-pulse rounded bg-surface-muted"></div>
+                      <div class="h-3 w-16 motion-safe:animate-pulse rounded bg-surface-muted"></div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <div class="size-8 shrink-0 rounded-full bg-surface-muted motion-safe:animate-pulse"></div>
+                      <div class="h-3 flex-1 motion-safe:animate-pulse rounded bg-surface-muted"></div>
+                      <div class="h-3 w-16 motion-safe:animate-pulse rounded bg-surface-muted"></div>
+                    </div>
+                  </div>
+
+                  <p class="sr-only">Loading revenue. The layout will stay in place.</p>
+                </div>
+
+                <!-- ---------- empty ---------- -->
+                <div data-state-panel="empty" data-scope="refined" hidden>
+                  <div class="grid min-h-[23rem] place-items-center text-center">
+                    <div class="max-w-xs">
+                      <div class="mx-auto grid size-12 place-items-center rounded-full bg-surface-muted" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="size-6 text-ink-subtle">
+                          <path d="M4 19V5m0 14h16M8 15v-4m4 4V8m4 7v-6" stroke-linecap="round" />
+                        </svg>
+                      </div>
+                      <h3 class="mt-3 text-sm font-semibold text-ink">No revenue yet</h3>
+                      <p class="mt-1 text-sm leading-relaxed text-ink-muted">
+                        Connect Stripe or add your first invoice to see revenue
+                        here. Nothing is wrong — this is just month one.
+                      </p>
+                      <div class="mt-4 flex flex-col justify-center gap-2 sm:flex-row">
+                        <button type="button" class="rounded-control bg-brand px-4 py-2 text-sm font-semibold text-on-brand hover:bg-brand-strong">
+                          Connect Stripe
+                        </button>
+                        <button type="button" class="rounded-control border border-border-strong px-4 py-2 text-sm font-semibold text-ink hover:bg-surface-muted">
+                          Add an invoice
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ---------- partial ---------- -->
+                <div data-state-panel="partial" data-scope="refined" hidden>
+                  <div class="flex flex-wrap items-center justify-between gap-2 rounded-control border border-warning/30 bg-warning-soft px-3 py-2 text-sm text-warning">
+                    <span class="font-medium">2 of 4 sources still syncing</span>
+                    <span class="text-xs">Totals are incomplete</span>
+                  </div>
+
+                  <div class="mt-4 grid gap-3 sm:grid-cols-3">
+                    <div class="rounded-control bg-surface-muted p-3">
+                      <p class="text-xs text-ink-muted">Revenue</p>
+                      <p class="mt-1 text-xl font-semibold tabular-nums text-ink">$18,300</p>
+                      <p class="text-xs text-warning">Pending: Stripe, Xero</p>
+                    </div>
+                    <div class="rounded-control bg-surface-muted p-3">
+                      <p class="text-xs text-ink-muted">Outstanding</p>
+                      <p class="mt-1 text-xl font-semibold tabular-nums text-ink">—</p>
+                      <p class="text-xs text-ink-subtle">Waiting on 2 sources</p>
+                    </div>
+                    <div class="rounded-control bg-surface-muted p-3">
+                      <p class="text-xs text-ink-muted">Overdue</p>
+                      <p class="mt-1 text-xl font-semibold tabular-nums text-danger">$2,150</p>
+                      <p class="text-xs text-ink-subtle">From manual invoices</p>
+                    </div>
+                  </div>
+
+                  <div class="mt-5 flex h-28 items-end gap-2" aria-hidden="true">
+                    <div class="h-10 flex-1 rounded-t bg-brand/70"></div>
+                    <div class="h-14 flex-1 rounded-t bg-brand/70"></div>
+                    <div class="h-9 flex-1 rounded-t border border-dashed border-border-strong bg-surface-muted"></div>
+                    <div class="h-20 flex-1 rounded-t bg-brand/70"></div>
+                    <div class="h-16 flex-1 rounded-t border border-dashed border-border-strong bg-surface-muted"></div>
+                    <div class="h-24 flex-1 rounded-t bg-brand/70"></div>
+                  </div>
+
+                  <ul class="mt-4 divide-y divide-border border-t border-border">
+                    <li class="flex items-center gap-3 py-2.5">
+                      <span class="min-w-0 flex-1 truncate text-sm text-ink">Northwind Trading</span>
+                      <span class="text-sm tabular-nums text-ink">$4,200.00</span>
+                      <span class="rounded-full bg-warning-soft px-2 py-0.5 text-xs font-medium text-warning">Pending</span>
+                    </li>
+                    <li class="flex items-center gap-3 py-2.5">
+                      <span class="min-w-0 flex-1 truncate text-sm text-ink">Kestrel Studio</span>
+                      <span class="text-sm tabular-nums text-ink">$7,500.00</span>
+                      <span class="rounded-full bg-success-soft px-2 py-0.5 text-xs font-medium text-success">Paid</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- ---------- error ---------- -->
+                <div data-state-panel="error" data-scope="refined" hidden>
+                  <div class="grid min-h-[23rem] place-items-center">
+                    <div class="max-w-sm text-center">
+                      <div class="mx-auto grid size-12 place-items-center rounded-full bg-danger-soft text-danger" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="size-6">
+                          <path d="M12 9v4m0 4h.01M10.3 3.9 2.4 17.4A2 2 0 0 0 4.1 20h15.8a2 2 0 0 0 1.7-2.6L13.7 3.9a2 2 0 0 0-3.4 0Z" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      </div>
+                      <h3 class="mt-3 text-sm font-semibold text-ink">We couldn't load revenue</h3>
+                      <p class="mt-1 text-sm leading-relaxed text-ink-muted">
+                        The connection to Stripe timed out. Your data is safe — this
+                        is a display problem, not a data loss.
+                      </p>
+                      <div class="mt-4 flex flex-col justify-center gap-2 sm:flex-row">
+                        <button type="button" data-retry class="rounded-control bg-brand px-4 py-2 text-sm font-semibold text-on-brand hover:bg-brand-strong">
+                          Retry
+                        </button>
+                        <button type="button" class="rounded-control border border-border-strong px-4 py-2 text-sm font-semibold text-ink hover:bg-surface-muted">
+                          Stripe status
+                        </button>
+                      </div>
+                      <p class="mt-3 font-mono text-[10px] text-ink-subtle">Ref 8f2c · 09:14</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ---------- offline ---------- -->
+                <div data-state-panel="offline" data-scope="refined" hidden>
+                  <div class="flex flex-wrap items-center justify-between gap-2 rounded-control border border-border-strong bg-surface-muted px-3 py-2 text-sm text-ink">
+                    <span class="font-medium">You're offline — showing cached data</span>
+                    <span class="text-xs text-ink-muted">Synced 09:12</span>
+                  </div>
+
+                  <div class="mt-4 grid gap-3 sm:grid-cols-3">
+                    <div class="rounded-control bg-surface-muted p-3">
+                      <p class="text-xs text-ink-muted">Revenue</p>
+                      <p class="mt-1 text-xl font-semibold tabular-nums text-ink">$24,800</p>
+                      <p class="text-xs text-ink-subtle">Cached</p>
+                    </div>
+                    <div class="rounded-control bg-surface-muted p-3">
+                      <p class="text-xs text-ink-muted">Outstanding</p>
+                      <p class="mt-1 text-xl font-semibold tabular-nums text-ink">$4,200</p>
+                      <p class="text-xs text-ink-subtle">Cached</p>
+                    </div>
+                    <div class="rounded-control bg-surface-muted p-3">
+                      <p class="text-xs text-ink-muted">Overdue</p>
+                      <p class="mt-1 text-xl font-semibold tabular-nums text-danger">$2,150</p>
+                      <p class="text-xs text-ink-subtle">Cached</p>
+                    </div>
+                  </div>
+
+                  <div class="mt-4 rounded-control border border-border bg-surface p-3">
+                    <p class="text-sm font-medium text-ink">1 change waiting to sync</p>
+                    <div class="mt-2 flex items-center gap-3 rounded-control bg-surface-muted px-3 py-2">
+                      <span class="min-w-0 flex-1 truncate text-sm text-ink">Invoice #1043 · $980.00</span>
+                      <span class="rounded-full bg-warning-soft px-2 py-0.5 text-xs font-medium text-warning">Queued</span>
+                    </div>
+                    <p class="mt-2 text-xs text-ink-subtle">
+                      Nothing was lost. This will send when you reconnect.
+                    </p>
+                  </div>
+
+                  <button type="button" class="mt-4 rounded-control border border-border-strong px-4 py-2 text-sm font-semibold text-ink hover:bg-surface-muted">
+                    Reconnect to refresh
+                  </button>
+                </div>
+              </div>
+
+              <p class="mt-2 text-xs text-ink-subtle">
+                All six states share one frame. Error → Retry takes the loading
+                path, then lands on success.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= ANNOTATIONS ================= -->
+      <div class="mt-8 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <h2 class="text-sm font-semibold text-neutral-900">Naive failures</h2>
+          <ul class="mt-3 space-y-2 text-sm leading-relaxed text-neutral-600">
+            <li>Only three states; empty, partial, and offline don't exist.</li>
+            <li>Loading replaces the widget and collapses the layout.</li>
+            <li>Error has no cause, no recovery, and a button that does nothing.</li>
+            <li>No timestamp, no source status, no “data is safe” reassurance.</li>
+            <li>No <code class="font-mono text-xs">aria-busy</code> or live region.</li>
+          </ul>
+        </div>
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <h2 class="text-sm font-semibold text-neutral-900">Refined moves</h2>
+          <ul class="mt-3 space-y-2 text-sm leading-relaxed text-neutral-600">
+            <li>Six states, one stable frame, no layout jump.</li>
+            <li>Skeleton mirrors the real chart and rows.</li>
+            <li>Empty explains the value and offers two paths.</li>
+            <li>Partial labels missing sources and disables incomplete totals.</li>
+            <li>Error names the failure, reassures, retries.</li>
+            <li>Offline shows cache age and queues the write.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p
+        class="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900"
+      >
+        <span class="font-semibold">Exercise:</span> list the states of one async
+        widget, then design all six with a fixed container height. Every state
+        needs a recovery action — and the error state's retry must actually work.
+      </p>
+    </main>
+
+    <div
+      class="fixed bottom-3 right-3 rounded-full border border-neutral-200 bg-white/90 px-2.5 py-1 font-mono text-[10px] text-neutral-500 shadow-sm backdrop-blur"
+      aria-hidden="true"
+    >
+      <span id="viewport-width">0</span>px
+    </div>
+
+    <script>
+      (function () {
+        const KEY = "uiux-variant-20";
+        const buttons = document.querySelectorAll("[data-variant]");
+        const panels = document.querySelectorAll("[data-panel]");
+
+        function setVariant(variant) {
+          panels.forEach((panel) => {
+            panel.hidden = panel.dataset.panel !== variant;
+          });
+          buttons.forEach((button) => {
+            const active = button.dataset.variant === variant;
+            button.setAttribute("aria-pressed", String(active));
+            button.classList.toggle("bg-white", active);
+            button.classList.toggle("text-neutral-900", active);
+            button.classList.toggle("shadow-sm", active);
+            button.classList.toggle("text-neutral-500", !active);
+          });
+          localStorage.setItem(KEY, variant);
+        }
+
+        buttons.forEach((button) => {
+          button.addEventListener("click", () =>
+            setVariant(button.dataset.variant),
+          );
+        });
+        const requested = new URLSearchParams(location.search).get("variant");
+        setVariant(requested || localStorage.getItem(KEY) || "naive");
+
+        const chip = document.getElementById("viewport-width");
+        function updateWidth() {
+          chip.textContent = window.innerWidth;
+        }
+        updateWidth();
+        window.addEventListener("resize", updateWidth);
+      })();
+
+      /* ---------- state machines, one per panel ---------- */
+      (function () {
+        const messages = {
+          success: "Revenue loaded. December total is $24,800.",
+          loading: "Loading revenue. The layout will stay in place.",
+          empty: "No revenue yet. Connect Stripe or add an invoice.",
+          partial: "Partial data: 2 of 4 sources are still syncing.",
+          error: "Could not load revenue. The Stripe connection timed out.",
+          offline: "You're offline. Showing cached data from 09:12.",
+        };
+
+        function initScope(scope) {
+          const panel = document.querySelector(`[data-panel="${scope}"]`);
+          if (!panel) return;
+
+          const buttons = Array.from(panel.querySelectorAll("[data-state]"));
+          const states = Array.from(panel.querySelectorAll("[data-state-panel]"));
+          const status = panel.querySelector('[role="status"]');
+          const updated = panel.querySelector("[data-updated]");
+
+          function setState(name, announce) {
+            states.forEach((state) => {
+              state.hidden = state.dataset.statePanel !== name;
+            });
+
+            buttons.forEach((button) => {
+              const active = button.dataset.state === name;
+              button.setAttribute("aria-pressed", String(active));
+              if (scope === "refined") {
+                button.classList.toggle("bg-neutral-900", active);
+                button.classList.toggle("text-white", active);
+                button.classList.toggle("text-ink-muted", !active);
+                button.classList.toggle("hover:bg-surface-muted", !active);
+              } else {
+                button.classList.toggle("bg-neutral-900", active);
+                button.classList.toggle("text-white", active);
+              }
+            });
+
+            if (announce && status) status.textContent = messages[name] || name;
+          }
+
+          buttons.forEach((button) => {
+            button.addEventListener("click", () =>
+              setState(button.dataset.state, true),
+            );
+          });
+
+          if (scope === "refined") {
+            setState("success", false);
+          } else {
+            setState("success", false);
+          }
+
+          const retry = panel.querySelector("[data-retry]");
+          if (retry) {
+            retry.addEventListener("click", () => {
+              setState("loading", true);
+              setTimeout(() => {
+                setState("success", true);
+                if (updated) updated.textContent = "Last updated just now";
+              }, 900);
+            });
+          }
+        }
+
+        initScope("naive");
+        initScope("refined");
+      })();
+    </script>
+  </body>
+</html>

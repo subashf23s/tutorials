@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>11 · Navigation — UI/UX in code</title>
+    <link rel="stylesheet" href="../dist/tailwind.css" />
+  </head>
+
+  <body class="min-h-dvh bg-neutral-100 text-neutral-900 antialiased">
+    <header
+      class="sticky top-0 z-40 border-b border-neutral-200 bg-white/85 backdrop-blur"
+    >
+      <div
+        class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3"
+      >
+        <a
+          href="../index.html"
+          class="text-sm text-neutral-500 transition-colors hover:text-neutral-900"
+          >← Course map</a
+        >
+        <span class="hidden text-neutral-300 sm:inline">/</span>
+        <span class="font-mono text-xs text-neutral-400">11</span>
+        <h1 class="text-sm font-semibold">Navigation</h1>
+
+        <div class="ml-auto flex items-center gap-2">
+          <div
+            class="flex rounded-lg bg-neutral-100 p-0.5"
+            role="group"
+            aria-label="Switch between the naive and refined version"
+          >
+            <button
+              type="button"
+              data-variant="naive"
+              aria-pressed="true"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Naive
+            </button>
+            <button
+              type="button"
+              data-variant="refined"
+              aria-pressed="false"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Refined
+            </button>
+          </div>
+          <a
+            href="README.md"
+            class="hidden rounded-md border border-neutral-200 px-2.5 py-1.5 text-xs text-neutral-500 transition-colors hover:border-neutral-300 hover:text-neutral-900 sm:inline-block"
+            >Notes</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-4 py-8">
+      <p class="max-w-2xl text-sm leading-relaxed text-neutral-500">
+        The same nine destinations. Naive flattens them into one row with no
+        location cue. Refined groups them, marks the current page with
+        <code class="rounded bg-neutral-200/60 px-1 font-mono text-xs">aria-current</code>,
+        and adds a breadcrumb and real tabs.
+      </p>
+
+      <div
+        class="mt-4 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm"
+      >
+        <!-- ================= NAIVE ================= -->
+        <section data-panel="naive" aria-label="Naive version" class="bg-white">
+          <div class="flex flex-wrap gap-x-2 gap-y-1 border-b border-gray-300 px-2 py-1 text-xs">
+            <span class="font-bold">Ledgerly</span>
+            <a href="#" class="text-gray-600">Overview</a>
+            <a href="#" class="text-gray-600">Invoices</a>
+            <a href="#" class="text-gray-600">Clients</a>
+            <a href="#" class="text-gray-600">Reports</a>
+            <a href="#" class="text-gray-600">Expenses</a>
+            <a href="#" class="text-gray-600">Taxes</a>
+            <a href="#" class="text-gray-600">Settings</a>
+            <a href="#" class="text-gray-600">Billing</a>
+            <a href="#" class="text-gray-600">Integrations</a>
+          </div>
+
+          <div class="p-2">
+            <p class="text-xs text-gray-400">Clients / Northwind Trading</p>
+            <h2 class="mt-1 text-lg font-bold">Invoices</h2>
+
+            <div class="mt-2 flex gap-1 border-b border-gray-300 pb-1">
+              <button type="button" class="bg-gray-200 px-2 py-0.5 text-xs">Activity</button>
+              <button type="button" class="px-2 py-0.5 text-xs text-gray-600">Payments</button>
+              <button type="button" class="px-2 py-0.5 text-xs text-gray-600">Notes</button>
+            </div>
+
+            <div class="mt-2 space-y-1">
+              <div class="flex items-center justify-between border border-gray-300 px-2 py-1 text-xs">
+                <span>Invoice #1042 sent</span>
+                <span class="text-gray-400">2d ago</span>
+              </div>
+              <div class="flex items-center justify-between border border-gray-300 px-2 py-1 text-xs">
+                <span>Reminder scheduled</span>
+                <span class="text-gray-400">5d ago</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= REFINED ================= -->
+        <section data-panel="refined" aria-label="Refined version" hidden>
+          <div class="grid grid-cols-1 lg:grid-cols-[13rem_minmax(0,1fr)]">
+            <!-- sidebar -->
+            <aside class="hidden border-r border-neutral-200 p-3 lg:block">
+              <a href="#" class="flex items-center gap-2 px-2 py-1.5 text-sm font-semibold">
+                <span class="size-5 rounded bg-neutral-900"></span>
+                Ledgerly
+              </a>
+
+              <nav aria-label="Primary" class="mt-6">
+                <p class="px-3 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-wider text-neutral-400">
+                  Workspace
+                </p>
+                <a href="#" class="block rounded-md px-3 py-2 text-sm text-neutral-600 hover:bg-neutral-100">
+                  Overview
+                </a>
+                <a
+                  href="#"
+                  aria-current="page"
+                  class="block rounded-md bg-white px-3 py-2 text-sm font-medium text-neutral-900 shadow-sm ring-1 ring-neutral-200"
+                >
+                  Invoices
+                </a>
+                <a href="#" class="block rounded-md px-3 py-2 text-sm text-neutral-600 hover:bg-neutral-100">
+                  Clients
+                </a>
+                <a href="#" class="block rounded-md px-3 py-2 text-sm text-neutral-600 hover:bg-neutral-100">
+                  Reports
+                </a>
+
+                <p class="px-3 pb-1 pt-5 text-[11px] font-semibold uppercase tracking-wider text-neutral-400">
+                  Finance
+                </p>
+                <a href="#" class="block rounded-md px-3 py-2 text-sm text-neutral-600 hover:bg-neutral-100">
+                  Expenses
+                </a>
+                <a href="#" class="block rounded-md px-3 py-2 text-sm text-neutral-600 hover:bg-neutral-100">
+                  Taxes
+                </a>
+
+                <p class="px-3 pb-1 pt-5 text-[11px] font-semibold uppercase tracking-wider text-neutral-400">
+                  Account
+                </p>
+                <a href="#" class="block rounded-md px-3 py-2 text-sm text-neutral-600 hover:bg-neutral-100">
+                  Settings
+                </a>
+              </nav>
+            </aside>
+
+            <div class="min-w-0">
+              <!-- mobile nav: horizontal scroll, 3 primary items first -->
+              <nav
+                aria-label="Primary"
+                class="flex gap-1 overflow-x-auto border-b border-neutral-200 p-2 lg:hidden"
+              >
+                <a href="#" class="shrink-0 rounded-md px-3 py-1.5 text-sm whitespace-nowrap text-neutral-600">
+                  Overview
+                </a>
+                <a
+                  href="#"
+                  aria-current="page"
+                  class="shrink-0 rounded-md bg-white px-3 py-1.5 text-sm font-medium whitespace-nowrap text-neutral-900 shadow-sm ring-1 ring-neutral-200"
+                >
+                  Invoices
+                </a>
+                <a href="#" class="shrink-0 rounded-md px-3 py-1.5 text-sm whitespace-nowrap text-neutral-600">
+                  Clients
+                </a>
+                <a href="#" class="shrink-0 rounded-md px-3 py-1.5 text-sm whitespace-nowrap text-neutral-600">
+                  Reports
+                </a>
+              </nav>
+
+              <div class="p-4 sm:p-6">
+                <!-- breadcrumb: hierarchy, not history -->
+                <nav aria-label="Breadcrumb" class="text-sm text-neutral-500">
+                  <ol class="flex flex-wrap items-center gap-1.5">
+                    <li><a href="#" class="hover:text-neutral-900">Clients</a></li>
+                    <li aria-hidden="true" class="text-neutral-300">/</li>
+                    <li><a href="#" class="hover:text-neutral-900">Northwind Trading</a></li>
+                    <li aria-hidden="true" class="text-neutral-300">/</li>
+                    <li><span aria-current="page" class="font-medium text-neutral-900">Invoices</span></li>
+                  </ol>
+                </nav>
+
+                <h2 class="mt-2 text-2xl font-semibold tracking-tight">Invoices</h2>
+
+                <!-- tabs: peer views of the same object -->
+                <div class="mt-6 border-b border-neutral-200">
+                  <div role="tablist" aria-label="Invoice views" class="flex gap-6">
+                    <button
+                      role="tab"
+                      aria-selected="true"
+                      class="border-b-2 border-neutral-900 pb-2 text-sm font-medium text-neutral-900"
+                    >
+                      Activity
+                    </button>
+                    <button
+                      role="tab"
+                      aria-selected="false"
+                      class="pb-2 text-sm text-neutral-500 hover:text-neutral-900"
+                    >
+                      Payments
+                    </button>
+                    <button
+                      role="tab"
+                      aria-selected="false"
+                      class="pb-2 text-sm text-neutral-500 hover:text-neutral-900"
+                    >
+                      Notes
+                    </button>
+                  </div>
+                </div>
+
+                <div role="tabpanel" class="mt-4 space-y-2">
+                  <div class="flex items-center justify-between rounded-lg border border-neutral-200 px-3 py-2.5">
+                    <div class="flex items-center gap-3">
+                      <span class="size-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
+                      <span class="text-sm text-neutral-800">Invoice #1042 sent</span>
+                    </div>
+                    <span class="text-xs text-neutral-400">2d ago</span>
+                  </div>
+                  <div class="flex items-center justify-between rounded-lg border border-neutral-200 px-3 py-2.5">
+                    <div class="flex items-center gap-3">
+                      <span class="size-2 rounded-full bg-amber-500" aria-hidden="true"></span>
+                      <span class="text-sm text-neutral-800">Reminder scheduled</span>
+                    </div>
+                    <span class="text-xs text-neutral-400">5d ago</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= ANNOTATIONS ================= -->
+      <div class="mt-8 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <h2 class="text-sm font-semibold text-neutral-900">Naive failures</h2>
+          <ul class="mt-3 space-y-2 text-sm leading-relaxed text-neutral-600">
+            <li>Nine flat destinations, no grouping or ranking.</li>
+            <li>No active state — you can't tell which page you're on.</li>
+            <li>Tabs are plain buttons without roles or selection state.</li>
+            <li>Breadcrumb is unmarked plain text, not navigable.</li>
+            <li>On mobile the row wraps into a wall of links.</li>
+          </ul>
+        </div>
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <h2 class="text-sm font-semibold text-neutral-900">Refined moves</h2>
+          <ul class="mt-3 space-y-2 text-sm leading-relaxed text-neutral-600">
+            <li>Three labeled groups; ≤4 items each.</li>
+            <li>Active item: background + weight + ring + <code class="font-mono text-xs">aria-current</code>.</li>
+            <li>Breadcrumb shows hierarchy and marks the current page.</li>
+            <li>Tabs use <code class="font-mono text-xs">role="tab"</code> and <code class="font-mono text-xs">aria-selected</code>.</li>
+            <li>Mobile keeps the top four visible and scrollable.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p
+        class="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900"
+      >
+        <span class="font-semibold">Exercise:</span> group the nine naive
+        destinations into three groups, drop two, and mark one as current with
+        <code class="font-mono text-xs">aria-current</code>. Then tab through — the
+        active item must be announced, not just colored.
+      </p>
+    </main>
+
+    <div
+      class="fixed bottom-3 right-3 rounded-full border border-neutral-200 bg-white/90 px-2.5 py-1 font-mono text-[10px] text-neutral-500 shadow-sm backdrop-blur"
+      aria-hidden="true"
+    >
+      <span id="viewport-width">0</span>px
+    </div>
+
+    <script>
+      (function () {
+        const KEY = "uiux-variant-11";
+        const buttons = document.querySelectorAll("[data-variant]");
+        const panels = document.querySelectorAll("[data-panel]");
+
+        function setVariant(variant) {
+          panels.forEach((panel) => {
+            panel.hidden = panel.dataset.panel !== variant;
+          });
+          buttons.forEach((button) => {
+            const active = button.dataset.variant === variant;
+            button.setAttribute("aria-pressed", String(active));
+            button.classList.toggle("bg-white", active);
+            button.classList.toggle("text-neutral-900", active);
+            button.classList.toggle("shadow-sm", active);
+            button.classList.toggle("text-neutral-500", !active);
+          });
+          localStorage.setItem(KEY, variant);
+        }
+
+        buttons.forEach((button) => {
+          button.addEventListener("click", () =>
+            setVariant(button.dataset.variant),
+          );
+        });
+        const requested = new URLSearchParams(location.search).get("variant");
+        setVariant(requested || localStorage.getItem(KEY) || "naive");
+
+        const chip = document.getElementById("viewport-width");
+        function updateWidth() {
+          chip.textContent = window.innerWidth;
+        }
+        updateWidth();
+        window.addEventListener("resize", updateWidth);
+      })();
+    </script>
+  </body>
+</html>

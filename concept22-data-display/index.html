@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>22 · Data display — UI/UX in code</title>
+    <link rel="stylesheet" href="../dist/tailwind.css" />
+  </head>
+
+  <body class="min-h-dvh bg-neutral-100 text-neutral-900 antialiased">
+    <header
+      class="sticky top-0 z-40 border-b border-neutral-200 bg-white/85 backdrop-blur"
+    >
+      <div
+        class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3"
+      >
+        <a
+          href="../index.html"
+          class="text-sm text-neutral-500 transition-colors hover:text-neutral-900"
+          >← Course map</a
+        >
+        <span class="hidden text-neutral-300 sm:inline">/</span>
+        <span class="font-mono text-xs text-neutral-400">22</span>
+        <h1 class="text-sm font-semibold">Data display</h1>
+
+        <div class="ml-auto flex items-center gap-2">
+          <div
+            class="flex rounded-lg bg-neutral-100 p-0.5"
+            role="group"
+            aria-label="Switch between the naive and refined version"
+          >
+            <button
+              type="button"
+              data-variant="naive"
+              aria-pressed="true"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Naive
+            </button>
+            <button
+              type="button"
+              data-variant="refined"
+              aria-pressed="false"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Refined
+            </button>
+          </div>
+          <a
+            href="README.md"
+            class="hidden rounded-md border border-neutral-200 px-2.5 py-1.5 text-xs text-neutral-500 transition-colors hover:border-neutral-300 hover:text-neutral-900 sm:inline-block"
+            >Notes</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-4 py-8">
+      <p class="max-w-2xl text-sm leading-relaxed text-neutral-500">
+        One revenue report, twice. Naive truncates the axis, uses five colors for
+        one series, and mixes formats. Refined starts at zero, labels the window,
+        formats every number, and offers a table fallback. Flip the baseline
+        toggle to see the lie appear.
+      </p>
+
+      <div
+        class="mt-4 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm"
+      >
+        <!-- ================= NAIVE ================= -->
+        <section data-panel="naive" aria-label="Naive version" class="bg-white p-4 sm:p-8">
+          <div class="mx-auto max-w-3xl">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-bold text-gray-900">Revenue is exploding</h2>
+                <p class="text-[11px] text-gray-400">Last 6 weeks</p>
+              </div>
+              <div class="flex gap-1">
+                <span class="rounded bg-blue-100 px-2 py-1 text-[10px] text-blue-700">Revenue</span>
+                <span class="rounded bg-emerald-100 px-2 py-1 text-[10px] text-emerald-700">Growth</span>
+                <span class="rounded bg-fuchsia-100 px-2 py-1 text-[10px] text-fuchsia-700">Plan</span>
+              </div>
+            </div>
+
+            <!-- truncated axis: baseline at 23,000 -->
+            <div class="mt-4 rounded border border-gray-300 p-3">
+              <div class="flex h-52 items-end gap-2">
+                <div class="flex h-full w-8 flex-col justify-between text-right text-[9px] text-gray-400" aria-hidden="true">
+                  <span>31.4k</span>
+                  <span>29.3k</span>
+                  <span>27.2k</span>
+                  <span>25.1k</span>
+                  <span>23.0k</span>
+                </div>
+                <div class="flex h-full flex-1 items-end gap-2">
+                  <div class="flex-1 rounded-t bg-blue-500" style="height: 26%"></div>
+                  <div class="flex-1 rounded-t bg-emerald-500" style="height: 14%"></div>
+                  <div class="flex-1 rounded-t bg-fuchsia-500" style="height: 58%"></div>
+                  <div class="flex-1 rounded-t bg-amber-500" style="height: 45%"></div>
+                  <div class="flex-1 rounded-t bg-rose-500" style="height: 84%"></div>
+                  <div class="flex-1 rounded-t bg-cyan-500" style="height: 100%"></div>
+                </div>
+              </div>
+              <div class="mt-1 flex pl-10 text-center text-[9px] text-gray-400" aria-hidden="true">
+                <span class="flex-1">W3</span><span class="flex-1">W4</span><span class="flex-1">W5</span><span class="flex-1">W6</span><span class="flex-1">W7</span><span class="flex-1">W8</span>
+              </div>
+              <p class="mt-1 text-[10px] text-gray-400">
+                Axis starts at $23,000. The bars encode length; the length is a
+                lie. W8 is 30% higher than W4, but looks 7× taller.
+              </p>
+            </div>
+
+            <div class="mt-4 grid gap-3 sm:grid-cols-3">
+              <div class="rounded border border-gray-300 p-3">
+                <p class="text-[11px] text-gray-500">Revenue</p>
+                <p class="text-lg font-bold">31400.5</p>
+                <p class="text-[11px] text-green-600">0.304</p>
+              </div>
+              <div class="rounded border border-gray-300 p-3">
+                <p class="text-[11px] text-gray-500">Invoices</p>
+                <p class="text-lg font-bold">1249.5</p>
+                <p class="text-[11px] text-green-600">18.25%</p>
+              </div>
+              <div class="rounded border border-gray-300 p-3">
+                <p class="text-[11px] text-gray-500">Churn</p>
+                <p class="text-lg font-bold">0.0284</p>
+                <p class="text-[11px] text-red-600">bad</p>
+              </div>
+            </div>
+
+            <div class="mt-4 overflow-x-auto rounded border border-gray-300">
+              <table class="w-full text-left text-[11px]">
+                <tr class="bg-gray-100 text-gray-600">
+                  <td class="p-1.5">Client</td>
+                  <td class="p-1.5">Invoice</td>
+                  <td class="p-1.5">Amount</td>
+                  <td class="p-1.5">Status</td>
+                </tr>
+                <tr class="border-t border-gray-200">
+                  <td class="p-1.5">Northwind Trading</td>
+                  <td class="p-1.5">INV-1043</td>
+                  <td class="p-1.5">4200</td>
+                  <td class="p-1.5"><span class="text-green-600">●</span></td>
+                </tr>
+                <tr class="border-t border-gray-200">
+                  <td class="p-1.5">Kestrel Studio</td>
+                  <td class="p-1.5">INV-1042</td>
+                  <td class="p-1.5">7500.00</td>
+                  <td class="p-1.5"><span class="text-red-600">●</span></td>
+                </tr>
+                <tr class="border-t border-gray-200">
+                  <td class="p-1.5">Marlowe &amp; Co</td>
+                  <td class="p-1.5">INV-1041</td>
+                  <td class="p-1.5">1249.5</td>
+                  <td class="p-1.5"><span class="text-green-600">●</span></td>
+                </tr>
+                <tr class="border-t border-gray-200">
+                  <td class="p-1.5">Atlas Freight</td>
+                  <td class="p-1.5">INV-1040</td>
+                  <td class="p-1.5">1249000</td>
+                  <td class="p-1.5"><span class="text-green-600">●</span></td>
+                </tr>
+              </table>
+            </div>
+            <p class="mt-1 text-[10px] text-gray-400">
+              Left-aligned numbers, mixed precision, no units, status by color
+              alone, and no text equivalent for the chart.
+            </p>
+          </div>
+        </section>
+
+        <!-- ================= REFINED ================= -->
+        <section data-panel="refined" aria-label="Refined version" hidden>
+          <div class="bg-surface-muted p-4 sm:p-8">
+            <div class="mx-auto max-w-3xl">
+              <div class="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-ink-subtle">Revenue</p>
+                  <h2 class="mt-1 text-lg font-semibold text-ink">Weekly revenue is up 71% over eight weeks</h2>
+                  <p class="text-xs text-ink-subtle">USD · Stripe + manual invoices · 4 Oct – 22 Nov</p>
+                </div>
+                <label class="flex items-center gap-2 rounded-control border border-border bg-surface px-3 py-2 text-sm text-ink">
+                  <input id="truncate-axis" type="checkbox" class="size-4 rounded accent-brand" />
+                  Truncate baseline (dishonest)
+                </label>
+              </div>
+
+              <!-- KPI row -->
+              <div class="mt-4 grid gap-3 sm:grid-cols-3">
+                <div class="rounded-card border border-border bg-surface p-4 shadow-card">
+                  <p class="text-xs text-ink-muted">Revenue</p>
+                  <p class="mt-1 text-xl font-semibold tabular-nums text-ink">$31,200</p>
+                  <p class="flex items-center gap-1 text-xs text-success">
+                    <span aria-hidden="true">▲</span> +71.4% vs week 1
+                  </p>
+                </div>
+                <div class="rounded-card border border-border bg-surface p-4 shadow-card">
+                  <p class="text-xs text-ink-muted">Invoices paid</p>
+                  <p class="mt-1 text-xl font-semibold tabular-nums text-ink">1,250</p>
+                  <p class="flex items-center gap-1 text-xs text-success">
+                    <span aria-hidden="true">▲</span> +18.3%
+                  </p>
+                </div>
+                <div class="rounded-card border border-border bg-surface p-4 shadow-card">
+                  <p class="text-xs text-ink-muted">Churn</p>
+                  <p class="mt-1 text-xl font-semibold tabular-nums text-ink">2.8%</p>
+                  <p class="flex items-center gap-1 text-xs text-success">
+                    <span aria-hidden="true">▼</span> 0.4 pts lower
+                  </p>
+                </div>
+              </div>
+
+              <!-- chart -->
+              <div class="mt-4 rounded-card border border-border bg-surface p-4 shadow-card">
+                <div class="flex items-baseline justify-between gap-3">
+                  <h3 class="text-sm font-semibold text-ink">Revenue by week</h3>
+                  <button
+                    type="button"
+                    id="toggle-table"
+                    aria-expanded="false"
+                    aria-controls="chart-table"
+                    class="rounded-control border border-border px-2.5 py-1 text-xs font-medium text-ink-muted hover:bg-surface-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                  >
+                    Show data table
+                  </button>
+                </div>
+
+                <div class="mt-4 flex gap-2">
+                  <div id="y-axis" class="flex h-44 w-10 shrink-0 flex-col justify-between text-right text-[10px] tabular-nums text-ink-subtle" aria-hidden="true"></div>
+                  <div class="min-w-0 flex-1">
+                    <div id="chart-area" class="relative flex h-44 items-end gap-2 border-b border-border-strong" role="img" aria-label="Weekly revenue, rising from $18,200 to $31,200 over eight weeks">
+                      <div id="gridlines" class="pointer-events-none absolute inset-0 flex flex-col justify-between" aria-hidden="true"></div>
+                      <div id="bars" class="relative flex h-full flex-1 items-end gap-2"></div>
+                    </div>
+                    <div id="x-axis" class="mt-1 flex gap-2 text-center text-[10px] text-ink-subtle" aria-hidden="true"></div>
+                  </div>
+                </div>
+
+                <p id="axis-note" class="mt-3 rounded-control bg-success-soft px-3 py-2 text-xs leading-relaxed text-success">
+                  Baseline at zero. Bar length is proportional to revenue.
+                </p>
+
+                <div id="chart-table" class="mt-4 hidden overflow-x-auto rounded-control border border-border">
+                  <table class="w-full min-w-[26rem] text-left text-sm">
+                    <caption class="sr-only">Weekly revenue in USD, W1 to W8</caption>
+                    <thead class="bg-surface-muted text-xs uppercase tracking-wider text-ink-muted">
+                      <tr>
+                        <th scope="col" class="px-3 py-2.5 font-medium">Week</th>
+                        <th scope="col" class="px-3 py-2.5 text-right font-medium">Revenue</th>
+                        <th scope="col" class="px-3 py-2.5 text-right font-medium">Change</th>
+                        <th scope="col" class="px-3 py-2.5 font-medium">Trend</th>
+                      </tr>
+                    </thead>
+                    <tbody id="chart-tbody" class="divide-y divide-border"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- table -->
+              <div class="mt-4 rounded-card border border-border bg-surface shadow-card">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
+                  <h3 class="text-sm font-semibold text-ink">Recent invoices</h3>
+                  <div class="flex rounded-control bg-surface-muted p-0.5" role="group" aria-label="Table density">
+                    <button type="button" data-density="comfortable" aria-pressed="true" class="rounded-control bg-surface px-2.5 py-1 text-xs font-medium text-ink shadow-sm">Comfortable</button>
+                    <button type="button" data-density="compact" aria-pressed="false" class="rounded-control px-2.5 py-1 text-xs font-medium text-ink-muted">Compact</button>
+                  </div>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="w-full min-w-[32rem] text-left text-sm">
+                    <caption class="sr-only">Recent invoices, with amount, trend, and status</caption>
+                    <thead class="bg-surface-muted text-xs uppercase tracking-wider text-ink-muted">
+                      <tr>
+                        <th scope="col" class="px-4 py-2.5 font-medium">Client</th>
+                        <th scope="col" class="px-4 py-2.5 font-medium">Invoice</th>
+                        <th scope="col" class="px-4 py-2.5 text-right font-medium">Amount (USD)</th>
+                        <th scope="col" class="px-4 py-2.5 font-medium">6-week trend</th>
+                        <th scope="col" class="px-4 py-2.5 font-medium">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="invoice-rows" class="divide-y divide-border"></tbody>
+                  </table>
+                </div>
+                <p class="border-t border-border px-4 py-2 text-xs text-ink-subtle">
+                  Same precision down the column, right-aligned tabular figures,
+                  sparkline paired with the amount, status as text + icon + color.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= ANNOTATIONS ================= -->
+      <div class="mt-8 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <h2 class="text-sm font-semibold text-neutral-900">Naive failures</h2>
+          <ul class="mt-3 space-y-2 text-sm leading-relaxed text-neutral-600">
+            <li>The bar baseline is $23,000, so a 30% rise looks 7× taller.</li>
+            <li>Five colors for one series; color does no work.</li>
+            <li>No axis labels, units, source, or time window.</li>
+            <li>Raw floats: 31400.5, 0.304, 1249000.</li>
+            <li>Left-aligned numbers with mixed precision.</li>
+            <li>Status is a colored dot; chart has no text equivalent.</li>
+          </ul>
+        </div>
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <h2 class="text-sm font-semibold text-neutral-900">Refined moves</h2>
+          <ul class="mt-3 space-y-2 text-sm leading-relaxed text-neutral-600">
+            <li>Zero baseline by default; the toggle shows what truncation does.</li>
+            <li>One hue, one series, labeled axes and window.</li>
+            <li>Every number formatted with a unit and stable precision.</li>
+            <li>Numbers right-aligned with <code class="font-mono text-xs">tabular-nums</code>.</li>
+            <li>Sparklines paired with a delta, never alone.</li>
+            <li>Table fallback and a <code class="font-mono text-xs">role="img"</code> summary.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p
+        class="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900"
+      >
+        <span class="font-semibold">Exercise:</span> write the claim the naive
+        chart appears to make, then rebuild it with a zero baseline, one hue,
+        labeled axes, formatted numbers, and a table toggle. Turn on the truncate
+        switch and describe exactly how the story changes.
+      </p>
+    </main>
+
+    <div
+      class="fixed bottom-3 right-3 rounded-full border border-neutral-200 bg-white/90 px-2.5 py-1 font-mono text-[10px] text-neutral-500 shadow-sm backdrop-blur"
+      aria-hidden="true"
+    >
+      <span id="viewport-width">0</span>px
+    </div>
+
+    <script>
+      (function () {
+        const KEY = "uiux-variant-22";
+        const buttons = document.querySelectorAll("[data-variant]");
+        const panels = document.querySelectorAll("[data-panel]");
+
+        function setVariant(variant) {
+          panels.forEach((panel) => {
+            panel.hidden = panel.dataset.panel !== variant;
+          });
+          buttons.forEach((button) => {
+            const active = button.dataset.variant === variant;
+            button.setAttribute("aria-pressed", String(active));
+            button.classList.toggle("bg-white", active);
+            button.classList.toggle("text-neutral-900", active);
+            button.classList.toggle("shadow-sm", active);
+            button.classList.toggle("text-neutral-500", !active);
+          });
+          localStorage.setItem(KEY, variant);
+        }
+
+        buttons.forEach((button) => {
+          button.addEventListener("click", () =>
+            setVariant(button.dataset.variant),
+          );
+        });
+        const requested = new URLSearchParams(location.search).get("variant");
+        setVariant(requested || localStorage.getItem(KEY) || "naive");
+
+        const chip = document.getElementById("viewport-width");
+        function updateWidth() {
+          chip.textContent = window.innerWidth;
+        }
+        updateWidth();
+        window.addEventListener("resize", updateWidth);
+      })();
+
+      /* ---------- the honest chart ---------- */
+      (function () {
+        const weeks = [18200, 20100, 19400, 22800, 24100, 23600, 27900, 31200];
+        const labels = ["W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8"];
+
+        const bars = document.getElementById("bars");
+        const xAxis = document.getElementById("x-axis");
+        const yAxis = document.getElementById("y-axis");
+        const gridlines = document.getElementById("gridlines");
+        const chartArea = document.getElementById("chart-area");
+        const axisNote = document.getElementById("axis-note");
+        const truncate = document.getElementById("truncate-axis");
+        if (!bars) return;
+
+        const money = new Intl.NumberFormat("en-US", {
+          style: "currency",
+          currency: "USD",
+          maximumFractionDigits: 0,
+        });
+        const compact = new Intl.NumberFormat("en-US", {
+          style: "currency",
+          currency: "USD",
+          notation: "compact",
+          maximumFractionDigits: 1,
+        });
+
+        bars.innerHTML = weeks
+          .map(() => `<div class="flex-1 rounded-t bg-brand"></div>`)
+          .join("");
+        xAxis.innerHTML = labels
+          .map((label) => `<span class="flex-1">${label}</span>`)
+          .join("");
+
+        const barEls = Array.from(bars.children);
+
+        function render() {
+          const dishonest = truncate.checked;
+          const min = dishonest ? 16000 : 0;
+          const max = dishonest ? 34000 : 36000;
+
+          barEls.forEach((bar, index) => {
+            const pct = ((weeks[index] - min) / (max - min)) * 100;
+            bar.style.height = Math.max(2, Math.min(100, pct)) + "%";
+            bar.classList.toggle("bg-danger", dishonest);
+            bar.classList.toggle("bg-brand", !dishonest);
+          });
+
+          const ticks = Array.from({ length: 5 }, (_, index) => {
+            const value = min + ((max - min) * index) / 4;
+            return compact.format(value);
+          }).reverse();
+          yAxis.innerHTML = ticks
+            .map((tick) => `<span>${tick}</span>`)
+            .join("");
+
+          gridlines.innerHTML = ticks
+            .map(
+              (_, index) =>
+                `<div class="border-t ${index === ticks.length - 1 ? "border-border-strong" : "border-border-strong/40"}"></div>`,
+            )
+            .join("");
+
+          if (dishonest) {
+            axisNote.className =
+              "mt-3 rounded-control bg-danger-soft px-3 py-2 text-xs leading-relaxed text-danger";
+            axisNote.innerHTML =
+              "<span class='font-semibold'>Truncated axis.</span> W4 is $22,800 and W8 is $31,200 — a 37% rise that now looks like a 5× climb. This chart is lying.";
+            chartArea.setAttribute(
+              "aria-label",
+              "Weekly revenue with a truncated axis starting at $16,000, which exaggerates the growth from $18,200 to $31,200.",
+            );
+          } else {
+            axisNote.className =
+              "mt-3 rounded-control bg-success-soft px-3 py-2 text-xs leading-relaxed text-success";
+            axisNote.innerHTML =
+              "<span class='font-semibold'>Baseline at zero.</span> Bar length is proportional to revenue: $18,200 to $31,200, a 71% rise across eight weeks.";
+            chartArea.setAttribute(
+              "aria-label",
+              "Weekly revenue, rising from $18,200 in week one to $31,200 in week eight, on a zero baseline.",
+            );
+          }
+        }
+
+        truncate.addEventListener("change", render);
+        if (new URLSearchParams(location.search).get("truncate") === "1") {
+          truncate.checked = true;
+        }
+        render();
+
+        /* table fallback */
+        const toggle = document.getElementById("toggle-table");
+        const chartTable = document.getElementById("chart-table");
+        const tbody = document.getElementById("chart-tbody");
+
+        tbody.innerHTML = weeks
+          .map((value, index) => {
+            const prev = index === 0 ? null : weeks[index - 1];
+            const change =
+              prev === null
+                ? "—"
+                : `${value >= prev ? "+" : ""}${(((value - prev) / prev) * 100).toFixed(1)}%`;
+            return `<tr>
+              <td class="px-3 py-2 text-ink">${labels[index]}</td>
+              <td class="px-3 py-2 text-right tabular-nums text-ink">${money.format(value)}</td>
+              <td class="px-3 py-2 text-right tabular-nums ${value >= prev ? "text-success" : "text-danger"}">${change}</td>
+              <td class="px-3 py-2 text-ink-subtle">${sparkline(weeks.slice(Math.max(0, index - 3), index + 1))}</td>
+            </tr>`;
+          })
+          .join("");
+
+        toggle.addEventListener("click", () => {
+          const open = chartTable.classList.toggle("hidden");
+          toggle.setAttribute("aria-expanded", String(!open));
+          toggle.textContent = open ? "Show data table" : "Hide data table";
+        });
+
+        /* ---------- invoices ---------- */
+        const invoices = [
+          {
+            client: "Northwind Trading",
+            id: "INV-1043",
+            amount: 4200,
+            trend: [3200, 3400, 3300, 3800, 4000, 4200],
+            status: "Paid",
+          },
+          {
+            client: "Kestrel Studio",
+            id: "INV-1042",
+            amount: 7500,
+            trend: [8100, 7900, 8000, 7700, 7600, 7500],
+            status: "Overdue",
+          },
+          {
+            client: "Marlowe & Co",
+            id: "INV-1041",
+            amount: 1249.5,
+            trend: [900, 1000, 980, 1100, 1180, 1250],
+            status: "Paid",
+          },
+          {
+            client: "Atlas Freight",
+            id: "INV-1040",
+            amount: 1249000,
+            trend: [1100000, 1150000, 1130000, 1190000, 1220000, 1249000],
+            status: "Draft",
+          },
+        ];
+
+        const rows = document.getElementById("invoice-rows");
+        const amountFormat = (value) =>
+          new Intl.NumberFormat("en-US", {
+            style: "currency",
+            currency: "USD",
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 0,
+          }).format(value);
+
+        function sparkline(values) {
+          const max = Math.max(...values);
+          const min = Math.min(...values);
+          const range = max - min || 1;
+          const points = values
+            .map((value, index) => {
+              const x = (index / (values.length - 1)) * 100;
+              const y = 26 - ((value - min) / range) * 22;
+              return `${x.toFixed(1)},${y.toFixed(1)}`;
+            })
+            .join(" ");
+          const rising = values[values.length - 1] >= values[0];
+          return `<svg viewBox="0 0 100 28" class="h-7 w-24 ${rising ? "text-success" : "text-danger"}" aria-hidden="true">
+            <polyline points="${points}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>`;
+        }
+
+        const badge = {
+          Paid: "bg-success-soft text-success",
+          Overdue: "bg-danger-soft text-danger",
+          Draft: "bg-surface-muted text-ink-muted",
+        };
+
+        rows.innerHTML = invoices
+          .map(
+            (invoice) => `<tr data-row>
+              <td class="px-4 py-3 text-ink">${invoice.client}</td>
+              <td class="px-4 py-3 font-mono text-xs text-ink-muted">${invoice.id}</td>
+              <td class="px-4 py-3 text-right tabular-nums text-ink">${amountFormat(invoice.amount)}</td>
+              <td class="px-4 py-3">${sparkline(invoice.trend)}</td>
+              <td class="px-4 py-3">
+                <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${badge[invoice.status]}">
+                  <span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>
+                  ${invoice.status}
+                </span>
+              </td>
+            </tr>`,
+          )
+          .join("");
+
+        const densityButtons = document.querySelectorAll("[data-density]");
+        densityButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            const compactMode = button.dataset.density === "compact";
+            densityButtons.forEach((other) => {
+              const active = other === button;
+              other.setAttribute("aria-pressed", String(active));
+              other.classList.toggle("bg-surface", active);
+              other.classList.toggle("shadow-sm", active);
+              other.classList.toggle("text-ink", active);
+              other.classList.toggle("text-ink-muted", !active);
+            });
+            document.querySelectorAll("[data-row] td").forEach((cell) => {
+              cell.classList.toggle("py-3", !compactMode);
+              cell.classList.toggle("py-1.5", compactMode);
+            });
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

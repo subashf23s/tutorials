@@ -227,7 +227,7 @@
           <ul class="mt-3 space-y-2 text-sm leading-relaxed text-neutral-600">
             <li><span class="font-medium text-neutral-900">Measure</span> is the full panel width, ~110–120ch.</li>
             <li><span class="font-medium text-neutral-900">Leading</span> is 1.25 — lines nearly touch.</li>
-            <li><span class="font-medium text-neutral-900">Color</span> is gray-400 on white (~2.9:1).</li>
+            <li><span class="font-medium text-neutral-900">Color</span> is gray-400 on white (~2.5:1).</li>
             <li><span class="font-medium text-neutral-900">Alignment</span> is justified, producing rivers.</li>
             <li><span class="font-medium text-neutral-900">Hierarchy</span> is flat: title only one step above body.</li>
           </ul>
@@ -292,7 +292,8 @@
           );
         });
 
-        setVariant(localStorage.getItem(KEY) || "naive");
+        const requested = new URLSearchParams(location.search).get("variant");
+        setVariant(requested || localStorage.getItem(KEY) || "naive");
 
         const chip = document.getElementById("viewport-width");
         function updateWidth() {

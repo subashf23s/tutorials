@@ -315,7 +315,8 @@
           );
         });
 
-        setVariant(localStorage.getItem(KEY) || "naive");
+        const requested = new URLSearchParams(location.search).get("variant");
+        setVariant(requested || localStorage.getItem(KEY) || "naive");
 
         const chip = document.getElementById("viewport-width");
         function updateWidth() {

@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>21 · Accessibility — UI/UX in code</title>
+    <link rel="stylesheet" href="../dist/tailwind.css" />
+    <style>
+      /* demo-only issue highlighter */
+      #naive-a11y[data-highlight] [data-issue] {
+        outline: 2px dashed oklch(0.58 0.21 25);
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+
+  <body class="min-h-dvh bg-neutral-100 text-neutral-900 antialiased">
+    <header
+      class="sticky top-0 z-40 border-b border-neutral-200 bg-white/85 backdrop-blur"
+    >
+      <div
+        class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3"
+      >
+        <a
+          href="../index.html"
+          class="text-sm text-neutral-500 transition-colors hover:text-neutral-900"
+          >← Course map</a
+        >
+        <span class="hidden text-neutral-300 sm:inline">/</span>
+        <span class="font-mono text-xs text-neutral-400">21</span>
+        <h1 class="text-sm font-semibold">Accessibility</h1>
+
+        <div class="ml-auto flex items-center gap-2">
+          <div
+            class="flex rounded-lg bg-neutral-100 p-0.5"
+            role="group"
+            aria-label="Switch between the naive and refined version"
+          >
+            <button
+              type="button"
+              data-variant="naive"
+              aria-pressed="true"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Naive
+            </button>
+            <button
+              type="button"
+              data-variant="refined"
+              aria-pressed="false"
+              class="rounded-md px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              Refined
+            </button>
+          </div>
+          <a
+            href="README.md"
+            class="hidden rounded-md border border-neutral-200 px-2.5 py-1.5 text-xs text-neutral-500 transition-colors hover:border-neutral-300 hover:text-neutral-900 sm:inline-block"
+            >Notes</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-4 py-8">
+      <p class="max-w-2xl text-sm leading-relaxed text-neutral-500">
+        The same account screen, twice. Naive is div soup with invisible focus and
+        color-only status. Refined uses native elements, visible focus, real
+        labels, table semantics, and a live region. Toggle “Highlight issues” to
+        see what to fix.
+      </p>
+
+      <div
+        class="mt-4 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm"
+      >
+        <!-- ================= NAIVE ================= -->
+        <section data-panel="naive" aria-label="Naive version" class="bg-white">
+          <div id="naive-a11y" class="p-4 sm:p-8">
+            <div class="mx-auto max-w-2xl">
+              <div class="flex items-center justify-between border-b border-gray-300 pb-2">
+                <div class="flex items-center gap-2">
+                  <div class="size-5 rounded bg-gray-800"></div>
+                  <span class="text-sm font-bold">Ledgerly</span>
+                </div>
+                <div class="cursor-pointer text-xs text-gray-600" data-issue="1">
+                  Menu
+                </div>
+              </div>
+
+              <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+                <label class="flex cursor-pointer items-center gap-2 text-xs text-gray-600">
+                  <input id="highlight-issues" type="checkbox" class="size-4" />
+                  Highlight issues
+                </label>
+                <span class="text-[10px] text-gray-400">1 fake button · 2 missing labels · 3 focus removed …</span>
+              </div>
+
+              <!-- skipped heading level: page has h1, this jumps to h4 -->
+              <h4 class="mt-4 text-lg font-bold" data-issue="8">Profile</h4>
+
+              <div class="mt-3 flex items-center gap-3">
+                <div class="grid size-12 place-items-center rounded-full bg-gray-200 text-sm font-bold text-gray-500">
+                  AL
+                </div>
+                <span class="cursor-pointer text-xs text-blue-600 underline" data-issue="1">
+                  Edit photo
+                </span>
+              </div>
+
+              <div class="mt-3 grid gap-2 sm:grid-cols-2">
+                <input
+                  placeholder="Full name"
+                  class="border border-gray-400 px-2 py-1 text-sm outline-none focus:outline-none"
+                  data-issue="2 3"
+                />
+                <input
+                  placeholder="Email"
+                  class="border border-red-400 px-2 py-1 text-sm outline-none focus:outline-none"
+                  data-issue="2 3 4"
+                />
+                <input
+                  placeholder="Company"
+                  class="border border-gray-400 px-2 py-1 text-sm outline-none focus:outline-none sm:col-span-2"
+                  data-issue="2 3"
+                />
+              </div>
+              <p class="mt-1 text-[10px] text-red-500">Red border only — no message.</p>
+
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-xs font-semibold text-gray-700">Email notifications</span>
+                <div class="h-5 w-9 cursor-pointer rounded-full bg-blue-600 p-0.5" data-issue="5">
+                  <div class="ml-auto size-4 rounded-full bg-white"></div>
+                </div>
+              </div>
+
+              <div class="mt-4 flex items-center gap-1">
+                <div class="cursor-pointer bg-blue-600 px-3 py-1 text-xs text-white" data-issue="1 3">
+                  Save changes
+                </div>
+                <span class="cursor-pointer text-[10px] text-gray-500 underline" data-issue="1 7">
+                  ×
+                </span>
+              </div>
+
+              <h2 class="mt-6 text-sm font-bold" data-issue="8">Invoices</h2>
+              <table class="mt-2 w-full text-left text-[11px]">
+                <tr class="bg-gray-100">
+                  <td class="p-1"><b>Client</b></td>
+                  <td class="p-1"><b>Amount</b></td>
+                  <td class="p-1"><b>Status</b></td>
+                </tr>
+                <tr class="border-t border-gray-200">
+                  <td class="p-1">Northwind</td>
+                  <td class="p-1">$4,200</td>
+                  <td class="p-1"><span class="inline-block size-2 rounded-full bg-green-500" data-issue="6"></span></td>
+                </tr>
+                <tr class="border-t border-gray-200">
+                  <td class="p-1">Kestrel</td>
+                  <td class="p-1">$7,500</td>
+                  <td class="p-1"><span class="inline-block size-2 rounded-full bg-red-500" data-issue="6"></span></td>
+                </tr>
+              </table>
+              <p class="mt-1 text-[10px] text-gray-400">
+                No <code>&lt;th&gt;</code>, no caption, no text status.
+              </p>
+            </div>
+          </div>
+
+          <div class="border-t border-neutral-200 bg-neutral-50 p-4 text-xs leading-relaxed text-neutral-600 sm:px-8">
+            <span class="font-semibold text-neutral-900">Issue key:</span>
+            1 fake control (div/span) · 2 placeholder-only label · 3 focus removed ·
+            4 color-only error · 5 unlabeled toggle · 6 table semantics missing ·
+            7 icon-only with no name · 8 heading level skipped.
+          </div>
+        </section>
+
+        <!-- ================= REFINED ================= -->
+        <section data-panel="refined" aria-label="Refined version" hidden>
+          <div class="bg-surface-muted p-4 sm:p-8">
+            <div class="mx-auto max-w-2xl">
+              <a
+                href="#a11y-refined-content"
+                class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-control focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink focus:shadow-pop focus:outline-2 focus:outline-offset-2 focus:outline-brand"
+              >
+                Skip to demo content
+              </a>
+
+              <div id="a11y-refined-content" tabindex="-1" class="focus:outline-none">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <p class="text-xs uppercase tracking-wider text-ink-subtle">Account</p>
+                    <h2 class="text-lg font-semibold text-ink">Profile &amp; billing</h2>
+                  </div>
+                  <nav aria-label="Account sections">
+                    <ul class="flex gap-1 text-sm">
+                      <li>
+                        <a href="#a11y-refined-content" aria-current="page" class="block rounded-control bg-surface px-3 py-1.5 font-medium text-ink shadow-sm ring-1 ring-border">
+                          Profile
+                        </a>
+                      </li>
+                      <li>
+                        <a href="#a11y-refined-content" class="block rounded-control px-3 py-1.5 text-ink-muted hover:bg-surface hover:text-ink">
+                          Billing
+                        </a>
+                      </li>
+                    </ul>
+                  </nav>
+                </div>
+
+                <form id="a11y-form" class="mt-5 space-y-5" novalidate>
+                  <fieldset class="rounded-card border border-border bg-surface p-4 shadow-card">
+                    <legend class="px-1 text-sm font-semibold text-ink">Profile</legend>
+
+                    <div class="mt-2 flex items-center gap-3">
+                      <div class="grid size-12 place-items-center rounded-full bg-brand-soft text-sm font-bold text-brand" aria-hidden="true">
+                        AL
+                      </div>
+                      <button
+                        type="button"
+                        aria-label="Change profile photo"
+                        class="grid size-11 place-items-center rounded-control border border-border-strong text-ink-muted hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                      >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="size-5" aria-hidden="true">
+                          <path d="M4 7h3l2-2h6l2 2h3v12H4V7Z" stroke-linejoin="round" />
+                          <circle cx="12" cy="13" r="3.5" />
+                        </svg>
+                      </button>
+                    </div>
+
+                    <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                      <div>
+                        <label for="a11y-name" class="block text-sm font-medium text-ink">Full name</label>
+                        <input
+                          id="a11y-name"
+                          name="name"
+                          type="text"
+                          autocomplete="name"
+                          value="Ada Lovelace"
+                          class="mt-1.5 block w-full rounded-control border border-border-strong bg-surface px-3 py-2.5 text-sm text-ink focus:border-brand focus:outline-2 focus:outline-brand/30"
+                        />
+                      </div>
+                      <div>
+                        <label for="a11y-email" class="block text-sm font-medium text-ink">Email</label>
+                        <input
+                          id="a11y-email"
+                          name="email"
+                          type="email"
+                          autocomplete="email"
+                          value="ada@ledgerly.app"
+                          aria-describedby="a11y-email-help"
+                          class="mt-1.5 block w-full rounded-control border border-border-strong bg-surface px-3 py-2.5 text-sm text-ink focus:border-brand focus:outline-2 focus:outline-brand/30"
+                        />
+                        <p id="a11y-email-help" class="mt-1 text-xs text-ink-subtle">
+                          Used for receipts and account recovery.
+                        </p>
+                      </div>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="rounded-card border border-border bg-surface p-4 shadow-card">
+                    <legend class="px-1 text-sm font-semibold text-ink">Notifications</legend>
+                    <div class="mt-2 space-y-3">
+                      <div class="flex items-start gap-3">
+                        <input id="a11y-email-toggle" type="checkbox" checked class="mt-0.5 size-4 rounded accent-brand" />
+                        <div>
+                          <label for="a11y-email-toggle" class="block text-sm font-medium text-ink">Email notifications</label>
+                          <p class="text-xs text-ink-subtle">Invoice updates and payment reminders.</p>
+                        </div>
+                      </div>
+                      <div class="flex items-start gap-3">
+                        <input id="a11y-digest-toggle" type="checkbox" class="mt-0.5 size-4 rounded accent-brand" />
+                        <div>
+                          <label for="a11y-digest-toggle" class="block text-sm font-medium text-ink">Weekly digest</label>
+                          <p class="text-xs text-ink-subtle">A summary every Monday at 9am.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </fieldset>
+
+                  <div class="flex flex-wrap items-center gap-3">
+                    <button
+                      type="submit"
+                      class="rounded-control bg-brand px-4 py-2.5 text-sm font-semibold text-on-brand hover:bg-brand-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                    >
+                      Save changes
+                    </button>
+                    <p id="a11y-status" role="status" aria-live="polite" class="text-sm text-success"></p>
+                  </div>
+                </form>
+
+                <h3 class="mt-8 text-base font-semibold text-ink">Invoices</h3>
+                <div class="mt-2 overflow-x-auto rounded-card border border-border bg-surface">
+                  <table class="w-full min-w-[28rem] text-left text-sm">
+                    <caption class="sr-only">
+                      Invoices for December 2026, with amount and status
+                    </caption>
+                    <thead class="bg-surface-muted text-xs uppercase tracking-wider text-ink-muted">
+                      <tr>
+                        <th scope="col" class="px-4 py-2.5 font-medium">Client</th>
+                        <th scope="col" class="px-4 py-2.5 text-right font-medium">Amount</th>
+                        <th scope="col" class="px-4 py-2.5 font-medium">Status</th>
+                        <th scope="col" class="px-4 py-2.5"><span class="sr-only">Actions</span></th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-border">
+                      <tr>
+                        <td class="px-4 py-3 text-ink">Northwind</td>
+                        <td class="px-4 py-3 text-right tabular-nums text-ink">$4,200.00</td>
+                        <td class="px-4 py-3">
+                          <span class="inline-flex items-center gap-1.5 rounded-full bg-success-soft px-2.5 py-1 text-xs font-medium text-success">
+                            <span class="size-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                            Paid
+                          </span>
+                        </td>
+                        <td class="px-4 py-3 text-right">
+                          <button
+                            type="button"
+                            aria-label="Open invoice for Northwind"
+                            class="grid size-11 place-items-center rounded-control text-ink-muted hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                          >
+                            <svg viewBox="0 0 20 20" fill="currentColor" class="size-4" aria-hidden="true">
+                              <path d="M7.3 4.3a1 1 0 0 1 1.4 0l5 5a1 1 0 0 1 0 1.4l-5 5a1 1 0 1 1-1.4-1.4L11.6 10 7.3 5.7a1 1 0 0 1 0-1.4Z" />
+                            </svg>
+                          </button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="px-4 py-3 text-ink">Kestrel</td>
+                        <td class="px-4 py-3 text-right tabular-nums text-ink">$7,500.00</td>
+                        <td class="px-4 py-3">
+                          <span class="inline-flex items-center gap-1.5 rounded-full bg-danger-soft px-2.5 py-1 text-xs font-medium text-danger">
+                            <span class="size-1.5 rounded-full bg-danger" aria-hidden="true"></span>
+                            Overdue
+                          </span>
+                        </td>
+                        <td class="px-4 py-3 text-right">
+                          <button
+                            type="button"
+                            aria-label="Open invoice for Kestrel"
+                            class="grid size-11 place-items-center rounded-control text-ink-muted hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                          >
+                            <svg viewBox="0 0 20 20" fill="currentColor" class="size-4" aria-hidden="true">
+                              <path d="M7.3 4.3a1 1 0 0 1 1.4 0l5 5a1 1 0 0 1 0 1.4l-5 5a1 1 0 1 1-1.4-1.4L11.6 10 7.3 5.7a1 1 0 0 1 0-1.4Z" />
+                            </svg>
+                          </button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <p class="mt-3 text-xs leading-relaxed text-ink-subtle">
+                  Tab through: the skip link appears first, every control has a
+                  visible ring, the icon buttons announce the invoice, and saving
+                  announces “Settings saved” without moving focus.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= ANNOTATIONS ================= -->
+      <div class="mt-8 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <h2 class="text-sm font-semibold text-neutral-900">Naive failures</h2>
+          <ul class="mt-3 space-y-2 text-sm leading-relaxed text-neutral-600">
+            <li>Div and span “buttons”: no role, no tab stop, no Enter/Space.</li>
+            <li>Placeholder-only labels vanish on focus and for screen readers.</li>
+            <li><code class="font-mono text-xs">outline-none</code> on every input.</li>
+            <li>Error is a red border with no text and no <code class="font-mono text-xs">aria-invalid</code>.</li>
+            <li>Status is two colored dots; no label for anyone.</li>
+            <li>The table has no <code class="font-mono text-xs">&lt;th&gt;</code>, caption, or scope.</li>
+            <li>The close control is a 10px “×” with no accessible name.</li>
+            <li>Heading levels jump from 1 to 4, then back to 2.</li>
+          </ul>
+        </div>
+        <div class="rounded-xl border border-neutral-200 bg-white p-5">
+          <h2 class="text-sm font-semibold text-neutral-900">Refined moves</h2>
+          <ul class="mt-3 space-y-2 text-sm leading-relaxed text-neutral-600">
+            <li>Native <code class="font-mono text-xs">button</code>, <code class="font-mono text-xs">a</code>, <code class="font-mono text-xs">fieldset</code>, <code class="font-mono text-xs">table</code>.</li>
+            <li>Visible labels linked by <code class="font-mono text-xs">for</code>/<code class="font-mono text-xs">id</code>; helpers via <code class="font-mono text-xs">aria-describedby</code>.</li>
+            <li>2px focus ring with 2px offset on every control.</li>
+            <li>Status = icon + text + color, never color alone.</li>
+            <li><code class="font-mono text-xs">aria-current</code> marks the active section.</li>
+            <li>Table caption + <code class="font-mono text-xs">scope="col"</code> headers.</li>
+            <li>44px icon buttons with <code class="font-mono text-xs">aria-label</code>.</li>
+            <li><code class="font-mono text-xs">role="status"</code> announces the save.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p
+        class="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900"
+      >
+        <span class="font-semibold">Exercise:</span> turn on “Highlight issues” and
+        fix each one in a copy. Then complete the refined form with the keyboard
+        only, and listen to it with a screen reader. The save must be announced
+        without stealing focus.
+      </p>
+    </main>
+
+    <div
+      class="fixed bottom-3 right-3 rounded-full border border-neutral-200 bg-white/90 px-2.5 py-1 font-mono text-[10px] text-neutral-500 shadow-sm backdrop-blur"
+      aria-hidden="true"
+    >
+      <span id="viewport-width">0</span>px
+    </div>
+
+    <script>
+      (function () {
+        const KEY = "uiux-variant-21";
+        const buttons = document.querySelectorAll("[data-variant]");
+        const panels = document.querySelectorAll("[data-panel]");
+
+        function setVariant(variant) {
+          panels.forEach((panel) => {
+            panel.hidden = panel.dataset.panel !== variant;
+          });
+          buttons.forEach((button) => {
+            const active = button.dataset.variant === variant;
+            button.setAttribute("aria-pressed", String(active));
+            button.classList.toggle("bg-white", active);
+            button.classList.toggle("text-neutral-900", active);
+            button.classList.toggle("shadow-sm", active);
+            button.classList.toggle("text-neutral-500", !active);
+          });
+          localStorage.setItem(KEY, variant);
+        }
+
+        buttons.forEach((button) => {
+          button.addEventListener("click", () =>
+            setVariant(button.dataset.variant),
+          );
+        });
+        const requested = new URLSearchParams(location.search).get("variant");
+        setVariant(requested || localStorage.getItem(KEY) || "naive");
+
+        const chip = document.getElementById("viewport-width");
+        function updateWidth() {
+          chip.textContent = window.innerWidth;
+        }
+        updateWidth();
+        window.addEventListener("resize", updateWidth);
+      })();
+
+      /* ---------- highlight the naive issues ---------- */
+      (function () {
+        const toggle = document.getElementById("highlight-issues");
+        const surface = document.getElementById("naive-a11y");
+        if (!toggle || !surface) return;
+        toggle.addEventListener("change", () => {
+          if (toggle.checked) {
+            surface.setAttribute("data-highlight", "");
+          } else {
+            surface.removeAttribute("data-highlight");
+          }
+        });
+      })();
+
+      /* ---------- the refined form announces its save ---------- */
+      (function () {
+        const form = document.getElementById("a11y-form");
+        if (!form) return;
+        const status = document.getElementById("a11y-status");
+
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const now = new Date();
+          const time = now.toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+          });
+          status.textContent = `Settings saved at ${time}.`;
+        });
+      })();
+    </script>
+  </body>
+</html>
