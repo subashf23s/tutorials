@@ -39,6 +39,36 @@ const DEMOS = [
     title: 'Sorting basics',
     load: () => import('../../ch06-sorting-basics/demo'),
   },
+  {
+    name: '07 advanced sorting',
+    title: 'Sorting, advanced',
+    load: () => import('../../ch07-sorting-advanced/demo'),
+  },
+  {
+    name: '08 searching',
+    title: 'Searching & selection',
+    load: () => import('../../ch08-searching-and-selection/demo'),
+  },
+  {
+    name: '09 linked structures',
+    title: 'Linked structures',
+    load: () => import('../../ch09-linked-structures/demo'),
+  },
+  {
+    name: '10 stacks and queues',
+    title: 'Stacks, queues & deques',
+    load: () => import('../../ch10-stacks-queues-deques/demo'),
+  },
+  {
+    name: '11 trees',
+    title: 'Trees & traversals',
+    load: () => import('../../ch11-trees-and-traversals/demo'),
+  },
+  {
+    name: '12 balanced trees',
+    title: 'Balanced trees',
+    load: () => import('../../ch12-balanced-trees/demo'),
+  },
 ] as const;
 
 describe('chapter demo smoke tests', () => {

@@ -60,4 +60,48 @@ describe('demo interactions', () => {
     buttonByText('Memoized').click();
     expect(document.body.textContent).toContain('linear · O(n) space');
   });
+
+  it('advances the advanced-sort replay one event at a time', async () => {
+    document.body.innerHTML = '<div id="app"></div>';
+    await import('../../ch07-sorting-advanced/demo');
+
+    expect(document.body.textContent).toContain('0 / ');
+    buttonByText('Step').click();
+    expect(document.body.textContent).toMatch(/1 \/ \d+/);
+  });
+
+  it('pushes onto the singly linked list and updates the note', async () => {
+    document.body.innerHTML = '<div id="app"></div>';
+    await import('../../ch09-linked-structures/demo');
+
+    expect(document.body.textContent).toContain('Seeded a 3-node list');
+    buttonByText('Push front').click();
+    expect(document.body.textContent).toContain('pushFront(');
+  });
+
+  it('pushes onto the ring buffer and reports the write', async () => {
+    document.body.innerHTML = '<div id="app"></div>';
+    await import('../../ch10-stacks-queues-deques/demo');
+
+    expect(document.body.textContent).toContain('Seeded each structure');
+    buttonByText('Push').click();
+    expect(document.body.textContent).toContain('push(');
+  });
+
+  it('steps through a tree traversal in order', async () => {
+    document.body.innerHTML = '<div id="app"></div>';
+    await import('../../ch11-trees-and-traversals/demo');
+
+    buttonByText('Step').click();
+    expect(document.body.textContent).toMatch(/visit 1\/\d+/);
+  });
+
+  it('inserts a value into the selected balanced tree', async () => {
+    document.body.innerHTML = '<div id="app"></div>';
+    await import('../../ch12-balanced-trees/demo');
+
+    expect(document.body.textContent).toContain('Reset all three trees');
+    buttonByText('Insert').click();
+    expect(document.body.textContent).toContain('insert(5)');
+  });
 });

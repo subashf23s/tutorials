@@ -7,7 +7,7 @@ folder with its own dependencies, build step, and entry point.
 | --- | --- | --- |
 | [`frontend-ui-ux/`](./frontend-ui-ux/) | UI/UX design in plain HTML + Tailwind CSS | [`frontend-ui-ux/index.html`](./frontend-ui-ux/index.html) |
 | [`animations/`](./animations/) | CSS animation lab: hero, hover, scroll, transitions, text/SVG, performance | [`animations/index.html`](./animations/index.html) |
-| [`dsa/`](./dsa/) | Data structures & algorithms lab: 42 chapters, TypeScript, counted operations | [`dsa/index.html`](./dsa/index.html) |
+| [`dsa/`](./dsa/) | Data structures & algorithms lab: 42 chapters (12 live), TypeScript, counted operations | [`dsa/index.html`](./dsa/index.html) |
 | `system-design/` | System design *(planned)* | — |
 
 ## Layout
@@ -37,7 +37,7 @@ folder with its own dependencies, build step, and entry point.
     ├── index.html          # course map
     ├── package.json
     ├── src/                # reference implementations + site shell
-    ├── ch01-complexity-and-cost-models/ … ch06-sorting-basics/
+    ├── ch01-complexity-and-cost-models/ … ch12-balanced-trees/
     ├── exercises/          # TODO stubs
     ├── solutions/          # answer keys
     └── tests/              # Vitest suites + meta guards

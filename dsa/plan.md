@@ -34,14 +34,14 @@ Rules:
 | Part | Chapters | Status |
 | --- | --- | --- |
 | 1 | 01–06 | **Live**: lessons, demos, exercises, solutions, tests |
-| 2 | 07–12 | Planned |
+| 2 | 07–12 | **Live**: lessons, demos, exercises, solutions, tests |
 | 3 | 13–18 | Planned |
 | 4 | 19–24 | Planned |
 | 5 | 25–30 | Planned |
 | 6 | 31–36 | Planned |
 | 7 | 37–42 | Planned |
 
-Part 1 is the template. When a new chapter lands it must add: registry status flip, `chNN-slug/{README.md,index.html,demo.ts}`, `src` modules, `exercises/chNN.ts`, `solutions/chNN.ts`, `tests/suites/chNN.ts`, three thin test files, a meta pass, and a plan/status update.
+Parts 1 and 2 are the template. When a new chapter lands it must add: registry status flip, `chNN-slug/{README.md,index.html,demo.ts}`, `src` modules, `exercises/chNN.ts`, `solutions/chNN.ts`, `tests/suites/chNN.ts`, three thin test files, a meta pass, and a plan/status update.
 
 ## Part 1 · Foundations (live)
 
@@ -54,9 +54,9 @@ Part 1 is the template. When a new chapter lands it must add: registry status fl
 | 05 | Hashing | FNV-1a, chaining map, linear-probe contrast | native `Map` agreement, all-collide correctness, load-factor bound |
 | 06 | Sorting basics | insertion, selection, bubble | native sort agreement, stability, exact counts on sorted/reversed |
 
-Deliberate omissions in Part 1, picked up later: merge/quick/heap sort (07), lower/upper bound and selection (08), linked lists (09), ring buffers (10), trees (11–12).
+The omissions that Part 1 deliberately left open — merge/quick/heap sort, bounds and selection, linked lists, ring buffers, trees — are all delivered in Part 2.
 
-## Part 2 · Ordering & linear structures
+## Part 2 · Ordering & linear structures (live)
 
 | # | Chapter | Core implementation | Test focus |
 | --- | --- | --- | --- |
@@ -65,7 +65,7 @@ Deliberate omissions in Part 1, picked up later: merge/quick/heap sort (07), low
 | 09 | Linked structures | singly/doubly/circular lists, sentinels, LRU cache | pointer invariants, splice/delete at ends, LRU eviction order |
 | 10 | Stacks, queues & deques | ring buffer, two-stack queue, min-stack, monotonic deque | wrap-around indices, amortized resize, window maxima |
 | 11 | Trees & traversals | binary tree, recursive/iterative traversals, BST | BST invariant, deletion cases, traversal order, parent pointers |
-| 12 | Balanced trees | AVL, red-black, treap | height bound, rotation invariants, order statistics, adversarial insert order |
+| 12 | Balanced trees | AVL, red-black, treap | height bounds, rotation invariants, black height, treap heap order, adversarial insert order |
 
 Systems hook: 09 and 10 contrast pointer-chasing with contiguous ring buffers; 12 measures rotation constants.
 
@@ -138,14 +138,13 @@ A single-process storage engine with:
 
 The chapter exercise is the engine skeleton; the solution key is the complete implementation; the demo visualises page splits and a range scan.
 
-## Build order after Part 1
+## Build order after Part 2
 
-1. Part 2 (07–12) — completes the linear/tree backbone and unlocks the systems chapters.
-2. Part 3 (13–18) — heaps, tries, DSU, graphs; needed by Parts 4 and 6.
-3. Part 4 (19–24) — graph algorithms, greedy, DP.
-4. Part 5 (25–30) — range/string electives; can run in parallel with Part 4.
-5. Part 6 (31–36) — randomized/geometric/flow/persistent; depends on 15, 18, 27.
-6. Part 7 (37–42) — systems and capstone; depends on 02, 12, 13, 32, 38.
+1. Part 3 (13–18) — heaps, tries, DSU, graphs; needed by Parts 4 and 6.
+2. Part 4 (19–24) — graph algorithms, greedy, DP.
+3. Part 5 (25–30) — range/string electives; can run in parallel with Part 4.
+4. Part 6 (31–36) — randomized/geometric/flow/persistent; depends on 15, 18, 27.
+5. Part 7 (37–42) — systems and capstone; depends on 02, 12, 13, 32, 38.
 
 ## Conventions and constraints
 

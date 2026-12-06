@@ -31,11 +31,11 @@ describe('course registry', () => {
     }
   });
 
-  it('marks 01–06 live and leaves 07–42 planned, in order', () => {
-    expect(liveChapters.map((chapter) => chapter.number)).toEqual(['01', '02', '03', '04', '05', '06']);
+  it('marks 01–12 live and leaves 13–42 planned, in order', () => {
+    expect(liveChapters.map((chapter) => chapter.number)).toEqual(['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12']);
 
     for (const chapter of chapters) {
-      const expected = Number(chapter.number) <= 6 ? 'live' : 'planned';
+      const expected = Number(chapter.number) <= 12 ? 'live' : 'planned';
       expect(chapter.status, chapter.id).toBe(expected);
     }
 
@@ -48,10 +48,10 @@ describe('course registry', () => {
     expect(first.previous).toBeUndefined();
     expect(first.next?.number).toBe('02');
 
-    const last = neighbours(chapters[5]!.id);
-    expect(last.previous?.number).toBe('05');
+    const last = neighbours(chapters[11]!.id);
+    expect(last.previous?.number).toBe('11');
     expect(last.next).toBeUndefined();
 
-    expect(neighbours('ch07-sorting-advanced')).toEqual({});
+    expect(neighbours('ch13-heaps-and-priority-queues')).toEqual({});
   });
 });

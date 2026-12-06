@@ -212,7 +212,7 @@ export function mountMap(): void {
           h('div', { class: 'mt-3 h-2 overflow-hidden rounded-full bg-surface-muted' },
             h('div', { id: 'progress-bar', class: 'h-full rounded-full bg-brand transition-[width]', style: { width: `${liveChapters.length ? (done / liveChapters.length) * 100 : 0}%` } }),
           ),
-          h('p', { class: 'mt-2 text-xs leading-relaxed text-ink-subtle', text: 'Completion is stored locally. Chapters 01–06 are live; the rest are queued in the plan.' }),
+          h('p', { class: 'mt-2 text-xs leading-relaxed text-ink-subtle', text: 'Completion is stored locally. Chapters 01–12 are live; the rest are queued in the plan.' }),
           h(
             'div',
             { class: 'mt-4 grid grid-cols-3 gap-2' },

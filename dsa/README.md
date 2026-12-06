@@ -2,7 +2,7 @@
 
 A 42-chapter, code-first data structures and algorithms course for developers who already write software and want the engineering version: cost models, invariants, from-scratch TypeScript, step-through visualizers, and exercises graded on operation counts rather than a stopwatch.
 
-The first six chapters are live. The remaining thirty-six are planned and listed in [`plan.md`](./plan.md); the registry already knows about all of them, so the course map shows the full shape without pretending the pages exist.
+The first twelve chapters are live — all of Parts 1 and 2. The remaining thirty are planned and listed in [`plan.md`](./plan.md); the registry already knows about all of them, so the course map shows the full shape without pretending the pages exist.
 
 ## Run it
 
@@ -84,7 +84,7 @@ dsa/
 │   ├── systems/              # cache simulator, worker-thread demo
 │   ├── site/                 # shell, UI helpers, stepper, theme, progress
 │   └── course.ts             # all 42 chapters and their status
-├── ch01-complexity-and-cost-models/ … ch06-sorting-basics/
+├── ch01-complexity-and-cost-models/ … ch12-balanced-trees/
 ├── exercises/                # one stub file per chapter
 ├── solutions/                # one key file per chapter
 ├── tests/
@@ -112,9 +112,16 @@ Chapters 1–24 are the spine. Chapters 25–42 are electives: ranges and string
 | 05 | Hashing | FNV-1a, separate chaining, resize policy, adversarial keys |
 | 06 | Sorting basics | Insertion, selection, bubble sort and their counted profiles |
 
-### Part 2 · Ordering & linear structures — planned
+### Part 2 · Ordering & linear structures — live
 
-07 Sorting, advanced · 08 Searching & selection · 09 Linked structures · 10 Stacks, queues & deques · 11 Trees & traversals · 12 Balanced trees
+| # | Chapter | You build |
+| --- | --- | --- |
+| 07 | Sorting, advanced | Merge, 3-way quick, heap, counting, and radix sort with adversarial-input guards |
+| 08 | Searching & selection | Lower/upper bounds, first/last/count, quickselect, median of medians |
+| 09 | Linked structures | Singly/doubly/circular lists, sentinel rings, LRU cache, Josephus |
+| 10 | Stacks, queues & deques | Ring buffer, two-stack queue, min-stack, monotonic-deque window maximum |
+| 11 | Trees & traversals | Recursive/iterative traversals, BST insert/delete/successor, invariant checker |
+| 12 | Balanced trees | AVL rotations, red-black insertion fix-ups, treap priorities, height bounds |
 
 ### Part 3 · Priority, prefixes & connectivity — planned
 
@@ -158,7 +165,7 @@ The bench prints integer counts, not timings. The concurrency demo runs four wor
 
 - Build: Vite 8, TypeScript 7, Tailwind 4.
 - Tests: Vitest 5, fast-check 4.
-- Live: chapters 01–06.
-- Next: Chapter 07 (merge, quick, heap, counting, radix, hybrid engineering).
+- Live: chapters 01–12.
+- Next: Chapter 13 (binary and d-ary heaps, heapify, top-k, priority queues).
 
 The 42-chapter plan, per-chapter test focus, and build order are in [`plan.md`](./plan.md).

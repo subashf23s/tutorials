@@ -12,14 +12,15 @@ describe('course map', () => {
     const links = [...document.querySelectorAll<HTMLAnchorElement>('a[href]')].map((anchor) => anchor.getAttribute('href') ?? '');
     expect(links.some((href) => href.includes('ch01-complexity-and-cost-models'))).toBe(true);
     expect(links.some((href) => href.includes('ch06-sorting-basics'))).toBe(true);
-    expect(links.some((href) => /ch(0[7-9]|[1-3]\d|4[0-2])-/.test(href))).toBe(false);
+    expect(links.some((href) => href.includes('ch12-balanced-trees'))).toBe(true);
+    expect(links.some((href) => /ch(1[3-9]|[2-3]\d|4[0-2])-/.test(href))).toBe(false);
 
     for (const card of cards) {
       const number = Number(card.dataset.chapter!.slice(2, 4));
       const box = card.querySelector<HTMLInputElement>('input[type="checkbox"]');
       expect(box, card.dataset.chapter).not.toBeNull();
       // Planned chapters cannot be marked complete.
-      expect(box!.disabled).toBe(number > 6);
+      expect(box!.disabled).toBe(number > 12);
     }
 
     const systems = [...document.querySelectorAll<HTMLButtonElement>('button')].find((button) => button.textContent === 'Systems');
