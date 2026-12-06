@@ -1,0 +1,39 @@
+{
+  "name": "dsa-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A 42-chapter, code-first data structures & algorithms lab built with TypeScript and Vite",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 3002",
+    "test": "vitest run tests/reference",
+    "test:exercises": "vitest run tests/exercises",
+    "test:solutions": "vitest run tests/solutions",
+    "test:watch": "vitest",
+    "test:meta": "vitest run tests/meta",
+    "bench": "tsx bench/op-counts.ts",
+    "demo:concurrency": "tsx src/systems/concurrency-demo.ts",
+    "check": "npm run build && npm run test && npm run test:meta"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^26.6.11",
+    "fast-check": "^4.11.0",
+    "happy-dom": "^21.0.4",
+    "katex": "^0.19.1",
+    "markdown-it": "^15.0.3",
+    "markdown-it-texmath": "^1.0.0",
+    "shiki": "^4.6.0",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

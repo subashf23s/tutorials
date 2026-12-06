@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A 42-chapter data structures and algorithms lab in TypeScript." />
+    <title>DSA Lab — 42 chapters</title>
+    <script>
+      try {
+        const theme = localStorage.getItem('dsa-theme') ?? 'system';
+        const dark = theme === 'dark' || (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        if (dark) document.documentElement.classList.add('dark');
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="./map.ts"></script>
+  </body>
+</html>

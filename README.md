@@ -7,7 +7,7 @@ folder with its own dependencies, build step, and entry point.
 | --- | --- | --- |
 | [`frontend-ui-ux/`](./frontend-ui-ux/) | UI/UX design in plain HTML + Tailwind CSS | [`frontend-ui-ux/index.html`](./frontend-ui-ux/index.html) |
 | [`animations/`](./animations/) | CSS animation lab: hero, hover, scroll, transitions, text/SVG, performance | [`animations/index.html`](./animations/index.html) |
-| `dsa/` | Data structures & algorithms *(planned)* | — |
+| [`dsa/`](./dsa/) | Data structures & algorithms lab: 42 chapters, TypeScript, counted operations | [`dsa/index.html`](./dsa/index.html) |
 | `system-design/` | System design *(planned)* | — |
 
 ## Layout
@@ -24,13 +24,23 @@ folder with its own dependencies, build step, and entry point.
 │   ├── src/input.css
 │   ├── dist/               # generated, gitignored
 │   └── concept01-vocabulary/ … concept24-case-study/
-└── animations/             # second topic, same shape
+├── animations/             # second topic, same shape
+│   ├── README.md
+│   ├── index.html          # lab index
+│   ├── package.json
+│   ├── src/input.css       # tokens + shared keyframes
+│   ├── dist/               # generated, gitignored
+│   └── 01-hero-landing/ … 06-performance/
+└── dsa/                    # 42-chapter DSA lab
     ├── README.md
-    ├── index.html          # lab index
+    ├── plan.md
+    ├── index.html          # course map
     ├── package.json
-    ├── src/input.css       # tokens + shared keyframes
-    ├── dist/               # generated, gitignored
-    └── 01-hero-landing/ … 06-performance/
+    ├── src/                # reference implementations + site shell
+    ├── ch01-complexity-and-cost-models/ … ch06-sorting-basics/
+    ├── exercises/          # TODO stubs
+    ├── solutions/          # answer keys
+    └── tests/              # Vitest suites + meta guards
 ```
 
 ## Running a tutorial
@@ -53,11 +63,21 @@ npm run dev      # rebuild styles on save
 npm run serve    # http://localhost:3001 in a second terminal
 ```
 
+For the DSA lab:
+
+```bash
+cd dsa
+npm install
+npm run dev      # http://localhost:3002
+npm test         # reference implementations
+```
+
 Or build once and open the HTML files directly:
 
 ```bash
 cd frontend-ui-ux && npm run build
 cd animations && npm run build
+cd dsa && npm run build
 ```
 
 ## Adding a tutorial
