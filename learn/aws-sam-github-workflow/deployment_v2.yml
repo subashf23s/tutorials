@@ -1,0 +1,73 @@
+name: Deploy HttpApi AWS SAM
+
+on:
+  workflow_dispatch:
+    inputs:
+      region:
+        description: AWS Region
+        required: true
+        default: ap-south-1
+        type: choice
+        options: [ap-south-1, us-east-1]
+      folder:
+        description: File Folder
+        required: true
+        default: http-api-v2
+        type: choice
+        options: [http-api-v2, rest-api-key]
+
+jobs:
+  deploy-backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      id-token: write
+      contents: read
+
+    defaults:
+      run:
+        working-directory: ${{ inputs.folder }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          # cache: npm
+          # cache-dependency-path:  |
+          #   ${{ inputs.folder }}/*/package-lock.json
+
+      - name: Setup SAM CLI
+        uses: aws-actions/setup-sam@v2
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ inputs.region }}
+          role-duration-seconds: 1200
+
+      - name: Build SAM Application
+        run: sam build
+
+      - name: Deploy Infrastructure
+        run: |
+          sam deploy \
+            --stack-name ${{ inputs.folder }} \
+            --resolve-s3 \
+            --capabilities CAPABILITY_IAM CAPABILITY_NAMED_IAM \
+            --no-confirm-changeset \
+            --no-fail-on-empty-changeset \
+            --region ${{ inputs.region }}
+
+      - name: Fetch CloudFormation Error Reason on Failure
+        if: failure()
+        run: |
+          aws cloudformation list-change-sets \
+            --stack-name ${{ inputs.folder }} \
+            --region ${{ inputs.region }} \
+            --query "Summaries[?Status=='FAILED'].StatusReason" \
+            --output text
