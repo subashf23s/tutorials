@@ -2,7 +2,8 @@
 
 A collection of self-contained, code-first tutorials. Each topic lives in its own
 folder with its own dependencies, build step, and entry point. The [`ai/`](./ai/)
-folder is the exception: a project-gated learning plan with no build step.
+and [`ai_engineer/`](./ai_engineer/) folders are the exception: project-gated
+learning plans with no build step.
 
 | Folder | Topic | Start here |
 | --- | --- | --- |
@@ -10,6 +11,7 @@ folder is the exception: a project-gated learning plan with no build step.
 | [`animations/`](./animations/) | CSS animation lab: hero, hover, scroll, transitions, text/SVG, performance | [`animations/index.html`](./animations/index.html) |
 | [`dsa/`](./dsa/) | Data structures & algorithms lab: 42 chapters (12 live), TypeScript, counted operations | [`dsa/index.html`](./dsa/index.html) |
 | [`ai/`](./ai/) | AI engineering track: Python for AI, RAG, evals, agents/MCP, fine-tuning, capstone | [`ai/plan.md`](./ai/plan.md) |
+| [`ai_engineer/`](./ai_engineer/) | AI engineer roadmap v2: 18-month, project-gated, remote-ready | [`ai_engineer/roadmap.md`](./ai_engineer/roadmap.md) |
 | `system-design/` | System design *(planned)* | — |
 
 ## Layout
@@ -43,12 +45,20 @@ folder is the exception: a project-gated learning plan with no build step.
 │   ├── exercises/          # TODO stubs
 │   ├── solutions/          # answer keys
 │   └── tests/              # Vitest suites + meta guards
-└── ai/                     # AI engineering track (plan, not a runnable lab)
+├── ai/                     # AI engineering track (plan, not a runnable lab)
+│   ├── README.md
+│   ├── plan.md             # phases, gate contract, skills matrix, stack
+│   ├── resources.md        # curated reading, phase by phase
+│   ├── log/                # one build log per gate
+│   └── projects/           # P0–P8 specs + capstone spec
+└── ai_engineer/            # AI engineer roadmap v2 (plan, not a runnable lab)
     ├── README.md
-    ├── plan.md             # phases, gate contract, skills matrix, stack
-    ├── resources.md        # curated reading, phase by phase
-    ├── log/                # one build log per gate
-    └── projects/           # P0–P8 specs + capstone spec
+    ├── roadmap.md          # 18-month spine: stages, monthly gates, checkpoints
+    ├── resources.md        # curated reading, month by month
+    ├── demos/              # monthly demo + post checklists
+    ├── log/                # monthly build logs
+    ├── interview/          # coding, AI system design, take-homes, behavioural
+    └── projects/           # P01–P12 specs
 ```
 
 ## Running a tutorial
