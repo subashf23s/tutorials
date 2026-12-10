@@ -1,13 +1,15 @@
 # Tutorials
 
 A collection of self-contained, code-first tutorials. Each topic lives in its own
-folder with its own dependencies, build step, and entry point.
+folder with its own dependencies, build step, and entry point. The [`ai/`](./ai/)
+folder is the exception: a project-gated learning plan with no build step.
 
 | Folder | Topic | Start here |
 | --- | --- | --- |
 | [`frontend-ui-ux/`](./frontend-ui-ux/) | UI/UX design in plain HTML + Tailwind CSS | [`frontend-ui-ux/index.html`](./frontend-ui-ux/index.html) |
 | [`animations/`](./animations/) | CSS animation lab: hero, hover, scroll, transitions, text/SVG, performance | [`animations/index.html`](./animations/index.html) |
 | [`dsa/`](./dsa/) | Data structures & algorithms lab: 42 chapters (12 live), TypeScript, counted operations | [`dsa/index.html`](./dsa/index.html) |
+| [`ai/`](./ai/) | AI engineering track: Python for AI, RAG, evals, agents/MCP, fine-tuning, capstone | [`ai/plan.md`](./ai/plan.md) |
 | `system-design/` | System design *(planned)* | — |
 
 ## Layout
@@ -31,16 +33,22 @@ folder with its own dependencies, build step, and entry point.
 │   ├── src/input.css       # tokens + shared keyframes
 │   ├── dist/               # generated, gitignored
 │   └── 01-hero-landing/ … 06-performance/
-└── dsa/                    # 42-chapter DSA lab
+├── dsa/                    # 42-chapter DSA lab
+│   ├── README.md
+│   ├── plan.md
+│   ├── index.html          # course map
+│   ├── package.json
+│   ├── src/                # reference implementations + site shell
+│   ├── ch01-complexity-and-cost-models/ … ch12-balanced-trees/
+│   ├── exercises/          # TODO stubs
+│   ├── solutions/          # answer keys
+│   └── tests/              # Vitest suites + meta guards
+└── ai/                     # AI engineering track (plan, not a runnable lab)
     ├── README.md
-    ├── plan.md
-    ├── index.html          # course map
-    ├── package.json
-    ├── src/                # reference implementations + site shell
-    ├── ch01-complexity-and-cost-models/ … ch12-balanced-trees/
-    ├── exercises/          # TODO stubs
-    ├── solutions/          # answer keys
-    └── tests/              # Vitest suites + meta guards
+    ├── plan.md             # phases, gate contract, skills matrix, stack
+    ├── resources.md        # curated reading, phase by phase
+    ├── log/                # one build log per gate
+    └── projects/           # P0–P8 specs + capstone spec
 ```
 
 ## Running a tutorial
