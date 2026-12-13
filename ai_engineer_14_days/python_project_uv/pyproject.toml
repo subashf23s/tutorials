@@ -2,4 +2,7 @@
 name = "python-project-uv"
 version = "0.1.0"
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "cowsay>=6.1",
+    "requests>=2.34.2",
+]
