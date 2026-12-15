@@ -12,7 +12,7 @@ learning plans with no build step.
 | [`dsa/`](./dsa/) | Data structures & algorithms lab: 42 chapters (12 live), TypeScript, counted operations | [`dsa/index.html`](./dsa/index.html) |
 | [`ai/`](./ai/) | AI engineering track: Python for AI, RAG, evals, agents/MCP, fine-tuning, capstone | [`ai/plan.md`](./ai/plan.md) |
 | [`ai_engineer/`](./ai_engineer/) | AI engineer roadmap v2: 18-month, project-gated, remote-ready | [`ai_engineer/roadmap.md`](./ai_engineer/roadmap.md) |
-| `system-design/` | System design *(planned)* | — |
+| [`system-design/`](./system-design/) | System design: 36-chapter curriculum, numbers sheet, chapter-wise grilling | [`system-design/plan.md`](./system-design/plan.md) |
 
 ## Layout
 
