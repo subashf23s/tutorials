@@ -1,0 +1,27 @@
+source_aem,source_p360,cloudinary_field,field_type,transformation,migrate_yn,notes
+jcr:title / dc:title,Product Name,title,context,as-is,yes,Display title
+dc:description,,description,context,as-is,yes,Asset description
+dam:originalFileName,,original_filename,context,as-is,yes,Original filename
+dc:creator,,creator,context,as-is,yes,Creator / photographer
+dam:copyright / dc:rights,,copyright,context,as-is,yes,Rights statement
+dam:license,,license_type,context,as-is,yes,License type
+dam:expiryDate,Rights Expiry,rights_expiry,context/date,ISO-8601 YYYY-MM-DD,yes,Flag expired assets with tag rights:expired
+dam:keywords / AEM tags,,keywords,tags,comma-split into flat tags,yes,Controlled vocabulary
+,,sku,context,uppercase trim,yes,P360 SKU
+,,campaign,context+tag,as-is + tag campaign:<value>,yes,Campaign name/ID
+dam:keywords,Region,region,context+tag,as-is + tag region:<value>,yes,Allowed region list
+dam:keywords,Category,category,context+tag,as-is + tag category:<value>,yes,Product category
+dam:keywords,Color,color,context+tag,as-is + tag color:<value>,yes,Product color
+,,Product Name,product_name,context,as-is,yes,Product display name
+,,GTIN,gtin,context,as-is,yes,Global trade item number
+dam:size,,file_size_bytes,context,integer,yes,Bytes
+dam:width,,width_px,context,integer,yes,Pixels
+dam:height,,height_px,context,integer,yes,Pixels
+jcr:mimeType / dam:mtime,,mime_type,context,as-is,yes,MIME type
+dam:created,,created_at,context,ISO-8601,yes,Creation date
+dam:lastModified,,modified_at,context,ISO-8601,yes,Last modified date
+dc:source,,source_system,context,value: "AEM",yes,Source system tag
+dam:assetState,,aem_activation_state,context,activated/draft,yes,Activation filter
+jcr:path,,aem_path,context,full JCR path,yes,AEM source path
+,,Price,price,context,decimal string,yes,List price
+,,Currency,currency,context,ISO-4217,yes,Currency code

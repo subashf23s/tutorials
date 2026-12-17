@@ -1,0 +1,48 @@
+consumer_id,consumer_name,domain,app_or_cdn,url_pattern,tier,cutover_action,cloudinary_transformation,scene7_preset,priority,release_required
+1,Product PDP,www.example.com,app,/s7img/{id}?preset=zoom,Tier-1,Update app to Cloudinary delivery URL,w_1600,c_limit,zoom,P0,yes
+2,Category page,www.example.com,app,/s7img/{id}?preset=s7,Tier-1,Update app to Cloudinary delivery URL,w_800,h_600,c_fill,s7,P0,yes
+3,Mobile app iOS,app.example.com,app,Scene7 image URL,Tier-1,Update SDK to Cloudinary delivery,w_480,c_limit,f_auto,q_auto,mobile,P0,yes
+4,Mobile app Android,app.example.com,app,Scene7 image URL,Tier-1,Update SDK to Cloudinary delivery,w_480,c_limit,f_auto,q_auto,mobile,P0,yes
+5,Email ESP,esp.example.com,app,/s7img/{id}?preset=email-header,Tier-1,Update email templates,w_600,c_limit,email-header,P0,yes
+6,Social publisher,social.example.com,app,/s7img/{id}?preset=social-square,Tier-1,Update publisher,w_1080,h_1080,c_fill,social-square,P0,yes
+7,Video player,video.example.com,app,s7is.scene7.com/is/content/*,Tier-1,Update player src to Cloudinary sp_auto,sp_auto/f_auto,video-adaptive-hls,P0,yes
+8,Partner portal,partner.example.com,app,Scene7 URL,Tier-1,Update portal,preset-dependent,,P1,yes
+9,CDN edge www,cdn.example.com,cdn,s7is.scene7.com/is/image/*,Tier-2,Edge redirect/rewrite,Same preset transformation,,P1,no
+10,CDN edge mobile,m-cdn.example.com,cdn,s7is.scene7.com/is/image/*,Tier-2,Edge redirect/rewrite,Same preset transformation,,P1,no
+11,CDN edge api,api.example.com,cdn,s7is.scene7.com/is/image/*,Tier-2,Edge redirect/rewrite,Same preset transformation,,P1,no
+12,Marketing site,marketing.example.com,app,/s7img/{id}?preset=s7,Tier-1,Update app,w_800,h_600,c_fill,s7,P1,yes
+13,Campaign microsite,campaign.example.com,app,/s7img/{id}?preset=s7,Tier-1,Update app,w_800,h_600,c_fill,s7,P1,yes
+14,Infinity search,search.example.com,app,Scene7 thumbnail URLs,Tier-1,Update search result images,thumb,P2,yes
+15,Checkout flow,checkout.example.com,app,/s7img/{id}?preset=zoom,Tier-1,Update app,w_1600,c_limit,zoom,P0,yes
+16,Store locator,stores.example.com,app,/s7img/{id}?preset=thumb,Tier-1,Update app,w_160,h_120,c_fill,thumb,P2,yes
+17,CDN edge assets,assets-cdn.example.com,cdn,s7is.scene7.com/is/image/*,Tier-2,Edge redirect/rewrite,Same preset transformation,,P1,no
+18,CDN edge media,media-cdn.example.com,cdn,s7is.scene7.com/is/content/*,Tier-2,Edge redirect/rewrite,Same preset transformation,,P1,no
+19,Wholesale portal,wholesale.example.com,app,Scene7 URL,Tier-1,Update portal,preset-dependent,P2,yes
+20,Affiliate network,affiliate.example.com,app,Scene7 image URL,Tier-1,Update affiliate links,preset-dependent,P2,yes
+21,CDN edge eu,eu-cdn.example.com,cdn,s7is.scene7.com/is/image/*,Tier-2,Edge redirect/rewrite,Same preset transformation,,P1,no
+22,CDN edge apac,apac-cdn.example.com,cdn,s7is.scene7.com/is/image/*,Tier-2,Edge redirect/rewrite,Same preset transformation,,P1,no
+23,Review UGC,reviews.example.com,app,/s7img/{id}?preset=thumb,Tier-1,Update app,w_160,h_120,c_fill,thumb,P3,yes
+24,Wishlist,wishlist.example.com,app,/s7img/{id}?preset=thumb,Tier-1,Update app,w_160,h_120,c_fill,thumb,P3,yes
+25,CDN edge static,static-cdn.example.com,cdn,s7is.scene7.com/is/image/*,Tier-2,Edge redirect/rewrite,Same preset transformation,,P1,no
+26,Blog,CMS blog.example.com,app,/s7img/{id}?preset=s7,Tier-1,Update CMS,w_800,h_600,c_fill,s7,P2,yes
+27,Help center,help.example.com,app,/s7img/{id}?preset=s7,Tier-1,Update help center,w_800,h_600,c_fill,s7,P2,yes
+28,CDN edge img,img-cdn.example.com,cdn,s7is.scene7.com/is/image/*,Tier-2,Edge redirect/rewrite,Same preset transformation,,P1,no
+29,CDN edge vid,vid-cdn.example.com,cdn,s7is.scene7.com/is/content/*,Tier-2,Edge redirect/rewrite,Same preset transformation,,P1,no
+30,PDP variants,pdp-variants.example.com,app,/s7img/{id}?preset=zoom,Tier-1,Update app,w_1600,c_limit,zoom,P0,yes
+31,Lookbook,lookbook.example.com,app,/s7img/{id}?preset=s7,Tier-1,Update app,w_800,h_600,c_fill,s7,P1,yes
+32,CDN edge global,global-cdn.example.com,cdn,s7is.scene7.com/is/image/*,Tier-2,Edge redirect/rewrite,Same preset transformation,,P1,no
+33,CDN edge regional,regional-cdn.example.com,cdn,s7is.scene7.com/is/image/*,Tier-2,Edge redirect/rewrite,Same preset transformation,,P1,no
+34,Customer portal,portal.example.com,app,Scene7 image URL,Tier-1,Update portal,preset-dependent,P1,yes
+35,CDN edge shop,shop-cdn.example.com,cdn,s7is.scene7.com/is/image/*,Tier-2,Edge redirect/rewrite,Same preset transformation,,P1,no
+36,CDN edge media2,media2-cdn.example.com,cdn,s7is.scene7.com/is/content/*,Tier-2,Edge redirect/rewrite,Same preset transformation,,P1,no
+37,Promo banner,promo.example.com,app,/s7img/{id}?preset=email-header,Tier-1,Update app,w_600,c_limit,email-header,P1,yes
+38,CDN edge static2,static2-cdn.example.com,cdn,s7is.scene7.com/is/image/*,Tier-2,Edge redirect/rewrite,Same preset transformation,,P1,no
+39,CDN edge img2,img2-cdn.example.com,cdn,s7is.scene7.com/is/image/*,Tier-2,Edge redirect/rewrite,Same preset transformation,,P1,no
+40,CDN edge vid2,vid2-cdn.example.com,cdn,s7is.scene7.com/is/content/*,Tier-2,Edge redirect/rewrite,Same preset transformation,,P1,no
+41,Legacy storefront,legacy.example.com,app,/s7img/{id}?preset=s7,Tier-1,Update or retire,P1,yes
+42,CDN edge legacy,legacy-cdn.example.com,cdn,s7is.scene7.com/is/image/*,Tier-2,Edge redirect/rewrite,Same preset transformation,,P1,no
+
+tier_summary:
+  tier_1_direct_app_updates: 22
+  tier_2_cdn_edge_redirects: 20
+  total: 42

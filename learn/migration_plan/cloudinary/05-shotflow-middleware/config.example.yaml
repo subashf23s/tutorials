@@ -1,0 +1,39 @@
+# ShotFlow configuration — example (do not commit secrets to version control)
+
+aem:
+  host: "https://aem-author.example.com"
+  username: "shotflow-service"
+  password: "${AEM_PASSWORD}"            # inject via env / secrets manager
+  asset_query: |
+    path=/content/dam
+    type=dam:Asset
+    property=cq:lastReplicated
+    property.operation=exists
+    p.limit=1000
+    p.hits=full
+  binary_node: "jcr:content/jcr:data"    # original master; do NOT read renditions/*
+  skip_renditions: true
+
+staging:
+  provider: "s3"                         # or "azure"
+  bucket: "shotflow-staging-us-east-1"
+  prefix: "shotflow-staging"
+  region: "us-east-1"
+
+batch_size: 1000
+max_file_size_bytes: 104857600           # 100 MB — oversized assets are skipped
+dry_run: false                           # set true for validation pass
+checkpoint_path: "/tmp/shotflow-checkpoint.json"
+
+p360:
+  # Optional: join AEM assets to P360 product fields by SKU/asset ID
+  endpoint: "${P360_ENDPOINT}"
+  api_key: "${P360_API_KEY}"
+  lookup_by: "aem_path"                  # or "sku", "asset_id"
+
+cloudinary:
+  cloud_name: "${CLOUDINARY_CLOUD_NAME}"
+  api_key: "${CLOUDINARY_API_KEY}"
+  api_secret: "${CLOUDINARY_API_SECRET}"
+  # Upload mapping derived from 03-taxonomy folder-hierarchy
+  default_folder: "regional/na/campaigns/uncategorized"
