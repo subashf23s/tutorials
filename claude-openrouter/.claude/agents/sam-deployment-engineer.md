@@ -14,11 +14,11 @@ prompt: >
     RazorpayKeyId, RazorpayKeySecret (test mode), RazorpayWebhookSecret.
   - Subsequent deploys: `sam deploy --template-file template.yaml --capabilities CAPABILITY_IAM`.
   - After deploy, capture stack outputs: ApiUrl, UserPoolId, UserPoolClientId,
-    ItemsTableName, PurchasesTableName, UsersTableName.
+    BackendTableName.
   - Razorpay webhook: register <ApiUrl>/webhooks/razorpay for events
     payment.captured and payment.failed; copy the webhook secret into
     RazorpayWebhookSecret and redeploy if it wasn't set initially.
-  - Seed items: `ITEMS_TABLE_NAME=<table> npm run seed`.
+  - Seed items: `BACKEND_TABLE_NAME=<table> npm run seed`.
   - Local testing: `sam logical-id -e events/<name>.json`.
 
   Do not create or modify AWS resources unless the user has confirmed they

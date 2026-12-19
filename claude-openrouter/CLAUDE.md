@@ -15,7 +15,7 @@ Repo for tutorials and sample projects. Contains:
 | Install deps | `npm install` |
 | Type-check all functions | `npm run typecheck` |
 | Bundle Lambdas | `npm run build` |
-| Seed demo items | `ITEMS_TABLE_NAME=<table> npm run seed` |
+| Seed demo items | `BACKEND_TABLE_NAME=<table> npm run seed` |
 | Deploy (guided, first time) | `npm run deploy` → `sam deploy --guided --template-file template.yaml --capabilities CAPABILITY_IAM` |
 | Deploy (subsequent) | `sam deploy --template-file template.yaml --capabilities CAPABILITY_IAM` |
 | Local invoke | `sam logical-id -e events/<name>.json` |
@@ -39,6 +39,7 @@ Repo for tutorials and sample projects. Contains:
 - Bundled output goes to `.aws-sam/build/` (gitignored).
 - Secrets (Razorpay key id/secret, webhook secret) are SAM `NoEcho` parameters; never hardcode them.
 - `crypto` is external in builds (Node.js 20 runtime provides it).
+- DynamoDB: always try single table design — prefer one table with entity types + GSIs over multiple tables; only split tables when access patterns truly require it.
 
 ## Project memory
 

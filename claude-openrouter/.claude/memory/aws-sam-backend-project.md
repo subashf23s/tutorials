@@ -13,8 +13,13 @@ AWS SAM TypeScript backend API located at
 
 Features:
 - Auth: Amazon Cognito User Pools (email as username, auto-verified).
-- Storage: DynamoDB tables `users`, `items`, `purchases` (pay-per-request;
-  purchases has GSIs `userId-index` and `razorpayOrderId-index`).
+- Storage: DynamoDB single-table design (pay-per-request) — one `BackendTable`
+  (`${Environment}-backend`) with entity key prefixes + two GSIs:
+  - `USER`     pk=USER#<userId>    sk=PROFILE
+  - `ITEM`     pk=ITEM#<itemId>    sk=ITEM          gs1pk=CATALOG  gs1sk=itemId
+  - `PURCHASE` pk=PURCHASE#<id>    sk=USER#<uid>    gs1pk=USER#<uid> gs1sk=PURCHASE#<id>  gs2pk=ORDER#<orderId> gs2sk=<id>
+  Access patterns: get/update user, get/list items, get/list purchases by user,
+  find purchase by razorpay order id.
 - Payments: Razorpay test-mode orders + HMAC signature verification +
   webhooks (`payment.captured`, `payment.failed`).
 - API: API Gateway REST API + 7 Node.js 20 Lambda functions (bundled with

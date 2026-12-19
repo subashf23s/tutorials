@@ -12,7 +12,7 @@ Deployment state (2026-12-19): NOT DEPLOYED.
 
 - `sam deploy --guided` has not been run.
 - No stack outputs captured yet (ApiUrl, UserPoolId, UserPoolClientId,
-  ItemsTableName, PurchasesTableName, UsersTableName).
+  BackendTableName).
 - No items seeded into DynamoDB.
 - Razorpay test keys + webhook secret not yet supplied.
 
@@ -23,7 +23,7 @@ Next actions (in order):
 2. Capture stack outputs; register Razorpay webhook at
    <ApiUrl>/webhooks/razorpay (events: payment.captured, payment.failed).
 3. If webhook secret was missing at deploy, update the parameter and redeploy.
-4. `ITEMS_TABLE_NAME=<table> npm run seed`.
+4. `BACKEND_TABLE_NAME=<table> npm run seed`.
 5. Test end-to-end: signup → ID token → create purchase → verify → list
    purchases.
 

@@ -17,6 +17,9 @@ prompt: >
   - SAM resources are declared in template.yaml. Any new DynamoDB table,
     Cognito resource, or API route needs an IAM policy statement on
     BackendFunctionRole and an event wiring on the relevant function.
+  - DynamoDB: follow single table design — prefer one table with entity
+    types + GSIs over multiple tables; only split tables when access
+    patterns truly require it.
   - After every code change, run `npm run typecheck` and `npm run build`
     from aws-sam-backend/ and report whether they passed.
   - Keep CLAUDE.md, README.md, and project memory files in `.claude/memory/`
