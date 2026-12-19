@@ -5,7 +5,7 @@ import {
   AdminGetUserCommand,
 } from '@aws-sdk/client-cognito-identity-provider'
 import { cognito } from '../../lib/cognito'
-import { docClient } from '../../lib/dynamodb'
+import { docClient, pkUser, skProfile, TABLE_NAME } from '../../lib/dynamodb'
 import { PutCommand } from '@aws-sdk/lib-dynamodb'
 import { error, optionsResponse, success } from '../../lib/responses'
 
@@ -29,8 +29,8 @@ export const handler = async (event: APIGatewayProxyEvent) => {
   }
 
   const userPoolId = process.env.COGNITO_USER_POOL_ID
-  const usersTable = process.env.USERS_TABLE_NAME
-  if (!userPoolId || !usersTable) {
+  const tableName = TABLE_NAME
+  if (!userPoolId || !tableName) {
     return error(500, 'Server is not configured')
   }
 
@@ -59,7 +59,7 @@ export const handler = async (event: APIGatewayProxyEvent) => {
       }),
     )
 
-    /* 3. Read the Cognito `sub` and create the DynamoDB profile record. */
+    /* 3. Read the Cognito `sub` and create the DynamoDB profile record (single table). */
     const me = await cognito.send(
       new AdminGetUserCommand({ UserPoolId: userPoolId, Username: email }),
     )
@@ -69,8 +69,11 @@ export const handler = async (event: APIGatewayProxyEvent) => {
     const now = new Date().toISOString()
     await docClient.send(
       new PutCommand({
-        TableName: usersTable,
+        TableName: tableName,
         Item: {
+          pk: pkUser(userId),
+          sk: skProfile,
+          entity: 'USER',
           userId,
           email,
           name: name ?? '',

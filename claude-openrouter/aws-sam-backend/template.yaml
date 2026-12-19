@@ -3,8 +3,8 @@ Transform: AWS::Serverless-2016-10-31
 
 Description: >
   Backend API built with AWS SAM + TypeScript.
-  Features: Cognito user signup/sign-in, DynamoDB users/items/purchases tables,
-  Razorpay payment orders + signature verification + webhooks.
+  Features: Cognito user signup/sign-in, DynamoDB single-table design (BackendTable)
+  with entity key prefixes + GSIs, Razorpay payment orders + signature verification + webhooks.
 
 Parameters:
   Environment:
@@ -69,57 +69,45 @@ Resources:
         - ALLOW_USER_PASSWORD_AUTH
         - ALLOW_REFRESH_TOKEN_AUTH
 
-  # ---------------------------------------------------------------- DynamoDB
-  UsersTable:
+  # ---------------------------------------------------------------- DynamoDB (single table)
+  BackendTable:
     Type: AWS::DynamoDB::Table
     Properties:
-      TableName: !Sub '${Environment}-users'
+      TableName: !Sub '${Environment}-backend'
       AttributeDefinitions:
-        - AttributeName: userId
+        - AttributeName: pk
+          AttributeType: S
+        - AttributeName: sk
+          AttributeType: S
+        - AttributeName: gs1pk
+          AttributeType: S
+        - AttributeName: gs1sk
+          AttributeType: S
+        - AttributeName: gs2pk
+          AttributeType: S
+        - AttributeName: gs2sk
           AttributeType: S
       KeySchema:
-        - AttributeName: userId
+        - AttributeName: pk
           KeyType: HASH
-      BillingMode: PAY_PER_REQUEST
-
-  ItemsTable:
-    Type: AWS::DynamoDB::Table
-    Properties:
-      TableName: !Sub '${Environment}-items'
-      AttributeDefinitions:
-        - AttributeName: itemId
-          AttributeType: S
-      KeySchema:
-        - AttributeName: itemId
-          KeyType: HASH
-      BillingMode: PAY_PER_REQUEST
-
-  PurchasesTable:
-    Type: AWS::DynamoDB::Table
-    Properties:
-      TableName: !Sub '${Environment}-purchases'
-      AttributeDefinitions:
-        - AttributeName: purchaseId
-          AttributeType: S
-        - AttributeName: userId
-          AttributeType: S
-        - AttributeName: razorpayOrderId
-          AttributeType: S
-      KeySchema:
-        - AttributeName: purchaseId
-          KeyType: HASH
+        - AttributeName: sk
+          KeyType: RANGE
       BillingMode: PAY_PER_REQUEST
       GlobalSecondaryIndexes:
-        - IndexName: userId-index
+        - IndexName: gs1
           KeySchema:
-            - AttributeName: userId
+            - AttributeName: gs1pk
               KeyType: HASH
+            - AttributeName: gs1sk
+              KeyType: RANGE
           Projection:
             ProjectionType: ALL
-        - IndexName: razorpayOrderId-index
+        - IndexName: gs2
           KeySchema:
-            - AttributeName: razorpayOrderId
+            - AttributeName: gs2pk
               KeyType: HASH
+            - AttributeName: gs2sk
+              KeyType: RANGE
           Projection:
             ProjectionType: ALL
 
@@ -149,12 +137,9 @@ Resources:
                   - dynamodb:Query
                   - dynamodb:Scan
                 Resource:
-                  - !GetAtt UsersTable.Arn
-                  - !Sub '${UsersTable.Arn}/index/*'
-                  - !GetAtt ItemsTable.Arn
-                  - !Sub '${ItemsTable.Arn}/index/*'
-                  - !GetAtt PurchasesTable.Arn
-                  - !Sub '${PurchasesTable.Arn}/index/*'
+                  - !GetAtt BackendTable.Arn
+                  - !Sub '${BackendTable.Arn}/index/gs1'
+                  - !Sub '${BackendTable.Arn}/index/gs2'
         - PolicyName: CognitoAccess
           PolicyDocument:
             Version: '2012-10-17'
@@ -195,7 +180,7 @@ Resources:
       Handler: index.handler
       Environment:
         Variables:
-          USERS_TABLE_NAME: !Ref UsersTable
+          BACKEND_TABLE_NAME: !Ref BackendTable
           COGNITO_USER_POOL_ID: !Ref UsersUserPool
       Events:
         SignupApi:
@@ -214,7 +199,7 @@ Resources:
       Handler: index.handler
       Environment:
         Variables:
-          USERS_TABLE_NAME: !Ref UsersTable
+          BACKEND_TABLE_NAME: !Ref BackendTable
       Events:
         UpdateProfileApi:
           Type: Api
@@ -234,7 +219,7 @@ Resources:
       Handler: index.handler
       Environment:
         Variables:
-          ITEMS_TABLE_NAME: !Ref ItemsTable
+          BACKEND_TABLE_NAME: !Ref BackendTable
       Events:
         ListItemsApi:
           Type: Api
@@ -258,8 +243,7 @@ Resources:
       Handler: index.handler
       Environment:
         Variables:
-          ITEMS_TABLE_NAME: !Ref ItemsTable
-          PURCHASES_TABLE_NAME: !Ref PurchasesTable
+          BACKEND_TABLE_NAME: !Ref BackendTable
           RAZORPAY_KEY_ID: !Ref RazorpayKeyId
           RAZORPAY_KEY_SECRET: !Ref RazorpayKeySecret
       Events:
@@ -281,7 +265,7 @@ Resources:
       Handler: index.handler
       Environment:
         Variables:
-          PURCHASES_TABLE_NAME: !Ref PurchasesTable
+          BACKEND_TABLE_NAME: !Ref BackendTable
           RAZORPAY_WEBHOOK_SECRET: !Ref RazorpayWebhookSecret
       Events:
         VerifyPurchaseApi:
@@ -302,7 +286,7 @@ Resources:
       Handler: index.handler
       Environment:
         Variables:
-          PURCHASES_TABLE_NAME: !Ref PurchasesTable
+          BACKEND_TABLE_NAME: !Ref BackendTable
       Events:
         ListPurchasesApi:
           Type: Api
@@ -322,7 +306,7 @@ Resources:
       Handler: index.handler
       Environment:
         Variables:
-          PURCHASES_TABLE_NAME: !Ref PurchasesTable
+          BACKEND_TABLE_NAME: !Ref BackendTable
           RAZORPAY_WEBHOOK_SECRET: !Ref RazorpayWebhookSecret
       Events:
         RazorpayWebhookApi:
@@ -342,9 +326,5 @@ Outputs:
   UserPoolClientId:
     Description: Cognito User Pool client id
     Value: !Ref UsersUserPoolClient
-  UsersTableName:
-    Value: !Ref UsersTable
-  ItemsTableName:
-    Value: !Ref ItemsTable
-  PurchasesTableName:
-    Value: !Ref PurchasesTable
+  BackendTableName:
+    Value: !Ref BackendTable

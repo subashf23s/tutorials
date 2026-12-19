@@ -1,9 +1,14 @@
 import { DynamoDBClient } from '@aws-sdk/client-dynamodb'
 import { DynamoDBDocumentClient, PutCommand } from '@aws-sdk/lib-dynamodb'
+import {
+  pkItem,
+  skItem,
+  gs1pkCatalog,
+} from '../src/lib/dynamodb'
 
-const TABLE_NAME = process.env.ITEMS_TABLE_NAME
-if (!TABLE_NAME) {
-  console.error('Set ITEMS_TABLE_NAME (output of `sam deploy`)')
+const TABLE_NAME_ENV = process.env.BACKEND_TABLE_NAME
+if (!TABLE_NAME_ENV) {
+  console.error('Set BACKEND_TABLE_NAME (output of `sam deploy`)')
   process.exit(1)
 }
 
@@ -66,11 +71,19 @@ const client = DynamoDBDocumentClient.from(new DynamoDBClient({}))
 for (const item of items) {
   await client.send(
     new PutCommand({
-      TableName: TABLE_NAME,
-      Item: { ...item, createdAt: now },
+      TableName: TABLE_NAME_ENV,
+      Item: {
+        ...item,
+        pk: pkItem(item.itemId),
+        sk: skItem,
+        entity: 'ITEM',
+        gs1pk: gs1pkCatalog,
+        gs1sk: item.itemId,
+        createdAt: now,
+      },
     }),
   )
   console.log(`seeded ${item.itemId} — ${item.name} (₹${item.price})`)
 }
 
-console.log(`\nSeeded ${items.length} items into ${TABLE_NAME}`)
+console.log(`\nSeeded ${items.length} items into ${TABLE_NAME_ENV}`)

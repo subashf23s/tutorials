@@ -1,6 +1,12 @@
 import type { APIGatewayProxyEvent } from 'aws-lambda'
 import { QueryCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb'
-import { docClient } from '../../lib/dynamodb'
+import {
+  docClient,
+  pkPurchase,
+  skPurchaseUser,
+  gs2pkPurchaseByOrder,
+  TABLE_NAME,
+} from '../../lib/dynamodb'
 import { verifyWebhookSignature } from '../../lib/razorpay'
 import { error, success } from '../../lib/responses'
 
@@ -9,9 +15,9 @@ export const handler = async (event: APIGatewayProxyEvent) => {
     return error(405, 'Method not allowed')
   }
 
-  const purchasesTable = process.env.PURCHASES_TABLE_NAME
+  const tableName = TABLE_NAME
   const webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET
-  if (!purchasesTable || !webhookSecret) {
+  if (!tableName || !webhookSecret) {
     return error(500, 'Server is not configured')
   }
 
@@ -44,10 +50,10 @@ export const handler = async (event: APIGatewayProxyEvent) => {
   if (orderId && (eventType === 'payment.captured' || eventType === 'payment.failed')) {
     const out = await docClient.send(
       new QueryCommand({
-        TableName: purchasesTable,
-        IndexName: 'razorpayOrderId-index',
-        KeyConditionExpression: 'razorpayOrderId = :oid',
-        ExpressionAttributeValues: { ':oid': orderId },
+        TableName: tableName,
+        IndexName: 'gs2',
+        KeyConditionExpression: 'gs2pk = :oid',
+        ExpressionAttributeValues: { ':oid': gs2pkPurchaseByOrder(orderId) },
         Limit: 1,
       }),
     )
@@ -68,8 +74,8 @@ export const handler = async (event: APIGatewayProxyEvent) => {
 
         await docClient.send(
           new UpdateCommand({
-            TableName: purchasesTable,
-            Key: { purchaseId: purchase.purchaseId },
+            TableName: tableName,
+            Key: { pk: pkPurchase(purchase.purchaseId), sk: skPurchaseUser(purchase.userId) },
             UpdateExpression: `SET ${sets.join(', ')}`,
             ExpressionAttributeNames: names,
             ExpressionAttributeValues: values,

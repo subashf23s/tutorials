@@ -18,7 +18,7 @@ Serverless backend API built with **AWS SAM + TypeScript** on **Node.js 20**.
 ## Tech stack
 
 - **Auth:** Amazon Cognito User Pools (email as username, auto-verified)
-- **Storage:** Amazon DynamoDB (`users`, `items`, `purchases`; pay-per-request)
+- **Storage:** Amazon DynamoDB (single-table design — `BackendTable` with entity key prefixes + GSIs; pay-per-request)
 - **Payments:** Razorpay test-mode orders + HMAC signature verification + webhooks
 - **API:** Amazon API Gateway (REST API) + AWS Lambda (Node.js 20)
 - **Bundler:** esbuild (one `index.js` per Lambda, no `node_modules` uploads)
@@ -32,7 +32,7 @@ aws-sam-backend/
 ├── package.json             # scripts: build, typecheck, seed, deploy
 ├── src/lib/                 # shared code (responses, dynamodb, cognito, razorpay)
 ├── src/functions/*/         # one folder per Lambda (index.ts + tsconfig.json)
-├── scripts/seed-items.ts    # seed demo items into the Items table
+├── scripts/seed-items.ts    # seed demo items into the single BackendTable
 └── events/                  # sample events for `sam local invoke`
 ```
 
@@ -63,7 +63,7 @@ sam deploy --guided
    - `RazorpayWebhookSecret` — webhook secret from Razorpay dashboard
 4. Confirm **IAM capabilities** (`CAPABILITY_IAM`) — the template creates an IAM role
 
-After deploy, note the stack outputs: `ApiUrl`, `UserPoolId`, `UserPoolClientId`, table names.
+After deploy, note the stack outputs: `ApiUrl`, `UserPoolId`, `UserPoolClientId`, `BackendTableName`.
 
 ### Razorpay webhook setup
 
@@ -78,7 +78,7 @@ Then re-run: `sam deploy` (subsequent deploys don't need `--guided`).
 ## Seed the catalog
 
 ```bash
-export ITEMS_TABLE_NAME=<ItemsTableName output>
+export BACKEND_TABLE_NAME=<BackendTableName output>
 npm run seed
 ```
 

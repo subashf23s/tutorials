@@ -1,6 +1,6 @@
 import type { APIGatewayProxyEvent } from 'aws-lambda'
 import { UpdateCommand } from '@aws-sdk/lib-dynamodb'
-import { docClient } from '../../lib/dynamodb'
+import { docClient, pkUser, skProfile, TABLE_NAME } from '../../lib/dynamodb'
 import { error, optionsResponse, success, getUserId } from '../../lib/responses'
 
 export const handler = async (event: APIGatewayProxyEvent) => {
@@ -41,8 +41,8 @@ export const handler = async (event: APIGatewayProxyEvent) => {
 
   const result = await docClient.send(
     new UpdateCommand({
-      TableName: process.env.USERS_TABLE_NAME,
-      Key: { userId },
+      TableName: TABLE_NAME,
+      Key: { pk: pkUser(userId), sk: skProfile },
       UpdateExpression: `SET updatedAt = :now, ${updates.join(', ')}`,
       ExpressionAttributeValues: values,
       ReturnValues: 'ALL_NEW',

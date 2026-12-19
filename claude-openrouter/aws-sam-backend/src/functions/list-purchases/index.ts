@@ -1,6 +1,6 @@
 import type { APIGatewayProxyEvent } from 'aws-lambda'
 import { QueryCommand } from '@aws-sdk/lib-dynamodb'
-import { docClient } from '../../lib/dynamodb'
+import { docClient, gs1pkPurchasesByUser, TABLE_NAME } from '../../lib/dynamodb'
 import { error, optionsResponse, success, getUserId } from '../../lib/responses'
 
 export const handler = async (event: APIGatewayProxyEvent) => {
@@ -14,10 +14,13 @@ export const handler = async (event: APIGatewayProxyEvent) => {
 
   const out = await docClient.send(
     new QueryCommand({
-      TableName: process.env.PURCHASES_TABLE_NAME,
-      IndexName: 'userId-index',
-      KeyConditionExpression: 'userId = :uid',
-      ExpressionAttributeValues: { ':uid': userId },
+      TableName: TABLE_NAME,
+      IndexName: 'gs1',
+      KeyConditionExpression: 'gs1pk = :uid AND begins_with(gs1sk, :prefix)',
+      ExpressionAttributeValues: {
+        ':uid': gs1pkPurchasesByUser(userId),
+        ':prefix': 'PURCHASE#',
+      },
       ScanIndexForward: false, // newest first
     }),
   )

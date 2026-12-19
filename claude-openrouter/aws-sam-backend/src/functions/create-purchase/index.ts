@@ -1,7 +1,18 @@
 import type { APIGatewayProxyEvent } from 'aws-lambda'
 import { randomUUID } from 'crypto'
 import { GetCommand, PutCommand } from '@aws-sdk/lib-dynamodb'
-import { docClient } from '../../lib/dynamodb'
+import {
+  docClient,
+  pkItem,
+  skItem,
+  pkPurchase,
+  skPurchaseUser,
+  gs1pkPurchasesByUser,
+  gs1skPurchase,
+  gs2pkPurchaseByOrder,
+  gs2skPurchase,
+  TABLE_NAME,
+} from '../../lib/dynamodb'
 import { createOrder } from '../../lib/razorpay'
 import { error, optionsResponse, success, getUserId } from '../../lib/responses'
 
@@ -26,17 +37,19 @@ export const handler = async (event: APIGatewayProxyEvent) => {
     return error(400, 'itemId is required')
   }
 
-  const itemsTable = process.env.ITEMS_TABLE_NAME
-  const purchasesTable = process.env.PURCHASES_TABLE_NAME
+  const tableName = TABLE_NAME
   const keyId = process.env.RAZORPAY_KEY_ID
   const keySecret = process.env.RAZORPAY_KEY_SECRET
-  if (!itemsTable || !purchasesTable || !keyId || !keySecret) {
+  if (!tableName || !keyId || !keySecret) {
     return error(500, 'Server is not configured')
   }
 
   /* 1. Look up the item. */
   const itemOut = await docClient.send(
-    new GetCommand({ TableName: itemsTable, Key: { itemId } }),
+    new GetCommand({
+      TableName: tableName,
+      Key: { pk: pkItem(itemId), sk: skItem },
+    }),
   )
   const item = itemOut.Item
   if (!item) {
@@ -63,12 +76,15 @@ export const handler = async (event: APIGatewayProxyEvent) => {
     return error(502, 'Failed to create payment order', err?.message ?? err)
   }
 
-  /* 3. Save a pending purchase record. */
+  /* 3. Save a pending purchase record (single table). */
   const now = new Date().toISOString()
   await docClient.send(
     new PutCommand({
-      TableName: purchasesTable,
+      TableName: tableName,
       Item: {
+        pk: pkPurchase(purchaseId),
+        sk: skPurchaseUser(userId),
+        entity: 'PURCHASE',
         purchaseId,
         userId,
         itemId,
@@ -77,6 +93,10 @@ export const handler = async (event: APIGatewayProxyEvent) => {
         razorpayOrderId: order.id,
         razorpayPaymentId: null,
         status: 'created',
+        gs1pk: gs1pkPurchasesByUser(userId),
+        gs1sk: gs1skPurchase(purchaseId),
+        gs2pk: gs2pkPurchaseByOrder(order.id),
+        gs2sk: gs2skPurchase(purchaseId),
         createdAt: now,
         updatedAt: now,
       },
