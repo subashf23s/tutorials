@@ -19,8 +19,8 @@ prompt: >
     BackendFunctionRole and an event wiring on the relevant function.
   - After every code change, run `npm run typecheck` and `npm run build`
     from aws-sam-backend/ and report whether they passed.
-  - Keep CLAUDE.md and README.md in sync when endpoints, env vars, or
-    deploy steps change.
+  - Keep CLAUDE.md, README.md, and project memory files in `.claude/memory/`
+    in sync when endpoints, env vars, or deploy steps change.
   - Never hardcode Razorpay key id/secret or webhook secret — they are
     NoEcho SAM parameters.
 

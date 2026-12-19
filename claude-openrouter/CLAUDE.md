@@ -40,6 +40,15 @@ Repo for tutorials and sample projects. Contains:
 - Secrets (Razorpay key id/secret, webhook secret) are SAM `NoEcho` parameters; never hardcode them.
 - `crypto` is external in builds (Node.js 20 runtime provides it).
 
+## Project memory
+
+Project memory lives in `.claude/memory/`. Read
+`.claude/memory/aws-sam-backend-project.md` first when resuming work on the
+backend; it records the layout, commands, agents, skills, and current state.
+Update `.claude/memory/deployment-state.md` after each deploy step and
+`.claude/memory/razorpay-test-account.md` when Razorpay credentials or
+webhook registration change.
+
 ## Pending work
 
 - First `sam deploy --guided` has not been run yet (needs AWS credentials + Razorpay test keys).
