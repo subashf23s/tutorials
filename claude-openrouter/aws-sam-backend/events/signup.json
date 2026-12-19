@@ -1,0 +1,13 @@
+{
+  "httpMethod": "POST",
+  "path": "/signup",
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "body": "{\"email\":\"test@example.com\",\"password\":\"Secret123!\",\"name\":\"Test User\"}",
+  "isBase64Encoded": false,
+  "requestContext": {
+    "requestId": "local-test-001",
+    "stage": "dev"
+  }
+}

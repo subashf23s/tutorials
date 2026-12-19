@@ -1,0 +1,350 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+
+Description: >
+  Backend API built with AWS SAM + TypeScript.
+  Features: Cognito user signup/sign-in, DynamoDB users/items/purchases tables,
+  Razorpay payment orders + signature verification + webhooks.
+
+Parameters:
+  Environment:
+    Type: String
+    Default: dev
+    AllowedValues:
+      - dev
+      - staging
+      - prod
+    Description: Environment name. Used for table names and the API Gateway stage.
+
+  RazorpayKeyId:
+    Type: String
+    Description: Razorpay Key ID (use test key id from the Razorpay dashboard).
+
+  RazorpayKeySecret:
+    Type: String
+    NoEcho: true
+    Description: Razorpay Key Secret (use test key secret from the Razorpay dashboard).
+
+  RazorpayWebhookSecret:
+    Type: String
+    NoEcho: true
+    Description: Razorpay webhook secret (from the Razorpay webhook endpoint settings).
+
+Globals:
+  Function:
+    Runtime: nodejs20.x
+    Timeout: 30
+    MemorySize: 256
+    Role: !GetAtt BackendFunctionRole.Arn
+
+Resources:
+  # ---------------------------------------------------------------- Cognito
+  UsersUserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: !Sub '${Environment}-users'
+      UsernameAttributes:
+        - email
+      AutoVerifiedAttributes:
+        - email
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 8
+          RequireLowercase: true
+          RequireNumbers: true
+          RequireSymbols: true
+          RequireUppercase: true
+      Schema:
+        - Name: email
+          Required: true
+          Mutable: true
+
+  UsersUserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      ClientName: !Sub '${Environment}-backend-client'
+      GenerateSecret: false
+      UserPoolId: !Ref UsersUserPool
+      ExplicitAuthFlows:
+        - ALLOW_USER_PASSWORD_AUTH
+        - ALLOW_REFRESH_TOKEN_AUTH
+
+  # ---------------------------------------------------------------- DynamoDB
+  UsersTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub '${Environment}-users'
+      AttributeDefinitions:
+        - AttributeName: userId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: userId
+          KeyType: HASH
+      BillingMode: PAY_PER_REQUEST
+
+  ItemsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub '${Environment}-items'
+      AttributeDefinitions:
+        - AttributeName: itemId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: itemId
+          KeyType: HASH
+      BillingMode: PAY_PER_REQUEST
+
+  PurchasesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub '${Environment}-purchases'
+      AttributeDefinitions:
+        - AttributeName: purchaseId
+          AttributeType: S
+        - AttributeName: userId
+          AttributeType: S
+        - AttributeName: razorpayOrderId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: purchaseId
+          KeyType: HASH
+      BillingMode: PAY_PER_REQUEST
+      GlobalSecondaryIndexes:
+        - IndexName: userId-index
+          KeySchema:
+            - AttributeName: userId
+              KeyType: HASH
+          Projection:
+            ProjectionType: ALL
+        - IndexName: razorpayOrderId-index
+          KeySchema:
+            - AttributeName: razorpayOrderId
+              KeyType: HASH
+          Projection:
+            ProjectionType: ALL
+
+  # ---------------------------------------------------------------- IAM role
+  BackendFunctionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - !Sub 'arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole'
+      Policies:
+        - PolicyName: DynamoDBAccess
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - dynamodb:GetItem
+                  - dynamodb:PutItem
+                  - dynamodb:UpdateItem
+                  - dynamodb:Query
+                  - dynamodb:Scan
+                Resource:
+                  - !GetAtt UsersTable.Arn
+                  - !Sub '${UsersTable.Arn}/index/*'
+                  - !GetAtt ItemsTable.Arn
+                  - !Sub '${ItemsTable.Arn}/index/*'
+                  - !GetAtt PurchasesTable.Arn
+                  - !Sub '${PurchasesTable.Arn}/index/*'
+        - PolicyName: CognitoAccess
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - cognito-idp:AdminCreateUser
+                  - cognito-idp:AdminSetUserPassword
+                  - cognito-idp:AdminGetUser
+                Resource: !GetAtt UsersUserPool.Arn
+
+  # ---------------------------------------------------------------- API Gateway
+  BackendApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      Name: !Sub '${Environment}-backend-api'
+      StageName: !Ref Environment
+      Description: >
+        Backend API: signup, profile, items catalog, Razorpay purchases.
+      Cors:
+        AllowOrigin: "'*'"
+        AllowHeaders: "'Content-Type,X-Amz-Date,Authorization,X-Api-Key'"
+        AllowMethods: "'GET,POST,PUT,OPTIONS'"
+      Auth:
+        DefaultAuthorizer: NONE
+        Authorizers:
+          CognitoAuth:
+            UserPoolArn: !GetAtt UsersUserPool.Arn
+            IdentitySource: '$request.header.Authorization'
+
+  # ---------------------------------------------------------------- Lambda functions
+  SignupFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub '${Environment}-signup'
+      Description: Creates a Cognito user account + DynamoDB profile
+      CodeUri: .aws-sam/build/SignupFunction
+      Handler: index.handler
+      Environment:
+        Variables:
+          USERS_TABLE_NAME: !Ref UsersTable
+          COGNITO_USER_POOL_ID: !Ref UsersUserPool
+      Events:
+        SignupApi:
+          Type: Api
+          Properties:
+            RestApiId: !Ref BackendApi
+            Path: /signup
+            Method: POST
+
+  UpdateProfileFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub '${Environment}-update-profile'
+      Description: Updates the authenticated user's profile
+      CodeUri: .aws-sam/build/UpdateProfileFunction
+      Handler: index.handler
+      Environment:
+        Variables:
+          USERS_TABLE_NAME: !Ref UsersTable
+      Events:
+        UpdateProfileApi:
+          Type: Api
+          Properties:
+            RestApiId: !Ref BackendApi
+            Path: /profile
+            Method: PUT
+            Auth:
+              Authorizer: CognitoAuth
+
+  ListItemsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub '${Environment}-list-items'
+      Description: Lists catalog items (or returns one item by id)
+      CodeUri: .aws-sam/build/ListItemsFunction
+      Handler: index.handler
+      Environment:
+        Variables:
+          ITEMS_TABLE_NAME: !Ref ItemsTable
+      Events:
+        ListItemsApi:
+          Type: Api
+          Properties:
+            RestApiId: !Ref BackendApi
+            Path: /items
+            Method: GET
+        GetItemApi:
+          Type: Api
+          Properties:
+            RestApiId: !Ref BackendApi
+            Path: /items/{itemId}
+            Method: GET
+
+  CreatePurchaseFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub '${Environment}-create-purchase'
+      Description: Creates a Razorpay order and a pending purchase record
+      CodeUri: .aws-sam/build/CreatePurchaseFunction
+      Handler: index.handler
+      Environment:
+        Variables:
+          ITEMS_TABLE_NAME: !Ref ItemsTable
+          PURCHASES_TABLE_NAME: !Ref PurchasesTable
+          RAZORPAY_KEY_ID: !Ref RazorpayKeyId
+          RAZORPAY_KEY_SECRET: !Ref RazorpayKeySecret
+      Events:
+        CreatePurchaseApi:
+          Type: Api
+          Properties:
+            RestApiId: !Ref BackendApi
+            Path: /purchases
+            Method: POST
+            Auth:
+              Authorizer: CognitoAuth
+
+  VerifyPurchaseFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub '${Environment}-verify-purchase'
+      Description: Verifies a Razorpay payment signature and marks the purchase paid
+      CodeUri: .aws-sam/build/VerifyPurchaseFunction
+      Handler: index.handler
+      Environment:
+        Variables:
+          PURCHASES_TABLE_NAME: !Ref PurchasesTable
+          RAZORPAY_WEBHOOK_SECRET: !Ref RazorpayWebhookSecret
+      Events:
+        VerifyPurchaseApi:
+          Type: Api
+          Properties:
+            RestApiId: !Ref BackendApi
+            Path: /purchases/verify
+            Method: POST
+            Auth:
+              Authorizer: CognitoAuth
+
+  ListPurchasesFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub '${Environment}-list-purchases'
+      Description: Lists the authenticated user's purchases
+      CodeUri: .aws-sam/build/ListPurchasesFunction
+      Handler: index.handler
+      Environment:
+        Variables:
+          PURCHASES_TABLE_NAME: !Ref PurchasesTable
+      Events:
+        ListPurchasesApi:
+          Type: Api
+          Properties:
+            RestApiId: !Ref BackendApi
+            Path: /purchases
+            Method: GET
+            Auth:
+              Authorizer: CognitoAuth
+
+  RazorpayWebhookFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub '${Environment}-razorpay-webhook'
+      Description: Razorpay webhook endpoint (payment.captured / payment.failed)
+      CodeUri: .aws-sam/build/RazorpayWebhookFunction
+      Handler: index.handler
+      Environment:
+        Variables:
+          PURCHASES_TABLE_NAME: !Ref PurchasesTable
+          RAZORPAY_WEBHOOK_SECRET: !Ref RazorpayWebhookSecret
+      Events:
+        RazorpayWebhookApi:
+          Type: Api
+          Properties:
+            RestApiId: !Ref BackendApi
+            Path: /webhooks/razorpay
+            Method: POST
+
+Outputs:
+  ApiUrl:
+    Description: API Gateway endpoint URL
+    Value: !Sub 'https://${BackendApi}.execute-api.${AWS::Region}.amazonaws.com/${Environment}'
+  UserPoolId:
+    Description: Cognito User Pool id
+    Value: !Ref UsersUserPool
+  UserPoolClientId:
+    Description: Cognito User Pool client id
+    Value: !Ref UsersUserPoolClient
+  UsersTableName:
+    Value: !Ref UsersTable
+  ItemsTableName:
+    Value: !Ref ItemsTable
+  PurchasesTableName:
+    Value: !Ref PurchasesTable

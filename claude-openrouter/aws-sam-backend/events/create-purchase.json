@@ -1,0 +1,20 @@
+{
+  "httpMethod": "POST",
+  "path": "/purchases",
+  "headers": {
+    "Content-Type": "application/json",
+    "Authorization": "Bearer <ID_TOKEN_FROM_COGNITO>"
+  },
+  "body": "{\"itemId\":\"item_1\"}",
+  "isBase64Encoded": false,
+  "requestContext": {
+    "requestId": "local-test-002",
+    "stage": "dev",
+    "authorizer": {
+      "claims": {
+        "sub": "USER_SUB_REPLACE_ME",
+        "email": "test@example.com"
+      }
+    }
+  }
+}

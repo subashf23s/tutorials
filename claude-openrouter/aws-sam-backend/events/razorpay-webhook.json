@@ -1,0 +1,14 @@
+{
+  "httpMethod": "POST",
+  "path": "/webhooks/razorpay",
+  "headers": {
+    "Content-Type": "application/json",
+    "X-Razorpay-Signature": "<WEBHOOK_SIGNATURE_FROM_RAZORPAY>"
+  },
+  "body": "{\"event\":\"payment.captured\",\"payload\":{\"payment\":{\"entity\":{\"id\":\"pay_test123\",\"order_id\":\"order_test123\",\"amount\":79900,\"currency\":\"INR\",\"status\":\"captured\"}}}}",
+  "isBase64Encoded": false,
+  "requestContext": {
+    "requestId": "local-test-003",
+    "stage": "dev"
+  }
+}
