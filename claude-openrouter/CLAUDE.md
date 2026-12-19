@@ -3,6 +3,7 @@
 Repo for tutorials and sample projects. Contains:
 
 - `aws-sam-backend/` — AWS SAM + TypeScript backend API (Node.js 24).
+- `frontend/` — Next.js 16 + Tailwind CSS frontend with a `cacheComponent` for request-memoized data fetching.
   - Auth: Amazon Cognito User Pools (email as username).
   - Storage: DynamoDB (`users`, `items`, `purchases`; pay-per-request).
   - Payments: Razorpay test-mode orders + HMAC signature verification + webhooks.

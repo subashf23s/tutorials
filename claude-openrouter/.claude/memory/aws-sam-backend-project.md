@@ -49,6 +49,8 @@ Agents: `.claude/agents/sam-backend-developer.md`,
 Skills: `.claude/skills/sam-deploy.md`,
 `.claude/skills/generate-test-event.md`.
 
+Frontend: `frontend/` — Next.js 16 + Tailwind CSS with `cacheComponent`.
+
 **Why:** Central reference so any agent resuming work knows the project
 layout, commands, and current state without re-reading every file.
 **How to apply:** Read this file first when starting work on the backend;
