@@ -26,10 +26,10 @@ const FUNCTIONS = [
       entryPoints: [`${ROOT}/${fn.entry}`],
       bundle: true,
       minify: true,
-      target: 'node20',
+      target: 'node24',
       platform: 'node',
       format: 'cjs',
-      // Node.js 20 runtime provides `crypto` natively; keep it external.
+      // Node.js 24 runtime provides `crypto` natively; keep it external.
       external: ['crypto'],
       outfile: `${dir}/index.js`,
       logLevel: 'info',

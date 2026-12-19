@@ -2,7 +2,7 @@
 
 Repo for tutorials and sample projects. Contains:
 
-- `aws-sam-backend/` — AWS SAM + TypeScript backend API (Node.js 20).
+- `aws-sam-backend/` — AWS SAM + TypeScript backend API (Node.js 24).
   - Auth: Amazon Cognito User Pools (email as username).
   - Storage: DynamoDB (`users`, `items`, `purchases`; pay-per-request).
   - Payments: Razorpay test-mode orders + HMAC signature verification + webhooks.
@@ -38,7 +38,7 @@ Repo for tutorials and sample projects. Contains:
 - Each function folder needs its own `tsconfig.json` (extends nothing; references `../../lib/**`).
 - Bundled output goes to `.aws-sam/build/` (gitignored).
 - Secrets (Razorpay key id/secret, webhook secret) are SAM `NoEcho` parameters; never hardcode them.
-- `crypto` is external in builds (Node.js 20 runtime provides it).
+- `crypto` is external in builds (Node.js 24 runtime provides it).
 - DynamoDB: always try single table design — prefer one table with entity types + GSIs over multiple tables; only split tables when access patterns truly require it.
 
 ## Project memory

@@ -22,7 +22,7 @@ Features:
   find purchase by razorpay order id.
 - Payments: Razorpay test-mode orders + HMAC signature verification +
   webhooks (`payment.captured`, `payment.failed`).
-- API: API Gateway REST API + 7 Node.js 20 Lambda functions (bundled with
+- API: API Gateway REST API + 7 Node.js 24 Lambda functions (bundled with
   esbuild; `crypto` externalized).
 
 Key files:

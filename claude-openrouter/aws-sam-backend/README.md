@@ -1,6 +1,6 @@
 # AWS SAM TypeScript Backend API
 
-Serverless backend API built with **AWS SAM + TypeScript** on **Node.js 20**.
+Serverless backend API built with **AWS SAM + TypeScript** on **Node.js 24**.
 
 ## What it does
 
@@ -20,7 +20,7 @@ Serverless backend API built with **AWS SAM + TypeScript** on **Node.js 20**.
 - **Auth:** Amazon Cognito User Pools (email as username, auto-verified)
 - **Storage:** Amazon DynamoDB (single-table design — `BackendTable` with entity key prefixes + GSIs; pay-per-request)
 - **Payments:** Razorpay test-mode orders + HMAC signature verification + webhooks
-- **API:** Amazon API Gateway (REST API) + AWS Lambda (Node.js 20)
+- **API:** Amazon API Gateway (REST API) + AWS Lambda (Node.js 24)
 - **Bundler:** esbuild (one `index.js` per Lambda, no `node_modules` uploads)
 
 ## Project layout
@@ -40,7 +40,7 @@ aws-sam-backend/
 
 - [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) configured (`aws configure`)
 - [AWS SAM CLI](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-sam-cli.html)
-- Node.js 20+
+- Node.js 24+
 - A [Razorpay](https://razorpay.com/) test account (dashboard → Settings → API Keys → test mode keys)
 
 ## Deploy
